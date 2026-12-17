@@ -45,9 +45,18 @@ npm run build
 # Start production server (serves API + built PWA on http://localhost:3001)
 npm start
 
+# Build static GitHub Pages bundle (generates fresh static JSON snapshots + relative-path Vite PWA)
+npm run build:pages
+
 # Run automated test suite (look-ahead bias, immutability, backtest, API engine)
 npm test
 ```
+
+## GitHub Pages Deployment
+
+The included workflow (`.github/workflows/deploy-pages.yml`) automatically fetches fresh Yahoo Finance & FRED market data, runs the walk-forward backtest, builds the static PWA bundle with relative paths (`base: './'`), and deploys to GitHub Pages on every push to `main` (and weekdays after US market close).
+
+In your GitHub repository: go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
 ## Architecture
 

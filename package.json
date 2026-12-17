@@ -9,6 +9,8 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
     "build": "vite build && tsc -p tsconfig.server.json",
+    "generate:static-data": "tsx server/scripts/generateStaticData.ts",
+    "build:pages": "npm run generate:static-data && vite build",
     "start": "node dist-server/server/index.js",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "test": "tsx --test tests/engine.test.ts"

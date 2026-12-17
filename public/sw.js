@@ -1,5 +1,5 @@
-const CACHE_NAME = 'market-metric-v1';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icon-192.svg', '/icon-512.svg'];
+const CACHE_NAME = 'market-metric-v2';
+const APP_SHELL = ['./', './manifest.webmanifest', './icon-192.svg', './icon-512.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,8 +22,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/api/')) {
-    // Network-first for API data, fallback to cached response if offline
+  if (url.pathname.includes('/api/') || url.pathname.includes('/static-data/')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -38,7 +37,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)

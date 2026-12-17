@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-server/
+public/static-data/
 data/*.db
 data/*.db-wal
 data/*.db-shm
