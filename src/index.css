@@ -1713,6 +1713,28 @@ table.drawer-table tbody tr:last-child td {
   gap: 12px;
 }
 
+.search-card-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.search-card-remove:hover,
+.search-card-remove:focus-visible {
+  color: var(--accent-rose);
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.12);
+}
+
 .ai-score-tile {
   display: flex;
   flex-direction: column;

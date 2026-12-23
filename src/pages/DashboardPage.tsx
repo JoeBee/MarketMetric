@@ -107,6 +107,35 @@ const HORIZON_META: Array<{ key: HorizonKey; title: string; fallbackRange: strin
   { key: 'long', title: 'Long-Term', fallbackRange: '3–5 Years' },
 ];
 
+const SAVED_SEARCH_TICKERS_KEY = 'mm_saved_search_tickers_v1';
+
+function loadSavedSearchTickers(): string[] {
+  try {
+    const raw = localStorage.getItem(SAVED_SEARCH_TICKERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((t) => (typeof t === 'string' ? t.trim().toUpperCase() : ''))
+      .filter(Boolean)
+      .filter((t, idx, arr) => arr.indexOf(t) === idx);
+  } catch {
+    return [];
+  }
+}
+
+function persistSearchTickers(tickers: string[]): void {
+  try {
+    if (tickers.length === 0) {
+      localStorage.removeItem(SAVED_SEARCH_TICKERS_KEY);
+    } else {
+      localStorage.setItem(SAVED_SEARCH_TICKERS_KEY, JSON.stringify(tickers));
+    }
+  } catch {
+    // Ignore storage quota/privacy errors
+  }
+}
+
 function fmtSigned(val: number): string {
   const rounded = Math.round(val * 10) / 10;
   const text = Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(1);
@@ -267,6 +296,33 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     };
   }, []);
 
+  // Automatically restore & look up saved searched tickers from localStorage on load
+  useEffect(() => {
+    const savedTickers = loadSavedSearchTickers();
+    if (savedTickers.length === 0) return;
+    let active = true;
+    Promise.allSettled(savedTickers.map((t) => apiClient.getAssetDetail(t))).then((results) => {
+      if (!active) return;
+      const loaded: AssetPrediction[] = [];
+      const validTickers: string[] = [];
+      for (const r of results) {
+        if (r.status === 'fulfilled' && r.value?.prediction) {
+          loaded.push(r.value.prediction);
+          validTickers.push(r.value.prediction.ticker);
+        }
+      }
+      if (loaded.length > 0) {
+        setSearchedPicks(loaded);
+      }
+      if (validTickers.length !== savedTickers.length) {
+        persistSearchTickers(validTickers);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Ticker / fund search state
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<
@@ -330,7 +386,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     try {
       const detail = await apiClient.getAssetDetail(clean);
       const next = detail.prediction;
-      setSearchedPicks((prev) => [next, ...prev.filter((p) => p.ticker !== next.ticker)]);
+      setSearchedPicks((prev) => {
+        const updated = [next, ...prev.filter((p) => p.ticker !== next.ticker)];
+        persistSearchTickers(updated.map((p) => p.ticker));
+        return updated;
+      });
       // Expand the newly searched card right away
       setExpanded((prev) => ({ ...prev, [next.ticker]: true }));
     } catch {
@@ -338,6 +398,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     } finally {
       setLoadingSearchedPick(false);
     }
+  };
+
+  const handleRemoveSearchedPick = (ticker: string) => {
+    setSearchedPicks((prev) => {
+      const updated = prev.filter((p) => p.ticker !== ticker);
+      persistSearchTickers(updated.map((p) => p.ticker));
+      return updated;
+    });
+  };
+
+  const handleClearSearchedPicks = () => {
+    setSearchedPicks([]);
+    persistSearchTickers([]);
   };
 
   if (loading && picks.length === 0) {
@@ -546,7 +619,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <button
                 type="button"
                 className="search-result-dismiss"
-                onClick={() => setSearchedPicks([])}
+                onClick={handleClearSearchedPicks}
               >
                 <X size={13} /> Clear {searchedPicks.length > 1 ? 'All' : ''}
               </button>
@@ -824,6 +897,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           </span>
                         </div>
                         </div>
+                        <button
+                          type="button"
+                          className="search-card-remove"
+                          aria-label={`Remove ${stock.ticker}`}
+                          title={`Remove ${stock.ticker}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveSearchedPick(stock.ticker);
+                          }}
+                        >
+                          <X size={16} />
+                        </button>
                       </div>
                     </div>
                   </div>
