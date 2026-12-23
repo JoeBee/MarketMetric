@@ -201,6 +201,82 @@ function buildPrompt(ticker: string, name: string, sector: string, headlines: Ra
   ].join('\n');
 }
 
+interface BatchAssetInput {
+  ticker: string;
+  name: string;
+  sector: string;
+  headlines: RawHeadline[];
+}
+
+function buildBatchPrompt(items: BatchAssetInput[]): string {
+  const sections = items
+    .map((item) => {
+      const lines = item.headlines
+        .slice(0, 5)
+        .map((h, i) => `  ${i + 1}. [${h.date}] (${h.source}) ${h.headline}`)
+        .join('\n');
+      return `TICKER: ${item.ticker} (${item.name}, Sector: ${item.sector})\n${lines}`;
+    })
+    .join('\n\n');
+
+  return [
+    `You are a disciplined financial news analyst scoring ONLY non-numerical qualitative risk/catalyst factors for each ticker below.`,
+    `Consider geopolitical risk, regulatory/policy headwinds or tailwinds, supply-chain disruption, and public sentiment.`,
+    `Do NOT predict long-term fundamentals or repeat price targets. If news is routine or immaterial for a ticker, return score 0.`,
+    `Return strict JSON ONLY as an object keyed by ticker symbol:`,
+    `{`,
+    `  "TICKER": {`,
+    `    "score": number (-10 to 10, 0 is neutral),`,
+    `    "rationale": string (one concise sentence),`,
+    `    "catalysts": [{ "headline": string, "date": "YYYY-MM-DD", "source": string, "impact": number (-10 to 10) }] (at most 3 items)`,
+    `  }`,
+    `}`,
+    ``,
+    sections,
+  ].join('\n');
+}
+
+function normalizeLlmEntry(raw: Partial<LlmScoreResponse> | undefined): LlmScoreResponse | null {
+  if (!raw || typeof raw.score !== 'number' || !Number.isFinite(raw.score)) return null;
+  const score = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, raw.score));
+  const rationale =
+    typeof raw.rationale === 'string' && raw.rationale.trim()
+      ? raw.rationale.trim()
+      : 'No material qualitative catalyst identified.';
+  const catalysts = Array.isArray(raw.catalysts)
+    ? raw.catalysts
+        .filter((c) => c && typeof c.headline === 'string')
+        .slice(0, 3)
+        .map((c) => ({
+          headline: String(c.headline).trim(),
+          date: typeof c.date === 'string' ? c.date : new Date().toISOString().slice(0, 10),
+          source: typeof c.source === 'string' ? c.source : undefined,
+          impact: round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, Number(c.impact) || 0)),
+        }))
+    : [];
+  return { score, rationale, catalysts };
+}
+
+function parseLlmBatchJson(rawText: string): Record<string, LlmScoreResponse> {
+  const cleaned = rawText
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```$/i, '')
+    .trim();
+  const out: Record<string, LlmScoreResponse> = {};
+  try {
+    const parsed = JSON.parse(cleaned) as Record<string, Partial<LlmScoreResponse>>;
+    if (!parsed || typeof parsed !== 'object') return out;
+    for (const [key, val] of Object.entries(parsed)) {
+      const normalized = normalizeLlmEntry(val);
+      if (normalized) out[key.toUpperCase()] = normalized;
+    }
+  } catch {
+    return out;
+  }
+  return out;
+}
+
 function parseLlmJson(rawText: string): LlmScoreResponse | null {
   const cleaned = rawText
     .replace(/^```json\s*/i, '')
@@ -208,85 +284,126 @@ function parseLlmJson(rawText: string): LlmScoreResponse | null {
     .replace(/```$/i, '')
     .trim();
   try {
-    const parsed = JSON.parse(cleaned) as Partial<LlmScoreResponse>;
-    if (typeof parsed.score !== 'number' || !Number.isFinite(parsed.score)) return null;
-    const score = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, parsed.score));
-    const rationale =
-      typeof parsed.rationale === 'string' && parsed.rationale.trim()
-        ? parsed.rationale.trim()
-        : 'No material qualitative catalyst identified.';
-    const catalysts = Array.isArray(parsed.catalysts)
-      ? parsed.catalysts
-          .filter((c) => c && typeof c.headline === 'string')
-          .slice(0, 3)
-          .map((c) => ({
-            headline: String(c.headline).trim(),
-            date: typeof c.date === 'string' ? c.date : new Date().toISOString().slice(0, 10),
-            source: typeof c.source === 'string' ? c.source : undefined,
-            impact: round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, Number(c.impact) || 0)),
-          }))
-      : [];
-    return { score, rationale, catalysts };
+    return normalizeLlmEntry(JSON.parse(cleaned) as Partial<LlmScoreResponse>);
   } catch {
     return null;
   }
 }
 
-let activeGeminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+let activeGeminiModel = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
+const deadGeminiModels = new Set<string>();
 
-async function scoreWithGemini(
-  ticker: string,
+async function discoverGeminiModels(apiKey: string): Promise<string[]> {
+  const defaults = [
+    process.env.GEMINI_MODEL,
+    'gemini-flash-lite-latest',
+    'gemini-flash-latest',
+    'gemini-3-flash-preview',
+    'gemini-2.5-flash-lite',
+    'gemini-2.5-flash',
+  ].filter((m): m is string => Boolean(m));
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { signal: AbortSignal.timeout(10000) }
+    );
+    if (!res.ok) return defaults;
+    const data = (await res.json()) as {
+      models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
+    };
+    const available = (data.models ?? [])
+      .filter(
+        (m) =>
+          m.name &&
+          (m.supportedGenerationMethods ?? []).includes('generateContent') &&
+          /gemini/i.test(m.name) &&
+          /flash/i.test(m.name) &&
+          !/image|audio|tts|live|embedding|thinking|exp/i.test(m.name)
+      )
+      .map((m) => m.name!.replace(/^models\//, ''));
+
+    // Prefer flash-lite / latest first (faster, less likely to hit 503 spikes), then other flash models
+    const ranked = [
+      ...available.filter((m) => /flash-lite-latest/i.test(m)),
+      ...available.filter((m) => /flash-lite/i.test(m) && !/latest/i.test(m)),
+      ...available.filter((m) => /^gemini-flash-latest$/i.test(m)),
+      ...available.filter((m) => !/flash-lite/i.test(m) && !/^gemini-flash-latest$/i.test(m)),
+      ...defaults,
+    ];
+    const unique = ranked.filter((m, idx, arr) => arr.indexOf(m) === idx);
+    console.log(`[Qualitative] Discovered Gemini models: ${unique.slice(0, 6).join(', ')}`);
+    return unique;
+  } catch {
+    return defaults;
+  }
+}
+
+async function callGeminiRaw(
+  label: string,
   prompt: string,
-  apiKey: string
-): Promise<LlmScoreResponse | null> {
-  const candidates = [activeGeminiModel, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
-    .filter((m, idx, arr) => arr.indexOf(m) === idx);
+  apiKey: string,
+  candidateModels: string[]
+): Promise<{ text: string; model: string } | null> {
+  const ordered = [activeGeminiModel, ...candidateModels]
+    .filter((m, idx, arr) => arr.indexOf(m) === idx && !deadGeminiModels.has(m));
 
-  for (const model of candidates) {
+  for (const model of ordered) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model
     )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     for (let attempt = 0; attempt < 2; attempt++) {
-      const res = await fetch(url, {
-        method: 'POST',
-        signal: AbortSignal.timeout(20000),
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: 'application/json',
-          },
-        }),
-      });
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          signal: AbortSignal.timeout(35000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0,
+              responseMimeType: 'application/json',
+            },
+          }),
+        });
 
-      if (res.ok) {
-        activeGeminiModel = model;
-        const data = (await res.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        };
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        const parsed = text ? parseLlmJson(text) : null;
-        if (!parsed) {
-          console.warn(`[Qualitative] Gemini (${model}) returned unparseable JSON for ${ticker}.`);
+        if (res.ok) {
+          activeGeminiModel = model;
+          const data = (await res.json()) as {
+            candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+          };
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return { text, model };
+          console.warn(`[Qualitative] Gemini (${model}) returned empty text for ${label}.`);
+          break;
         }
-        return parsed;
-      }
 
-      const body = await res.text().catch(() => '');
-      const snippet = body.replace(/\s+/g, ' ').slice(0, 240);
-      if (res.status === 429 && attempt === 0) {
-        console.warn(`[Qualitative] Gemini (${model}) 429 rate-limit for ${ticker}, retrying in 4s...`);
-        await sleep(4000);
-        continue;
-      }
-      if (res.status === 404) {
-        console.warn(`[Qualitative] Gemini model ${model} returned 404, trying fallback model...`);
+        const body = await res.text().catch(() => '');
+        const snippet = body.replace(/\s+/g, ' ').slice(0, 220);
+        if (res.status === 404) {
+          deadGeminiModels.add(model);
+          console.warn(`[Qualitative] Gemini model ${model} returned 404; skipping for rest of run.`);
+          break;
+        }
+        if ((res.status === 429 || res.status === 503) && attempt === 0) {
+          console.warn(`[Qualitative] Gemini (${model}) HTTP ${res.status} for ${label}, retrying in 4s...`);
+          await sleep(4000);
+          continue;
+        }
+        console.warn(`[Qualitative] Gemini (${model}) failed for ${label}: HTTP ${res.status} — ${snippet}`);
+        break;
+      } catch (err) {
+        console.warn(
+          `[Qualitative] Gemini (${model}) exception for ${label}:`,
+          err instanceof Error ? err.message : err
+        );
+        if (attempt === 0) {
+          await sleep(2000);
+          continue;
+        }
         break;
       }
-      console.warn(`[Qualitative] Gemini (${model}) failed for ${ticker}: HTTP ${res.status} — ${snippet}`);
-      return null;
     }
   }
   return null;
@@ -420,6 +537,8 @@ async function main() {
   let emptyHeadlinesCount = 0;
   let llmFailCount = 0;
 
+  const toScore: BatchAssetInput[] = [];
+
   for (const asset of CORE_UNIVERSE) {
     const prev = existing?.scores?.[asset.ticker];
     const headlines = await fetchHeadlines(asset.ticker, asset.name, finnhubKey);
@@ -442,7 +561,7 @@ async function main() {
       continue;
     }
 
-    // Deduplicate: if top headline matches previous run, keep prior raw score and only update decay
+    // Deduplicate: if top headlines match previous AI run, keep prior raw score and only update decay
     const prevHeadlines = new Set((prev?.catalysts ?? []).map((c) => c.headline.toLowerCase()));
     const hasNewHeadline = headlines.some((h) => !prevHeadlines.has(h.headline.toLowerCase()));
     if (prev && !hasNewHeadline && prev.source.includes('AI')) {
@@ -459,47 +578,88 @@ async function main() {
       continue;
     }
 
-    const prompt = buildPrompt(asset.ticker, asset.name, asset.sector, headlines);
-    const llm = geminiKey
-      ? await scoreWithGemini(asset.ticker, prompt, geminiKey).catch((err) => {
-          console.warn(`[Qualitative] Gemini exception for ${asset.ticker}:`, err instanceof Error ? err.message : err);
-          return null;
-        })
-      : await scoreWithAnthropic(prompt, anthropicKey!).catch((err) => {
-          console.warn(`[Qualitative] Anthropic exception for ${asset.ticker}:`, err instanceof Error ? err.message : err);
-          return null;
-        });
-
-    if (!llm) {
-      llmFailCount++;
-      scores[asset.ticker] = prev ?? buildBaselineEntry(asset.ticker, nowIso);
-      continue;
-    }
-
-    const latestDate = llm.catalysts[0]?.date ?? headlines[0].date;
-    const timeWeight = computeTimeWeight(latestDate, nowMs);
-    const decayedScore = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, llm.score * timeWeight));
-
-    // Attach URLs from fetched headlines when matching
-    const urlByHeadline = new Map(headlines.map((h) => [h.headline.toLowerCase(), h.url]));
-    const catalysts: QualitativeCatalyst[] = llm.catalysts.map((c) => ({
-      ...c,
-      url: urlByHeadline.get(c.headline.toLowerCase()),
-    }));
-
-    scores[asset.ticker] = {
+    toScore.push({
       ticker: asset.ticker,
-      score: decayedScore,
-      rawScore: llm.score,
-      timeWeight,
-      sentiment: sentimentForScore(decayedScore),
-      rationale: llm.rationale,
-      catalysts,
-      source: `${providerLabel} + ${newsLabel}`,
-      updatedAt: nowIso,
-    };
-    scoredCount++;
-    await sleep(400);
+      name: asset.name,
+      sector: asset.sector,
+      headlines,
+    });
+  }
+
+  if (geminiKey && toScore.length > 0) {
+    const candidateModels = await discoverGeminiModels(geminiKey);
+    const BATCH_SIZE = 8;
+    for (let i = 0; i < toScore.length; i += BATCH_SIZE) {
+      const batch = toScore.slice(i, i + BATCH_SIZE);
+      const label = `batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.map((b) => b.ticker).join(',')})`;
+      const prompt = buildBatchPrompt(batch);
+      const res = await callGeminiRaw(label, prompt, geminiKey, candidateModels);
+      const parsedMap = res ? parseLlmBatchJson(res.text) : {};
+
+      for (const item of batch) {
+        const llm = parsedMap[item.ticker.toUpperCase()];
+        if (!llm) {
+          llmFailCount++;
+          scores[item.ticker] = existing?.scores?.[item.ticker] ?? buildBaselineEntry(item.ticker, nowIso);
+          continue;
+        }
+        const latestDate = llm.catalysts[0]?.date ?? item.headlines[0].date;
+        const timeWeight = computeTimeWeight(latestDate, nowMs);
+        const decayedScore = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, llm.score * timeWeight));
+        const urlByHeadline = new Map(item.headlines.map((h) => [h.headline.toLowerCase(), h.url]));
+        const catalysts: QualitativeCatalyst[] = llm.catalysts.map((c) => ({
+          ...c,
+          url: urlByHeadline.get(c.headline.toLowerCase()),
+        }));
+        scores[item.ticker] = {
+          ticker: item.ticker,
+          score: decayedScore,
+          rawScore: llm.score,
+          timeWeight,
+          sentiment: sentimentForScore(decayedScore),
+          rationale: llm.rationale,
+          catalysts,
+          source: `${providerLabel} + ${newsLabel}`,
+          updatedAt: nowIso,
+        };
+        scoredCount++;
+      }
+
+      if (i + BATCH_SIZE < toScore.length) await sleep(1500);
+    }
+  } else if (anthropicKey && toScore.length > 0) {
+    for (const item of toScore) {
+      const prompt = buildPrompt(item.ticker, item.name, item.sector, item.headlines);
+      const llm = await scoreWithAnthropic(prompt, anthropicKey).catch((err) => {
+        console.warn(`[Qualitative] Anthropic exception for ${item.ticker}:`, err instanceof Error ? err.message : err);
+        return null;
+      });
+      if (!llm) {
+        llmFailCount++;
+        scores[item.ticker] = existing?.scores?.[item.ticker] ?? buildBaselineEntry(item.ticker, nowIso);
+        continue;
+      }
+      const latestDate = llm.catalysts[0]?.date ?? item.headlines[0].date;
+      const timeWeight = computeTimeWeight(latestDate, nowMs);
+      const decayedScore = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, llm.score * timeWeight));
+      const urlByHeadline = new Map(item.headlines.map((h) => [h.headline.toLowerCase(), h.url]));
+      const catalysts: QualitativeCatalyst[] = llm.catalysts.map((c) => ({
+        ...c,
+        url: urlByHeadline.get(c.headline.toLowerCase()),
+      }));
+      scores[item.ticker] = {
+        ticker: item.ticker,
+        score: decayedScore,
+        rawScore: llm.score,
+        timeWeight,
+        sentiment: sentimentForScore(decayedScore),
+        rationale: llm.rationale,
+        catalysts,
+        source: `${providerLabel} + ${newsLabel}`,
+        updatedAt: nowIso,
+      };
+      scoredCount++;
+    }
   }
 
   const out: QualitativeScoresFile = {
