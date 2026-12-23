@@ -198,6 +198,9 @@ export interface PredictionSnapshotRecord {
   supportingReasons: string[];
   riskFactors: string[];
   supportingIndicators: Array<{ id: string; name: string; formattedValue: string; zScore: number }>;
+  aiNewsScore?: number; // Immutable time-decayed AI modifier (-10 to +10) captured at snapshot time
+  aiNewsRationale?: string;
+  aiNewsUpdatedAt?: string;
   evaluations: Record<string, PredictionEvaluation>;
 }
 

@@ -565,6 +565,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                                     <th>Date Picked</th>
                                     <th className="num">Price Then</th>
                                     <th className="num">Change Since</th>
+                                    <th className="num">AI</th>
                                     <th className="num">Forecast (S / M / L)</th>
                                     <th>vs Market</th>
                                   </tr>
@@ -602,6 +603,25 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                                           }`}
                                         >
                                           {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
+                                        </td>
+                                        <td className="num tabular" title={s.aiNewsRationale ?? ''}>
+                                          {s.aiNewsScore !== undefined ? (
+                                            <span
+                                              className={
+                                                s.aiNewsScore > 0
+                                                  ? 'text-pos'
+                                                  : s.aiNewsScore < 0
+                                                  ? 'text-warn'
+                                                  : 'text-muted'
+                                              }
+                                            >
+                                              {s.aiNewsScore > 0
+                                                ? `+${s.aiNewsScore.toFixed(1)}`
+                                                : s.aiNewsScore.toFixed(1)}
+                                            </span>
+                                          ) : (
+                                            <span className="text-muted">—</span>
+                                          )}
                                         </td>
                                         <td className="num tabular forecast-trio">
                                           {fmtPct(s.shortPredictedReturnPct)} /{' '}
@@ -679,6 +699,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                         <th className="num">Price Then</th>
                         <th className="num">Price Now</th>
                         <th className="num">Change Since</th>
+                        <th className="num">AI</th>
                         <th className="num">Forecast (S / M / L)</th>
                         <th>vs Market</th>
                       </tr>
@@ -716,6 +737,25 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                               }`}
                             >
                               {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
+                            </td>
+                            <td className="num tabular" title={s.aiNewsRationale ?? ''}>
+                              {s.aiNewsScore !== undefined ? (
+                                <span
+                                  className={
+                                    s.aiNewsScore > 0
+                                      ? 'text-pos'
+                                      : s.aiNewsScore < 0
+                                      ? 'text-warn'
+                                      : 'text-muted'
+                                  }
+                                >
+                                  {s.aiNewsScore > 0
+                                    ? `+${s.aiNewsScore.toFixed(1)}`
+                                    : s.aiNewsScore.toFixed(1)}
+                                </span>
+                              ) : (
+                                <span className="text-muted">—</span>
+                              )}
                             </td>
                             <td className="num tabular forecast-trio">
                               {fmtPct(s.shortPredictedReturnPct)} /{' '}

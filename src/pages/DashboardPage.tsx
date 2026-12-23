@@ -786,6 +786,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 ? `Pure numerical quant score (${stock.overallScore.toFixed(1)}) plus time-decayed AI news & policy modifier (${fmtSigned(aiDelta)}). Clamped between 0 and 100.`
                                 : 'Combines 15 factors—momentum, trend, valuation, quality, growth, income, and volatility—into one ranking. Higher means stronger historical odds of beating the benchmark, not a guarantee.'}
                             </span>
+                            {!includeAiNews && (
+                              <span className="ai-tip-scale">
+                                AI does not factor into this calculation
+                              </span>
+                            )}
                           </span>
                         </div>
 
@@ -1179,6 +1184,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             ? `Pure numerical quant score (${stock.overallScore.toFixed(1)}) plus time-decayed AI news & policy modifier (${fmtSigned(aiDelta)}). Clamped between 0 and 100.`
                             : 'Combines 15 factors—momentum, trend, valuation, quality, growth, income, and volatility—into one ranking. Higher means stronger historical odds of beating the benchmark, not a guarantee.'}
                         </span>
+                        {!includeAiNews && (
+                          <span className="ai-tip-scale">
+                            AI does not factor into this calculation
+                          </span>
+                        )}
                       </span>
                     </div>
 

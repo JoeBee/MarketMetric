@@ -254,6 +254,8 @@ export const apiClient = {
       async () => {
         const upper = ticker.trim().toUpperCase();
         const detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`);
+        const qualFile = await fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json').catch(() => null);
+        const qual = qualFile?.scores?.[upper];
         const p = detail.prediction;
         const today = new Date().toISOString().slice(0, 10);
         const existing = loadLocalSnapshots();
@@ -292,6 +294,13 @@ export const apiClient = {
             formattedValue: i.formattedValue,
             zScore: i.zScore,
           })),
+          ...(qual
+            ? {
+                aiNewsScore: qual.score,
+                aiNewsRationale: qual.rationale,
+                aiNewsUpdatedAt: qual.updatedAt,
+              }
+            : {}),
           evaluations: {},
         };
         localStorage.setItem(STATIC_SNAPSHOTS_KEY, JSON.stringify([snap, ...existing]));

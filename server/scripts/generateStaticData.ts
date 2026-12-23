@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { PredictionSnapshotRecord } from '../../shared/types.js';
+import type { PredictionSnapshotRecord, QualitativeScoresFile } from '../../shared/types.js';
 import { BENCHMARK_TICKERS } from '../config.js';
 import { MarketDataService } from '../data/marketDataService.js';
 import { getDb } from '../db/database.js';
@@ -8,8 +8,19 @@ import { MarketMetricRepository } from '../db/repository.js';
 import { AnalysisService } from '../engine/analysisService.js';
 
 const LEDGER_PATH = path.resolve(process.cwd(), 'data', 'prediction-ledger.json');
+const QUALITATIVE_PATH = path.resolve(process.cwd(), 'data', 'qualitative-scores.json');
 
 type LedgerSnapshot = Omit<PredictionSnapshotRecord, 'evaluations'>;
+
+function loadQualitativeScores(): QualitativeScoresFile | null {
+  if (!fs.existsSync(QUALITATIVE_PATH)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(QUALITATIVE_PATH, 'utf8')) as QualitativeScoresFile;
+  } catch (err) {
+    console.warn('[StaticData] Could not parse qualitative-scores.json:', err);
+    return null;
+  }
+}
 
 function loadLedger(): LedgerSnapshot[] {
   if (!fs.existsSync(LEDGER_PATH)) return [];
@@ -61,8 +72,49 @@ async function main() {
 
   await analysis.refreshAndAnalyze({ forceRefresh: true });
 
-  // Persist any newly appended daily snapshots back to the version-controlled ledger
-  const updatedSnapshots = repo.getAllSnapshots();
+  // Persist any newly appended daily snapshots back to the version-controlled ledger,
+  // attaching immutable AI news metrics ONLY to newly created snapshots (never mutating past records).
+  const qualFile = loadQualitativeScores();
+  const existingById = new Map(existingLedger.map((s) => [s.id, s]));
+  const updatedSnapshots = repo.getAllSnapshots().map((snap) => {
+    const prev = existingById.get(snap.id);
+    if (prev) {
+      return {
+        ...snap,
+        aiNewsScore: prev.aiNewsScore,
+        aiNewsRationale: prev.aiNewsRationale,
+        aiNewsUpdatedAt: prev.aiNewsUpdatedAt,
+      };
+    }
+    const qual = qualFile?.scores?.[snap.ticker];
+    if (qual) {
+      return {
+        ...snap,
+        aiNewsScore: qual.score,
+        aiNewsRationale: qual.rationale,
+        aiNewsUpdatedAt: qual.updatedAt,
+      };
+    }
+    return snap;
+  });
+  const aiMetaById = new Map(
+    updatedSnapshots
+      .filter((s) => s.aiNewsScore !== undefined)
+      .map((s) => [
+        s.id,
+        {
+          aiNewsScore: s.aiNewsScore,
+          aiNewsRationale: s.aiNewsRationale,
+          aiNewsUpdatedAt: s.aiNewsUpdatedAt,
+        },
+      ])
+  );
+  const attachAiMeta = (list: PredictionSnapshotRecord[]): PredictionSnapshotRecord[] =>
+    list.map((s) => {
+      const meta = aiMetaById.get(s.id);
+      return meta ? { ...s, ...meta } : s;
+    });
+
   saveLedger(updatedSnapshots);
   console.log(`[StaticData] Saved ${updatedSnapshots.length} immutable snapshots to data/prediction-ledger.json.`);
 
@@ -85,10 +137,10 @@ async function main() {
 
   // History across all milestone filters
   const allHistory = await analysis.getPredictionHistory();
-  writeJson('history.json', allHistory);
+  writeJson('history.json', { ...allHistory, snapshots: attachAiMeta(allHistory.snapshots) });
   for (const w of ['1M', '3M', '6M', '1Y', '3Y']) {
     const filtered = await analysis.getPredictionHistory(w);
-    writeJson(`history-${w}.json`, filtered);
+    writeJson(`history-${w}.json`, { ...filtered, snapshots: attachAiMeta(filtered.snapshots) });
   }
 
   // Asset details for every tracked asset + major benchmark
@@ -101,7 +153,10 @@ async function main() {
   for (const ticker of detailTickers) {
     const detail = await analysis.getAssetDetail(ticker);
     if (detail) {
-      writeJson(path.join('details', `${ticker.toUpperCase()}.json`), detail);
+      writeJson(path.join('details', `${ticker.toUpperCase()}.json`), {
+        ...detail,
+        historicalSnapshots: attachAiMeta(detail.historicalSnapshots),
+      });
       detailCount++;
     }
   }
