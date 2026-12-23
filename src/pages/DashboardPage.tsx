@@ -1,289 +1,1149 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Activity,
-  AlertCircle,
-  BarChart3,
+  ArrowRight,
+  ChevronDown,
+  ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
-  ShieldCheck,
+  Search,
   Sparkles,
+  X,
 } from 'lucide-react';
-import { DashboardResponse, HorizonKey } from '../../shared/types';
-import { CollapsibleSection } from '../components/CollapsibleSection';
-import { InfoTooltip } from '../components/InfoTooltip';
-import { fmtPct, fmtTimestamp, RegimeBadge } from '../components/MetricBadge';
-import { OpportunityCard } from '../components/OpportunityCard';
+import { AssetPrediction, HorizonKey, HorizonPrediction, RiskLevel } from '../../shared/types';
+import { apiClient } from '../api/client';
+import { AssetTypeBadge, fmtPct } from '../components/MetricBadge';
 
 interface DashboardPageProps {
-  data: DashboardResponse | null;
+  picks: AssetPrediction[];
   loading: boolean;
-  onDrillDown: (ticker: string) => void;
-  onNavigate: (tab: string) => void;
+  lastUpdated: string | null;
+  onViewDetails: (ticker: string) => void;
+  onOpenHistory: () => void;
 }
 
+function getOutlook(hp: HorizonPrediction): { label: string; tone: 'pos' | 'warn' | 'neg' } {
+  const ret = hp.expectedReturnPct;
+  if (ret >= 10) return { label: 'Strong Growth', tone: 'pos' };
+  if (ret >= 4) return { label: 'Positive', tone: 'pos' };
+  if (ret >= 0) return { label: 'Modest Gain', tone: 'warn' };
+  return { label: 'Cautious', tone: 'neg' };
+}
+
+function riskLabel(level: RiskLevel): { text: string; cls: string; summary: string } {
+  switch (level) {
+    case 'LOW':
+      return {
+        text: 'Low Risk',
+        cls: 'badge-emerald',
+        summary: 'Steady price history with smaller swings and shallower drops than the market.',
+      };
+    case 'MODERATE':
+      return {
+        text: 'Moderate Risk',
+        cls: 'badge-sky',
+        summary: 'Typical blue-chip swings—generally moves in line with the broader stock market.',
+      };
+    case 'ELEVATED':
+      return {
+        text: 'Elevated Risk',
+        cls: 'badge-amber',
+        summary: 'Noticeably bigger price swings or steeper pullbacks than the average stock.',
+      };
+    case 'HIGH':
+      return {
+        text: 'High Risk',
+        cls: 'badge-rose',
+        summary: 'Sharp price swings and deeper drops—higher reward potential comes with more volatility.',
+      };
+  }
+}
+
+function fmtMarketCap(billions: number | null): string {
+  if (billions == null || !Number.isFinite(billions)) return '—';
+  if (billions >= 1000) return `$${(billions / 1000).toFixed(2)}T`;
+  return `$${billions.toFixed(0)}B`;
+}
+
+function fmtRatio(val: number | null, suffix = ''): string {
+  if (val == null || !Number.isFinite(val)) return '—';
+  return `${val.toFixed(1)}${suffix}`;
+}
+
+const METRIC_DESCRIPTIONS = {
+  pe: 'Price-to-Earnings: how many dollars you pay for each $1 of profit the company made over the past year. Lower can mean a better bargain.',
+  fwdPe: 'Price compared to expected profits over the next 12 months. Lower than P/E suggests analysts expect earnings to grow.',
+  marketCap: 'The total dollar value of all the company’s shares combined—a quick measure of how big the company is.',
+  divYield: 'The percentage of the stock price paid back to you each year in cash dividends.',
+  revGrowth: 'How fast the company’s total sales grew over the past year compared to the year before.',
+  expenseRatio: 'The annual fee charged by the fund as a percentage of what you invest. Lower fees mean you keep more of your returns.',
+  beta: 'How much the stock or fund tends to swing compared to the overall market. 1.0 moves with the market; below 1 is calmer, above 1 is more volatile.',
+} as const;
+
+const MetricLabel: React.FC<{ label: string; description: string; align?: 'left' | 'center' | 'right' }> = ({
+  label,
+  description,
+  align = 'center',
+}) => (
+  <span className="metric-tip-wrap" tabIndex={0}>
+    <span className="metric-chip-label metric-label-hover">{label}</span>
+    <span className={`metric-tip-popover metric-tip-${align}`} role="tooltip">
+      <strong>{label}</strong>
+      <span>{description}</span>
+    </span>
+  </span>
+);
+
+const HORIZON_META: Array<{ key: HorizonKey; title: string; fallbackRange: string }> = [
+  { key: 'short', title: 'Short-Term', fallbackRange: '1–3 Months' },
+  { key: 'medium', title: 'Medium-Term', fallbackRange: '6–12 Months' },
+  { key: 'long', title: 'Long-Term', fallbackRange: '3–5 Years' },
+];
+
 export const DashboardPage: React.FC<DashboardPageProps> = ({
-  data,
+  picks,
   loading,
-  onDrillDown,
-  onNavigate,
+  lastUpdated,
+  onViewDetails,
+  onOpenHistory,
 }) => {
-  const [selectedHorizon, setSelectedHorizon] = useState<HorizonKey>('medium');
-  const [openSections, setOpenSections] = useState({
-    disclaimer: true,
-    kpis: true,
-    opportunities: true,
-    verification: true,
-  });
-  const [collapsedCards, setCollapsedCards] = useState<Record<string, boolean>>({});
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [hoveredTicker, setHoveredTicker] = useState<string | null>(null);
+  const [aboutOpen, setAboutOpen] = useState<boolean>(false);
 
-  if (loading && !data) {
-    return (
-      <div className="card" style={{ padding: 48, textAlign: 'center', color: 'var(--text-secondary)' }}>
-        Running walk-forward backtest and scoring stocks, ETFs, index funds, and mutual funds...
-      </div>
-    );
-  }
+  // Ticker / fund search state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<
+    Array<{ ticker: string; name: string; assetType: string; exchange: string; sector?: string }>
+  >([]);
+  const [searching, setSearching] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchedPicks, setSearchedPicks] = useState<AssetPrediction[]>([]);
+  const [loadingSearchedPick, setLoadingSearchedPick] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
 
-  if (!data) {
-    return (
-      <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--text-secondary)' }}>
-        Unable to load dashboard data. Please click Refresh Data above.
-      </div>
-    );
-  }
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setSearchResults([]);
+      setSearching(false);
+      return;
+    }
+    let cancelled = false;
+    setSearching(true);
+    const timer = setTimeout(() => {
+      apiClient
+        .searchSymbols(q)
+        .then((res) => {
+          if (cancelled) return;
+          setSearchResults(res.matches ?? []);
+          setSearchOpen(true);
+        })
+        .catch(() => {
+          if (!cancelled) setSearchResults([]);
+        })
+        .finally(() => {
+          if (!cancelled) setSearching(false);
+        });
+    }, 220);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
-  const { top5, marketRegime, modelSummary, dataStatus, settings } = data;
-  const stockCount = top5.filter((t) => t.assetType === 'STOCK').length;
-  const fundCount = top5.length - stockCount;
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  const allSectionsOpen = Object.values(openSections).every(Boolean);
-  const toggleAllSections = () => {
-    const next = !allSectionsOpen;
-    setOpenSections({
-      disclaimer: next,
-      kpis: next,
-      opportunities: next,
-      verification: next,
-    });
-  };
-
-  const anyCardExpanded = top5.some((t) => !collapsedCards[t.ticker]);
-  const toggleAllCards = () => {
-    if (anyCardExpanded) {
-      const next: Record<string, boolean> = {};
-      for (const t of top5) next[t.ticker] = true;
-      setCollapsedCards(next);
-    } else {
-      setCollapsedCards({});
+  const handleSelectSymbol = async (ticker: string) => {
+    const clean = ticker.trim().toUpperCase();
+    if (!clean) return;
+    setSearchOpen(false);
+    setSearchQuery('');
+    setSearchResults([]);
+    setSearchError(null);
+    setLoadingSearchedPick(true);
+    try {
+      const detail = await apiClient.getAssetDetail(clean);
+      const next = detail.prediction;
+      setSearchedPicks((prev) => [next, ...prev.filter((p) => p.ticker !== next.ticker)]);
+      // Expand the newly searched card right away
+      setExpanded((prev) => ({ ...prev, [next.ticker]: true }));
+    } catch {
+      setSearchError(`Could not find or score "${clean}". Try another stock or fund ticker.`);
+    } finally {
+      setLoadingSearchedPick(false);
     }
   };
 
+  if (loading && picks.length === 0) {
+    return <div className="simple-empty">Loading top 5 picks…</div>;
+  }
+
+  if (picks.length === 0) {
+    return (
+      <div className="simple-empty">
+        No picks available right now. Click Refresh above to load market data.
+      </div>
+    );
+  }
+
+  const updatedText = lastUpdated
+    ? new Date(lastUpdated).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : null;
+
+  const anyExpanded = picks.some((p) => Boolean(expanded[p.ticker]));
+  const toggleAll = () => {
+    if (anyExpanded) {
+      setExpanded({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const p of picks) next[p.ticker] = true;
+      setExpanded(next);
+    }
+  };
+
+  const jumpToHowItWorks = () => {
+    setAboutOpen(true);
+    setTimeout(() => {
+      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
+  };
+
+  const toggleOne = (ticker: string) => {
+    setExpanded((prev) => ({ ...prev, [ticker]: !prev[ticker] }));
+  };
+
   return (
-    <>
-      {/* Top Controls Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-        <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
-          Click any section header or opportunity chevron to collapse or expand details.
+    <div className="simple-page">
+      <div className="simple-page-header">
+        <div>
+          <h1 className="simple-title">Top 5 Picks</h1>
+          <p className="simple-subtitle">
+            Top stocks &amp; funds with short, medium, and long-term outlook
+            {updatedText ? ` · Updated ${updatedText}` : ''}
+          </p>
         </div>
-        <button type="button" className="btn btn-sm btn-ghost" onClick={toggleAllSections}>
-          {allSectionsOpen ? <ChevronsDownUp size={14} /> : <ChevronsUpDown size={14} />}
-          {allSectionsOpen ? 'Collapse All Sections' : 'Expand All Sections'}
-        </button>
+
+        <div className="header-actions-row">
+          <button type="button" className="btn btn-sm" onClick={toggleAll}>
+            {anyExpanded ? <ChevronsDownUp size={14} /> : <ChevronsUpDown size={14} />}
+            <span>{anyExpanded ? 'Collapse All Picks' : 'Expand All Picks'}</span>
+          </button>
+          <a
+            href="#how-it-works"
+            className="btn btn-sm btn-ghost"
+            onClick={(e) => {
+              e.preventDefault();
+              jumpToHowItWorks();
+            }}
+          >
+            <span>How it works</span>
+          </a>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={onOpenHistory}>
+            <span>See past results</span>
+            <ArrowRight size={14} />
+          </button>
+        </div>
       </div>
 
-      {/* Section 1: Research Disclosure (Collapsible) */}
-      <CollapsibleSection
-        title="Transparency & Risk Notice"
-        badge={<span className="badge badge-amber">Not Financial Advice</span>}
-        isOpen={openSections.disclaimer}
-        onToggle={(v) => setOpenSections((s) => ({ ...s, disclaimer: v }))}
-      >
-        <div className="disclaimer-box">
-          <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 1 }} />
-          <div>
-            <strong>Evidence-Based Research — Not Financial Advice or Guaranteed Returns:</strong> Rankings reflect empirical historical relationships across 15 backtested indicators. Always review <em>Expected Return</em>, <em>Outperformance Probability</em>, <em>Risk Rating</em>, and <em>Confidence</em> separately before making investment decisions.
-          </div>
-        </div>
-      </CollapsibleSection>
-
-      {/* Section 2: Executive KPI Overview (Collapsible) */}
-      <CollapsibleSection
-        title="Market & Model Summary"
-        subtitle={`Model ${modelSummary.modelVersion} · ${modelSummary.universeAnalyzed} securities screened`}
-        badge={<RegimeBadge regime={marketRegime.current} />}
-        isOpen={openSections.kpis}
-        onToggle={(v) => setOpenSections((s) => ({ ...s, kpis: v }))}
-      >
-        <div className="grid-4">
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Activity size={14} className="text-sky" /> Current Market Regime
-              </span>
-              <InfoTooltip
-                title="Market Regime"
-                content="Classifies broad market conditions (Bull, Bear, High Volatility, or Sideways) using S&P 500 trend vs. 200-day moving average, VIX volatility, and Treasury credit spreads."
-                align="left"
-              />
-            </div>
-            <div style={{ marginTop: 4 }}>
-              <RegimeBadge regime={marketRegime.current} />
-            </div>
-            <div className="kpi-sub">
-              {marketRegime.confidencePct}% regime confidence · VIX {marketRegime.vixLevel}
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <BarChart3 size={14} className="text-pos" /> Backtested Hit Rate (Med)
-              </span>
-              <InfoTooltip
-                title="Walk-Forward Hit Rate"
-                content="Percentage of historical out-of-sample rebalance periods where the model's Top 5 beat the benchmark over the medium-term window, without look-ahead bias."
-              />
-            </div>
-            <div className="kpi-value tabular text-pos">
-              {modelSummary.mediumHorizonHitRatePct.toFixed(1)}%
-            </div>
-            <div className="kpi-sub">
-              Out-of-sample beat {settings.defaultBenchmark} ({fmtPct(modelSummary.mediumHorizonAlphaPct)} ann. alpha)
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Sparkles size={14} className="text-sky" /> Top 5 Mix
-              </span>
-              <InfoTooltip
-                title="Balanced Stock & Fund Selection"
-                content="The Top 5 engine screens individual stocks, ETFs, index funds, and mutual funds and guarantees both stocks and funds are represented when both are enabled in Settings."
-              />
-            </div>
-            <div className="kpi-value tabular">
-              {stockCount} Stocks · {fundCount} Funds
-            </div>
-            <div className="kpi-sub">
-              Selected from {modelSummary.universeAnalyzed} screened securities
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <ShieldCheck size={14} className="text-sky" /> Data Provenance
-              </span>
-              <InfoTooltip
-                title="Data Source & Freshness"
-                content="Shows how many securities are powered by live/delayed Yahoo Finance total-return feeds versus cached SQLite history or offline fallback data."
-                align="right"
-              />
-            </div>
-            <div className="kpi-value tabular" style={{ fontSize: 17, marginTop: 4 }}>
-              {dataStatus.liveCount + dataStatus.delayedCount > 0
-                ? `${dataStatus.liveCount + dataStatus.delayedCount} Live / Delayed`
-                : dataStatus.cachedCount > 0
-                ? `${dataStatus.cachedCount} Cached`
-                : `${dataStatus.fallbackCount} Offline Fallback`}
-            </div>
-            <div className="kpi-sub">
-              Refreshed {fmtTimestamp(dataStatus.lastRefreshAt)}
-            </div>
-          </div>
-        </div>
-      </CollapsibleSection>
-
-      {/* Section 3: Top 5 Investment Opportunities (Collapsible section + Collapsible cards) */}
-      <CollapsibleSection
-        title="Top 5 Investment Opportunities (Stocks & Funds)"
-        subtitle={
-          <>
-            Ranked by empirically weighted multi-horizon factor models · Risk tolerance profile:{' '}
-            <strong>{settings.riskTolerance}</strong>
-          </>
-        }
-        isOpen={openSections.opportunities}
-        onToggle={(v) => setOpenSections((s) => ({ ...s, opportunities: v }))}
-        rightActions={
-          <>
-            <button type="button" className="btn btn-sm btn-ghost" onClick={toggleAllCards}>
-              {anyCardExpanded ? 'Compact Cards' : 'Expand Cards'}
-            </button>
-            <div className="pill-group">
-              {(
-                [
-                  ['short', `Short (${settings.horizons.shortMinMonths}–${settings.horizons.shortMaxMonths}M)`],
-                  ['medium', `Medium (${settings.horizons.mediumMinMonths}–${settings.horizons.mediumMaxMonths}M)`],
-                  ['long', `Long (${settings.horizons.longMinYears}–${settings.horizons.longMaxYears}Y)`],
-                ] as [HorizonKey, string][]
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`pill-tab ${selectedHorizon === key ? 'active' : ''}`}
-                  onClick={() => setSelectedHorizon(key)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </>
-        }
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {top5.map((item, idx) => (
-            <OpportunityCard
-              key={item.ticker}
-              item={item}
-              displayRank={idx + 1}
-              selectedHorizon={selectedHorizon}
-              onDrillDown={onDrillDown}
-              isExpanded={!collapsedCards[item.ticker]}
-              onToggleExpand={() =>
-                setCollapsedCards((prev) => ({ ...prev, [item.ticker]: !prev[item.ticker] }))
+      {/* Search any stock or fund to check how Market Metric scores it */}
+      <div className="dash-search-wrap" ref={searchWrapRef}>
+        <div className="dash-search-box">
+          <Search size={16} className="dash-search-icon" aria-hidden="true" />
+          <input
+            type="text"
+            className="dash-search-input"
+            value={searchQuery}
+            placeholder="Search any stock or fund to see how Market Metric scores it (e.g. AAPL, SPY, MSFT)…"
+            aria-label="Search any stock or fund"
+            onFocus={() => {
+              if (searchQuery.trim()) setSearchOpen(true);
+            }}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setSearchOpen(true);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                setSearchOpen(false);
+              } else if (e.key === 'Enter' && searchQuery.trim()) {
+                e.preventDefault();
+                const target =
+                  searchResults[0]?.ticker ?? searchQuery.trim().toUpperCase().split(/\s+/)[0];
+                handleSelectSymbol(target);
               }
-            />
-          ))}
+            }}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              className="dash-search-clear"
+              aria-label="Clear search"
+              onClick={() => {
+                setSearchQuery('');
+                setSearchResults([]);
+                setSearchOpen(false);
+              }}
+            >
+              <X size={15} />
+            </button>
+          )}
         </div>
-      </CollapsibleSection>
 
-      {/* Section 4: Verification & Audit Quick Links (Collapsible) */}
-      <CollapsibleSection
-        title="Audit & Historical Verification"
-        subtitle="Verify past predictions against actual split- and dividend-adjusted market performance"
-        isOpen={openSections.verification}
-        onToggle={(v) => setOpenSections((s) => ({ ...s, verification: v }))}
-      >
-        <div
-          className="card"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: 12,
-          }}
+        {searchOpen && searchQuery.trim() && (
+          <div className="dash-search-dropdown" role="listbox">
+            {searching ? (
+              <div className="dash-search-empty">Searching…</div>
+            ) : searchResults.length > 0 ? (
+              searchResults.map((m) => (
+                <button
+                  key={`${m.ticker}-${m.exchange}`}
+                  type="button"
+                  className="dash-search-item"
+                  onClick={() => handleSelectSymbol(m.ticker)}
+                >
+                  <div className="dash-search-item-main">
+                    <span className="dash-search-ticker">{m.ticker}</span>
+                    <span className="dash-search-name">{m.name}</span>
+                  </div>
+                  <div className="dash-search-item-meta">
+                    <span className="badge badge-slate">{m.assetType.replace('_', ' ')}</span>
+                  </div>
+                </button>
+              ))
+            ) : (
+              <button
+                type="button"
+                className="dash-search-item"
+                onClick={() => handleSelectSymbol(searchQuery.trim().toUpperCase())}
+              >
+                <div className="dash-search-item-main">
+                  <span className="dash-search-ticker">
+                    {searchQuery.trim().toUpperCase()}
+                  </span>
+                  <span className="dash-search-name">Look up and score this ticker</span>
+                </div>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="pick-list">
+        {loadingSearchedPick && (
+          <div className="simple-empty search-result-loading">
+            Scoring ticker and calculating outlook…
+          </div>
+        )}
+
+        {searchError && (
+          <div className="search-error-banner">
+            <span>{searchError}</span>
+            <button
+              type="button"
+              className="dash-search-clear"
+              aria-label="Dismiss error"
+              onClick={() => setSearchError(null)}
+            >
+              <X size={15} />
+            </button>
+          </div>
+        )}
+
+        {searchedPicks.length > 0 && (
+          <div className="search-result-section">
+            <div className="search-result-bar">
+              <span className="search-result-label">
+                {searchedPicks.length === 1
+                  ? 'Search Result'
+                  : `Search Results (${searchedPicks.length})`}
+              </span>
+              <button
+                type="button"
+                className="search-result-dismiss"
+                onClick={() => setSearchedPicks([])}
+              >
+                <X size={13} /> Clear {searchedPicks.length > 1 ? 'All' : ''}
+              </button>
+            </div>
+            {searchedPicks.map((stock) => {
+              const risk = riskLabel(stock.riskRating);
+              const isCollapsed = !expanded[stock.ticker];
+              const isTipOpen = hoveredTicker === stock.ticker;
+              const reasons = stock.supportingReasons.slice(0, 3);
+              return (
+                <article
+                  key={`search-${stock.ticker}`}
+                  className={`pick-card search-result-card ${isCollapsed ? 'is-collapsed' : ''}`}
+                >
+                  <div
+                    className="pick-card-top pick-card-toggle"
+                    onClick={() => toggleOne(stock.ticker)}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={!isCollapsed}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleOne(stock.ticker);
+                      }
+                    }}
+                  >
+                    <div className="pick-identity">
+                      <span className="expand-chevron" aria-hidden="true">
+                        {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
+                      </span>
+                      <div
+                        className="pick-rank search-rank score-tip-wrap"
+                        tabIndex={0}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        #{stock.rank}
+                        <span className="score-tip-popover search-rank-tip" role="tooltip">
+                          <strong>Overall Rank #{stock.rank}</strong>
+                          <span>
+                            {stock.ticker} ranks <strong>#{stock.rank}</strong> across all tracked
+                            stocks and funds in Market Metric based on its model score (
+                            {stock.overallScore.toFixed(1)}/100).
+                          </span>
+                        </span>
+                      </div>
+                      <div className="pick-identity-text">
+                        <div className="pick-ticker-row">
+                          <span className="pick-ticker">{stock.ticker}</span>
+                          <AssetTypeBadge type={stock.assetType} />
+                          <div
+                            className="risk-tip-wrap"
+                            tabIndex={0}
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`${risk.text} explanation for ${stock.ticker}`}
+                          >
+                            <span className={`badge risk-badge-interactive ${risk.cls}`}>
+                              {risk.text}
+                            </span>
+                            <div className="risk-tip-popover" role="tooltip">
+                              <div className="risk-tip-title">
+                                {risk.text} ({stock.riskScore}/100)
+                              </div>
+                              <p className="risk-tip-summary">{risk.summary}</p>
+                              <div className="risk-tip-stats tabular">
+                                <div>
+                                  <span className="risk-tip-stat-label">Volatility</span>
+                                  <span className="risk-tip-stat-val">
+                                    {stock.annualizedVolatilityPct.toFixed(0)}%
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="risk-tip-stat-label">1Y Max Drop</span>
+                                  <span className="risk-tip-stat-val">
+                                    {stock.maxDrawdown1YPct.toFixed(0)}%
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="risk-tip-stat-label">Beta</span>
+                                  <span className="risk-tip-stat-val">
+                                    {stock.fundamentals.beta != null
+                                      ? stock.fundamentals.beta.toFixed(2)
+                                      : '—'}
+                                  </span>
+                                </div>
+                              </div>
+                              {stock.riskFactors[0] && (
+                                <p className="risk-tip-factor">Key factor: {stock.riskFactors[0]}</p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div
+                            className="why-buy-wrap"
+                            onMouseEnter={() => setHoveredTicker(stock.ticker)}
+                            onMouseLeave={() =>
+                              setHoveredTicker((prev) => (prev === stock.ticker ? null : prev))
+                            }
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              className="why-buy-trigger"
+                              aria-label={`Why ${stock.ticker} is ranked here`}
+                              onFocus={() => setHoveredTicker(stock.ticker)}
+                              onBlur={() =>
+                                setHoveredTicker((prev) => (prev === stock.ticker ? null : prev))
+                              }
+                            >
+                              <Sparkles size={13} />
+                              <span>Why buy?</span>
+                            </button>
+
+                            {isTipOpen && (
+                              <div className="why-buy-popover" role="tooltip">
+                                <div className="why-buy-title">
+                                  Why {stock.ticker} looks strong
+                                </div>
+                                {reasons.length > 0 ? (
+                                  <ul className="why-buy-list">
+                                    {reasons.map((r, i) => (
+                                      <li key={i}>{r}</li>
+                                    ))}
+                                  </ul>
+                                ) : (
+                                  <p className="why-buy-empty">
+                                    Multi-factor score ({stock.overallScore.toFixed(0)}/100) in{' '}
+                                    {stock.sector}.
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="pick-name">{stock.name}</div>
+                      </div>
+                    </div>
+
+                    <div className="pick-right-summary">
+                      {isCollapsed && (
+                        <div className="pick-compact-outlook">
+                          {HORIZON_META.map(({ key, title, fallbackRange }) => {
+                            const hp = stock.predictions[key];
+                            const shortLabel = title.split('-')[0];
+                            const windowRange = hp.label || fallbackRange;
+                            return (
+                              <span
+                                key={key}
+                                className="compact-horizon-pill score-tip-wrap tabular"
+                                tabIndex={0}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <span className="compact-horizon-key">{shortLabel}:</span>{' '}
+                                <strong
+                                  className={hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'}
+                                >
+                                  {fmtPct(hp.expectedReturnPct)}
+                                </strong>
+                                <span className="score-tip-popover" role="tooltip">
+                                  <strong>
+                                    {title} ({windowRange})
+                                  </strong>
+                                  <span>
+                                    Estimated return of{' '}
+                                    <strong
+                                      className={
+                                        hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'
+                                      }
+                                    >
+                                      {fmtPct(hp.expectedReturnPct)}
+                                    </strong>{' '}
+                                    over the next {windowRange.toLowerCase()}, with a{' '}
+                                    <strong>{Math.round(hp.outperformanceProbability)}%</strong>{' '}
+                                    chance of beating {stock.benchmarkTicker}.
+                                  </span>
+                                </span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <div className="pick-price-block">
+                        <div
+                          className="score-tip-wrap"
+                          tabIndex={0}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="pick-score tabular text-sky">
+                            {stock.overallScore.toFixed(0)}
+                            <span className="pick-score-denom">/100</span>
+                          </div>
+                          <span className="score-tip-popover" role="tooltip">
+                            <strong>Model Score ({stock.overallScore.toFixed(1)}/100)</strong>
+                            <span>
+                              Combines 15 factors—momentum, trend, valuation, quality, growth,
+                              income, and volatility—into one ranking. Higher means stronger
+                              historical odds of beating the benchmark, not a guarantee.
+                            </span>
+                          </span>
+                        </div>
+
+                        <div
+                          className="score-tip-wrap"
+                          tabIndex={0}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="pick-change tabular text-muted score-sub-hover">
+                            {stock.fundamentals.peRatio != null
+                              ? `P/E ${stock.fundamentals.peRatio.toFixed(1)}`
+                              : stock.fundamentals.expenseRatio != null
+                              ? `Fee ${stock.fundamentals.expenseRatio.toFixed(2)}%`
+                              : 'Quant Score'}
+                          </div>
+                          <span className="score-tip-popover" role="tooltip">
+                            <strong>
+                              {stock.fundamentals.peRatio != null
+                                ? 'P/E Ratio'
+                                : stock.fundamentals.expenseRatio != null
+                                ? 'Expense Ratio'
+                                : 'Quant Score'}
+                            </strong>
+                            <span>
+                              {stock.fundamentals.peRatio != null
+                                ? METRIC_DESCRIPTIONS.pe
+                                : stock.fundamentals.expenseRatio != null
+                                ? METRIC_DESCRIPTIONS.expenseRatio
+                                : 'Composite multi-factor ranking score out of 100.'}
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {!isCollapsed && (
+                    <>
+                      <div className="prognosis-grid">
+                        {HORIZON_META.map(({ key, title, fallbackRange }) => {
+                          const hp = stock.predictions[key];
+                          const outlook = getOutlook(hp);
+                          return (
+                            <div key={key} className="prognosis-box">
+                              <div className="prognosis-header">
+                                <span className="prognosis-title">{title}</span>
+                                <span className="prognosis-range">
+                                  {hp.label || fallbackRange}
+                                </span>
+                              </div>
+                              <div
+                                className={`prognosis-return tabular ${
+                                  hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'
+                                }`}
+                              >
+                                {fmtPct(hp.expectedReturnPct)}
+                              </div>
+                              <div className="prognosis-meta">
+                                <span className={`outlook-pill outlook-${outlook.tone}`}>
+                                  {outlook.label}
+                                </span>
+                                <span className="prognosis-prob tabular">
+                                  {Math.round(hp.outperformanceProbability)}% beat odds
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="key-metrics-strip">
+                        <div className="metric-chip">
+                          <MetricLabel
+                            label="P/E Ratio"
+                            description={METRIC_DESCRIPTIONS.pe}
+                            align="left"
+                          />
+                          <span className="metric-chip-value tabular">
+                            {fmtRatio(stock.fundamentals.peRatio)}
+                          </span>
+                        </div>
+                        <div className="metric-chip">
+                          <MetricLabel
+                            label="Forward P/E"
+                            description={METRIC_DESCRIPTIONS.fwdPe}
+                          />
+                          <span className="metric-chip-value tabular">
+                            {fmtRatio(stock.fundamentals.forwardPe)}
+                          </span>
+                        </div>
+                        <div className="metric-chip">
+                          <MetricLabel
+                            label="Market Cap"
+                            description={METRIC_DESCRIPTIONS.marketCap}
+                          />
+                          <span className="metric-chip-value tabular">
+                            {fmtMarketCap(stock.fundamentals.marketCapBillions)}
+                          </span>
+                        </div>
+                        <div className="metric-chip">
+                          <MetricLabel
+                            label="Div. Yield"
+                            description={METRIC_DESCRIPTIONS.divYield}
+                          />
+                          <span className="metric-chip-value tabular">
+                            {stock.fundamentals.dividendYield != null
+                              ? `${stock.fundamentals.dividendYield.toFixed(2)}%`
+                              : '—'}
+                          </span>
+                        </div>
+                        <div className="metric-chip">
+                          {stock.assetType !== 'STOCK' && stock.fundamentals.expenseRatio != null ? (
+                            <>
+                              <MetricLabel
+                                label="Expense Ratio"
+                                description={METRIC_DESCRIPTIONS.expenseRatio}
+                              />
+                              <span className="metric-chip-value tabular">
+                                {stock.fundamentals.expenseRatio.toFixed(2)}%
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <MetricLabel
+                                label="Rev. Growth"
+                                description={METRIC_DESCRIPTIONS.revGrowth}
+                              />
+                              <span
+                                className={`metric-chip-value tabular ${
+                                  (stock.fundamentals.revenueGrowthYoY ?? 0) >= 0
+                                    ? 'text-pos'
+                                    : 'text-neg'
+                                }`}
+                              >
+                                {fmtPct(stock.fundamentals.revenueGrowthYoY)}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        <div className="metric-chip">
+                          <MetricLabel
+                            label="Beta"
+                            description={METRIC_DESCRIPTIONS.beta}
+                            align="right"
+                          />
+                          <span className="metric-chip-value tabular">
+                            {stock.fundamentals.beta != null
+                              ? stock.fundamentals.beta.toFixed(2)
+                              : '—'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="pick-card-footer">
+                        <span className="pick-reason">
+                          {stock.supportingReasons[0] ??
+                            `${stock.sector} · Score ${stock.overallScore.toFixed(0)}/100`}
+                        </span>
+                        <button
+                          type="button"
+                          className="pick-detail-link"
+                          onClick={() => onViewDetails(stock.ticker)}
+                        >
+                          Details <ChevronRight size={15} />
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+        {picks.map((stock, idx) => {
+          const risk = riskLabel(stock.riskRating);
+          const isCollapsed = !expanded[stock.ticker];
+          const isTipOpen = hoveredTicker === stock.ticker;
+          const reasons = stock.supportingReasons.slice(0, 3);
+
+          return (
+            <article key={stock.ticker} className={`pick-card ${isCollapsed ? 'is-collapsed' : ''}`}>
+              <div
+                className="pick-card-top pick-card-toggle"
+                onClick={() => toggleOne(stock.ticker)}
+                role="button"
+                tabIndex={0}
+                aria-expanded={!isCollapsed}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleOne(stock.ticker);
+                  }
+                }}
+              >
+                <div className="pick-identity">
+                  <span className="expand-chevron" aria-hidden="true">
+                    {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
+                  </span>
+                  <div className="pick-rank">{idx + 1}</div>
+                  <div className="pick-identity-text">
+                    <div className="pick-ticker-row">
+                      <span className="pick-ticker">{stock.ticker}</span>
+                      <AssetTypeBadge type={stock.assetType} />
+                      <div
+                        className="risk-tip-wrap"
+                        tabIndex={0}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${risk.text} explanation for ${stock.ticker}`}
+                      >
+                        <span className={`badge risk-badge-interactive ${risk.cls}`}>
+                          {risk.text}
+                        </span>
+                        <div className="risk-tip-popover" role="tooltip">
+                          <div className="risk-tip-title">
+                            {risk.text} ({stock.riskScore}/100)
+                          </div>
+                          <p className="risk-tip-summary">{risk.summary}</p>
+                          <div className="risk-tip-stats tabular">
+                            <div>
+                              <span className="risk-tip-stat-label">Volatility</span>
+                              <span className="risk-tip-stat-val">
+                                {stock.annualizedVolatilityPct.toFixed(0)}%
+                              </span>
+                            </div>
+                            <div>
+                              <span className="risk-tip-stat-label">1Y Max Drop</span>
+                              <span className="risk-tip-stat-val">
+                                {stock.maxDrawdown1YPct.toFixed(0)}%
+                              </span>
+                            </div>
+                            <div>
+                              <span className="risk-tip-stat-label">Beta</span>
+                              <span className="risk-tip-stat-val">
+                                {stock.fundamentals.beta != null
+                                  ? stock.fundamentals.beta.toFixed(2)
+                                  : '—'}
+                              </span>
+                            </div>
+                          </div>
+                          {stock.riskFactors[0] && (
+                            <p className="risk-tip-factor">Key factor: {stock.riskFactors[0]}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div
+                        className="why-buy-wrap"
+                        onMouseEnter={() => setHoveredTicker(stock.ticker)}
+                        onMouseLeave={() =>
+                          setHoveredTicker((prev) => (prev === stock.ticker ? null : prev))
+                        }
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <button
+                          type="button"
+                          className="why-buy-trigger"
+                          aria-label={`Why ${stock.ticker} is a good buy`}
+                          onFocus={() => setHoveredTicker(stock.ticker)}
+                          onBlur={() =>
+                            setHoveredTicker((prev) => (prev === stock.ticker ? null : prev))
+                          }
+                        >
+                          <Sparkles size={13} />
+                          <span>Why buy?</span>
+                        </button>
+
+                        {isTipOpen && (
+                          <div className="why-buy-popover" role="tooltip">
+                            <div className="why-buy-title">
+                              Why {stock.ticker} looks strong
+                            </div>
+                            {reasons.length > 0 ? (
+                              <ul className="why-buy-list">
+                                {reasons.map((r, i) => (
+                                  <li key={i}>{r}</li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="why-buy-empty">
+                                High multi-factor score ({stock.overallScore.toFixed(0)}/100) in{' '}
+                                {stock.sector}.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="pick-name">{stock.name}</div>
+                  </div>
+                </div>
+
+                <div className="pick-right-summary">
+                  {isCollapsed && (
+                    <div className="pick-compact-outlook">
+                      {HORIZON_META.map(({ key, title, fallbackRange }) => {
+                        const hp = stock.predictions[key];
+                        const shortLabel = title.split('-')[0];
+                        const windowRange = hp.label || fallbackRange;
+                        return (
+                          <span
+                            key={key}
+                            className="compact-horizon-pill score-tip-wrap tabular"
+                            tabIndex={0}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span className="compact-horizon-key">{shortLabel}:</span>{' '}
+                            <strong
+                              className={hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'}
+                            >
+                              {fmtPct(hp.expectedReturnPct)}
+                            </strong>
+                            <span className="score-tip-popover" role="tooltip">
+                              <strong>
+                                {title} ({windowRange})
+                              </strong>
+                              <span>
+                                Estimated return of{' '}
+                                <strong
+                                  className={hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'}
+                                >
+                                  {fmtPct(hp.expectedReturnPct)}
+                                </strong>{' '}
+                                over the next {windowRange.toLowerCase()}, with a{' '}
+                                <strong>{Math.round(hp.outperformanceProbability)}%</strong> chance
+                                of beating {stock.benchmarkTicker}.
+                              </span>
+                            </span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="pick-price-block">
+                    <div
+                      className="score-tip-wrap"
+                      tabIndex={0}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="pick-score tabular text-sky">
+                        {stock.overallScore.toFixed(0)}
+                        <span className="pick-score-denom">/100</span>
+                      </div>
+                      <span className="score-tip-popover" role="tooltip">
+                        <strong>Model Score ({stock.overallScore.toFixed(1)}/100)</strong>
+                        <span>
+                          Combines 15 factors—momentum, trend, valuation, quality, growth, income,
+                          and volatility—into one ranking. Higher means stronger historical odds of
+                          beating the benchmark, not a guarantee.
+                        </span>
+                      </span>
+                    </div>
+
+                    <div
+                      className="score-tip-wrap"
+                      tabIndex={0}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="pick-change tabular text-muted score-sub-hover">
+                        {stock.fundamentals.peRatio != null
+                          ? `P/E ${stock.fundamentals.peRatio.toFixed(1)}`
+                          : stock.fundamentals.expenseRatio != null
+                          ? `Fee ${stock.fundamentals.expenseRatio.toFixed(2)}%`
+                          : 'Quant Score'}
+                      </div>
+                      <span className="score-tip-popover" role="tooltip">
+                        <strong>
+                          {stock.fundamentals.peRatio != null
+                            ? 'P/E Ratio'
+                            : stock.fundamentals.expenseRatio != null
+                            ? 'Expense Ratio'
+                            : 'Quant Score'}
+                        </strong>
+                        <span>
+                          {stock.fundamentals.peRatio != null
+                            ? METRIC_DESCRIPTIONS.pe
+                            : stock.fundamentals.expenseRatio != null
+                            ? METRIC_DESCRIPTIONS.expenseRatio
+                            : 'Composite multi-factor ranking score out of 100.'}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {!isCollapsed && (
+                <>
+                  <div className="prognosis-grid">
+                    {HORIZON_META.map(({ key, title, fallbackRange }) => {
+                      const hp = stock.predictions[key];
+                      const outlook = getOutlook(hp);
+                      return (
+                        <div key={key} className="prognosis-box">
+                          <div className="prognosis-header">
+                            <span className="prognosis-title">{title}</span>
+                            <span className="prognosis-range">{hp.label || fallbackRange}</span>
+                          </div>
+                          <div
+                            className={`prognosis-return tabular ${
+                              hp.expectedReturnPct >= 0 ? 'text-pos' : 'text-neg'
+                            }`}
+                          >
+                            {fmtPct(hp.expectedReturnPct)}
+                          </div>
+                          <div className="prognosis-meta">
+                            <span className={`outlook-pill outlook-${outlook.tone}`}>
+                              {outlook.label}
+                            </span>
+                            <span className="prognosis-prob tabular">
+                              {Math.round(hp.outperformanceProbability)}% beat odds
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="key-metrics-strip">
+                    <div className="metric-chip">
+                      <MetricLabel label="P/E Ratio" description={METRIC_DESCRIPTIONS.pe} align="left" />
+                      <span className="metric-chip-value tabular">
+                        {fmtRatio(stock.fundamentals.peRatio)}
+                      </span>
+                    </div>
+                    <div className="metric-chip">
+                      <MetricLabel label="Forward P/E" description={METRIC_DESCRIPTIONS.fwdPe} />
+                      <span className="metric-chip-value tabular">
+                        {fmtRatio(stock.fundamentals.forwardPe)}
+                      </span>
+                    </div>
+                    <div className="metric-chip">
+                      <MetricLabel label="Market Cap" description={METRIC_DESCRIPTIONS.marketCap} />
+                      <span className="metric-chip-value tabular">
+                        {fmtMarketCap(stock.fundamentals.marketCapBillions)}
+                      </span>
+                    </div>
+                    <div className="metric-chip">
+                      <MetricLabel label="Div. Yield" description={METRIC_DESCRIPTIONS.divYield} />
+                      <span className="metric-chip-value tabular">
+                        {stock.fundamentals.dividendYield != null
+                          ? `${stock.fundamentals.dividendYield.toFixed(2)}%`
+                          : '—'}
+                      </span>
+                    </div>
+                    <div className="metric-chip">
+                      {stock.assetType !== 'STOCK' && stock.fundamentals.expenseRatio != null ? (
+                        <>
+                          <MetricLabel
+                            label="Expense Ratio"
+                            description={METRIC_DESCRIPTIONS.expenseRatio}
+                          />
+                          <span className="metric-chip-value tabular">
+                            {stock.fundamentals.expenseRatio.toFixed(2)}%
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <MetricLabel
+                            label="Rev. Growth"
+                            description={METRIC_DESCRIPTIONS.revGrowth}
+                          />
+                          <span
+                            className={`metric-chip-value tabular ${
+                              (stock.fundamentals.revenueGrowthYoY ?? 0) >= 0 ? 'text-pos' : 'text-neg'
+                            }`}
+                          >
+                            {fmtPct(stock.fundamentals.revenueGrowthYoY)}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <div className="metric-chip">
+                      <MetricLabel label="Beta" description={METRIC_DESCRIPTIONS.beta} align="right" />
+                      <span className="metric-chip-value tabular">
+                        {stock.fundamentals.beta != null ? stock.fundamentals.beta.toFixed(2) : '—'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="pick-card-footer">
+                    <span className="pick-reason">
+                      {stock.supportingReasons[0] ??
+                        `${stock.sector} · Score ${stock.overallScore.toFixed(0)}/100`}
+                    </span>
+                    <button
+                      type="button"
+                      className="pick-detail-link"
+                      onClick={() => onViewDetails(stock.ticker)}
+                    >
+                      Details <ChevronRight size={15} />
+                    </button>
+                  </div>
+                </>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Collapsible "How Market Metric Works" card (collapsed by default) */}
+      <section id="how-it-works" className="about-card">
+        <button
+          type="button"
+          className="about-card-toggle"
+          onClick={() => setAboutOpen((prev) => !prev)}
+          aria-expanded={aboutOpen}
         >
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 14.5 }}>
-              Want to verify how past Top 5 picks actually performed?
-            </div>
-            <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-              Every recommendation is stored as an immutable historical snapshot and tracked against actual split- and dividend-adjusted returns.
-            </div>
+          <span className="expand-chevron" aria-hidden="true">
+            {aboutOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+          </span>
+          <div className="about-card-titles">
+            <span className="about-card-title">How Market Metric Works</span>
+            <span className="about-card-sub">
+              What this app does and how it makes its predictions
+            </span>
           </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button className="btn" onClick={() => onNavigate('history')}>
-              View Prediction History
-            </button>
-            <button className="btn btn-primary" onClick={() => onNavigate('model')}>
-              Audit Model Accuracy
-            </button>
+        </button>
+
+        {aboutOpen && (
+          <div className="about-card-body">
+            <div className="about-grid">
+              <div className="about-block">
+                <h3 className="about-heading">What This App Does</h3>
+                <p className="about-text">
+                  Market Metric scans individual stocks, ETFs, index funds, and mutual funds using
+                  historical market prices and financial fundamentals, then highlights the{' '}
+                  <strong>Top 5 Picks</strong> with plain-English short, medium, and long-term
+                  outlooks. Every day it saves those picks as locked snapshots so you can verify how
+                  they actually performed on the <strong>Prediction History</strong> page.
+                </p>
+              </div>
+
+              <div className="about-block">
+                <h3 className="about-heading">How Predictions Are Made</h3>
+                <ul className="about-list">
+                  <li>
+                    <strong>15 evidence-based factors:</strong> Scores each stock or fund on price
+                    momentum, trend strength, valuation (P/E, cash flow), business quality, growth,
+                    dividends, and volatility.
+                  </li>
+                  <li>
+                    <strong>No peeking ahead:</strong> Models are trained using walk-forward testing
+                    on past data only, adjusting for whether the market is bullish, bearish,
+                    sideways, or volatile.
+                  </li>
+                  <li>
+                    <strong>Return &amp; risk kept separate:</strong> Estimates expected return and
+                    the odds of beating its benchmark (like SPY) separately from downside risk.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <p className="about-note">
+              <strong>Where benchmarks come from:</strong> Each pick is matched to a market
+              benchmark—such as <strong>SPY</strong> (S&amp;P 500) for broad US stocks &amp; funds,{' '}
+              <strong>QQQ</strong> (Nasdaq-100) for tech/growth stocks, or <strong>BND</strong> for
+              bond funds—using split- and dividend-adjusted total-return prices from{' '}
+              <strong>Yahoo Finance</strong>. You can hover over any <em>Beat / Trailed</em> badge
+              in <strong>Prediction History</strong> to see the exact benchmark comparison.
+            </p>
+
+            <p className="about-note">
+              Data comes from Yahoo Finance total-return price history and FRED macroeconomic
+              indicators (falling back to cached history when offline). All forecasts are
+              probability-based estimates—not guarantees or financial advice.
+            </p>
           </div>
-        </div>
-      </CollapsibleSection>
-    </>
+        )}
+      </section>
+    </div>
   );
 };

@@ -1,519 +1,842 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronDown, ChevronUp, Lock, RefreshCw } from 'lucide-react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
-import { HistoryAnalyticsSummary, PredictionSnapshotRecord } from '../../shared/types';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import { IndexPerformanceItem, PredictionEvaluation, PredictionSnapshotRecord } from '../../shared/types';
 import { apiClient } from '../api/client';
-import { InfoTooltip } from '../components/InfoTooltip';
-import {
-  AssetTypeBadge,
-  assetTypeLabel,
-  fmtCurrency,
-  fmtPct,
-  RegimeBadge,
-  RiskBadge,
-} from '../components/MetricBadge';
+import { fmtCurrency, fmtPct } from '../components/MetricBadge';
 
 interface HistoryPageProps {
   onDrillDown: (ticker: string) => void;
 }
 
-const WINDOWS = ['ALL', '1M', '3M', '6M', '1Y', '3Y'] as const;
+const INDEX_DESCRIPTIONS: Record<string, string> = {
+  SPY: 'Tracks the 500 largest US public companies—the most widely used benchmark for the overall US stock market.',
+  QQQ: 'Tracks the 100 largest non-financial companies on the Nasdaq, heavily tilted toward technology and growth stocks.',
+  IWM: 'Tracks 2,000 smaller US companies (small-caps), reflecting domestic economic trends with bigger swings.',
+  DIA: 'Tracks 30 prominent blue-chip US companies across major industries (the Dow Jones Industrial Average).',
+  BND: 'Tracks the broad US investment-grade bond market, including Treasuries, corporate, and mortgage-backed bonds.',
+};
+
+type ViewMode = 'stock' | 'date';
+type RunFilter = 'ALL' | 'LIVE_SNAPSHOT';
+
+function formatDate(dateStr: string): string {
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatRelativeAge(dateStr: string, daysElapsed?: number): string {
+  let days = daysElapsed;
+  if (days === undefined) {
+    const parsed = new Date(`${dateStr}T00:00:00Z`).getTime();
+    if (!Number.isNaN(parsed)) {
+      days = Math.max(0, Math.round((Date.now() - parsed) / (24 * 60 * 60 * 1000)));
+    }
+  }
+  if (days === undefined || days === 0) return 'Today';
+  if (days === 1) return '1 day ago';
+  if (days < 14) return `${days} days ago`;
+  if (days < 60) {
+    const weeks = Math.round(days / 7);
+    return weeks === 1 ? '1 week ago' : `${weeks} weeks ago`;
+  }
+  const months = Math.round(days / 30);
+  if (months < 12) return months === 1 ? '1 month ago' : `${months} months ago`;
+  const years = (days / 365).toFixed(1).replace(/\.0$/, '');
+  return years === '1' ? '1 year ago' : `${years} years ago`;
+}
+
+function getSinceThenEval(s: PredictionSnapshotRecord): PredictionEvaluation | undefined {
+  return (
+    s.evaluations['CURRENT'] ??
+    s.evaluations['1Y'] ??
+    s.evaluations['6M'] ??
+    s.evaluations['3M'] ??
+    s.evaluations['1M']
+  );
+}
+
+const VsMarketBadge: React.FC<{
+  ticker: string;
+  benchmark: string;
+  ev: PredictionEvaluation;
+}> = ({ ticker, benchmark, ev }) => {
+  const beat = ev.outperformedBenchmark;
+  const days = ev.daysElapsed;
+  const periodLabel = days === 1 ? '1 day' : `${days} days`;
+  return (
+    <span className="vs-tip-wrap" tabIndex={0} onClick={(e) => e.stopPropagation()}>
+      <span className={`badge vs-badge-interactive ${beat ? 'badge-emerald' : 'badge-rose'}`}>
+        {beat ? 'Beat' : 'Trailed'} {fmtPct(ev.actualAlphaPct)}
+      </span>
+      <span className="vs-tip-popover" role="tooltip">
+        <strong className={beat ? 'text-pos' : 'text-neg'}>
+          {beat ? 'Beat' : 'Trailed'} {benchmark} by {fmtPct(ev.actualAlphaPct)}
+        </strong>
+        <span>
+          <strong>{ticker}</strong> returned{' '}
+          <strong className={ev.actualTotalReturnPct >= 0 ? 'text-pos' : 'text-neg'}>
+            {fmtPct(ev.actualTotalReturnPct)}
+          </strong>{' '}
+          while <strong>{benchmark}</strong> returned{' '}
+          <strong className={ev.benchmarkReturnPct >= 0 ? 'text-pos' : 'text-neg'}>
+            {fmtPct(ev.benchmarkReturnPct)}
+          </strong>{' '}
+          over the same {periodLabel}.
+        </span>
+      </span>
+    </span>
+  );
+};
+
+interface StockGroup {
+  ticker: string;
+  name: string;
+  isStock: boolean;
+  items: PredictionSnapshotRecord[];
+  firstDate: string;
+  latestDate: string;
+  latestPrice: number | null;
+  avgReturnPct: number | null;
+  beatCount: number;
+  evaluatedCount: number;
+}
+
+interface DateGroup {
+  date: string;
+  isLive: boolean;
+  daysElapsed: number;
+  items: PredictionSnapshotRecord[];
+  avgReturnPct: number | null;
+  beatCount: number;
+  evaluatedCount: number;
+}
 
 export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
-  const [windowFilter, setWindowFilter] = useState<string>('ALL');
+  const [viewMode, setViewMode] = useState<ViewMode>('stock');
+  const [runFilter, setRunFilter] = useState<RunFilter>('ALL');
+  const [stocksOnly, setStocksOnly] = useState<boolean>(false);
+  const [expandedTickers, setExpandedTickers] = useState<Record<string, boolean>>({});
   const [snapshots, setSnapshots] = useState<PredictionSnapshotRecord[]>([]);
-  const [analytics, setAnalytics] = useState<HistoryAnalyticsSummary | null>(null);
+  const [indices, setIndices] = useState<IndexPerformanceItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [typeFilter, setTypeFilter] = useState<'ALL' | 'LIVE_SNAPSHOT' | 'BACKFILLED_WALK_FORWARD'>('ALL');
-
-  const load = async (win: string) => {
-    setLoading(true);
-    try {
-      const res = await apiClient.getHistory(win);
-      setSnapshots(res.snapshots);
-      setAnalytics(res.analytics);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [picksOpen, setPicksOpen] = useState(true);
+  const [indicesOpen, setIndicesOpen] = useState(true);
 
   useEffect(() => {
-    load(windowFilter);
-  }, [windowFilter]);
+    let cancelled = false;
+    setLoading(true);
+    Promise.all([
+      apiClient.getHistory('ALL'),
+      apiClient.getMarketOverview().catch(() => null),
+    ])
+      .then(([histRes, marketRes]) => {
+        if (cancelled) return;
+        setSnapshots(histRes.snapshots);
+        if (marketRes?.indices) setIndices(marketRes.indices);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  const filteredSnapshots = snapshots.filter((s) =>
-    typeFilter === 'ALL' ? true : s.snapshotType === typeFilter
-  );
+  const filtered = useMemo(() => {
+    return snapshots.filter((s) => {
+      if (runFilter === 'LIVE_SNAPSHOT' && s.snapshotType !== 'LIVE_SNAPSHOT') return false;
+      if (stocksOnly && s.assetType !== 'STOCK') return false;
+      return true;
+    });
+  }, [snapshots, runFilter, stocksOnly]);
 
-  const getSelectedEval = (s: PredictionSnapshotRecord) => {
-    if (windowFilter !== 'ALL' && s.evaluations[windowFilter]) {
-      return s.evaluations[windowFilter];
+  const stockGroups = useMemo<StockGroup[]>(() => {
+    const map = new Map<string, PredictionSnapshotRecord[]>();
+    for (const s of filtered) {
+      const list = map.get(s.ticker) ?? [];
+      list.push(s);
+      map.set(s.ticker, list);
     }
-    return (
-      s.evaluations['1Y'] ??
-      s.evaluations['6M'] ??
-      s.evaluations['3M'] ??
-      s.evaluations['1M'] ??
-      s.evaluations['CURRENT']
-    );
+
+    return Array.from(map.entries())
+      .map(([ticker, rawItems]) => {
+        const items = [...rawItems].sort((a, b) =>
+          b.recommendationDate.localeCompare(a.recommendationDate)
+        );
+        const evals = items
+          .map((i) => getSinceThenEval(i))
+          .filter((e): e is PredictionEvaluation => Boolean(e));
+        const moved = evals.filter((e) => e.daysElapsed > 0);
+        const latestEval = evals[0];
+        const avgReturnPct =
+          moved.length > 0
+            ? moved.reduce((sum, e) => sum + e.actualTotalReturnPct, 0) / moved.length
+            : null;
+        const beatCount = moved.filter((e) => e.outperformedBenchmark).length;
+
+        return {
+          ticker,
+          name: items[0].name,
+          isStock: items[0].assetType === 'STOCK',
+          items,
+          firstDate: items[items.length - 1].recommendationDate,
+          latestDate: items[0].recommendationDate,
+          latestPrice: latestEval?.actualPrice ?? items[0].originalPrice,
+          avgReturnPct,
+          beatCount,
+          evaluatedCount: moved.length,
+        };
+      })
+      .sort((a, b) => {
+        if (b.items.length !== a.items.length) return b.items.length - a.items.length;
+        return (b.avgReturnPct ?? -999) - (a.avgReturnPct ?? -999);
+      });
+  }, [filtered]);
+
+  const dateGroups = useMemo<DateGroup[]>(() => {
+    const map = new Map<string, PredictionSnapshotRecord[]>();
+    for (const s of filtered) {
+      const list = map.get(s.recommendationDate) ?? [];
+      list.push(s);
+      map.set(s.recommendationDate, list);
+    }
+
+    return Array.from(map.keys())
+      .sort((a, b) => b.localeCompare(a))
+      .map((date) => {
+        const items = (map.get(date) ?? []).sort((a, b) => b.originalScore - a.originalScore);
+        const isLive = items.some((i) => i.snapshotType === 'LIVE_SNAPSHOT');
+        const evals = items
+          .map((i) => getSinceThenEval(i))
+          .filter((e): e is PredictionEvaluation => Boolean(e));
+        const elapsed = evals.length > 0 ? Math.max(...evals.map((e) => e.daysElapsed)) : 0;
+        const moved = evals.filter((e) => e.daysElapsed > 0);
+        const avgReturnPct =
+          moved.length > 0
+            ? moved.reduce((sum, e) => sum + e.actualTotalReturnPct, 0) / moved.length
+            : null;
+        const beatCount = moved.filter((e) => e.outperformedBenchmark).length;
+
+        return {
+          date,
+          isLive,
+          daysElapsed: elapsed,
+          items,
+          avgReturnPct,
+          beatCount,
+          evaluatedCount: moved.length,
+        };
+      });
+  }, [filtered]);
+
+  const overallStats = useMemo(() => {
+    const movedEvals = filtered
+      .map((s) => getSinceThenEval(s))
+      .filter((e): e is PredictionEvaluation => Boolean(e && e.daysElapsed > 0));
+    const total = movedEvals.length;
+    const beatPct =
+      total > 0 ? (movedEvals.filter((e) => e.outperformedBenchmark).length / total) * 100 : 0;
+    const avgRet =
+      total > 0 ? movedEvals.reduce((sum, e) => sum + e.actualTotalReturnPct, 0) / total : 0;
+
+    // Top 5 unique picks ranked by average excess return (alpha) vs their benchmark
+    const topPerformers = stockGroups
+      .map((group) => {
+        const moved = group.items
+          .map((i) => getSinceThenEval(i))
+          .filter((e): e is PredictionEvaluation => Boolean(e && e.daysElapsed > 0));
+        if (moved.length === 0) return null;
+        const avgAlphaPct = moved.reduce((sum, e) => sum + e.actualAlphaPct, 0) / moved.length;
+        const avgDays = Math.round(moved.reduce((sum, e) => sum + e.daysElapsed, 0) / moved.length);
+        return {
+          ticker: group.ticker,
+          name: group.name,
+          benchmark: group.items[0].benchmarkTicker,
+          avgAlphaPct,
+          avgDays,
+          count: moved.length,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x && x.avgAlphaPct > 0))
+      .sort((a, b) => b.avgAlphaPct - a.avgAlphaPct)
+      .slice(0, 5);
+
+    const movedDates = filtered
+      .filter((s) => {
+        const ev = getSinceThenEval(s);
+        return Boolean(ev && ev.daysElapsed > 0);
+      })
+      .map((s) => s.recommendationDate)
+      .sort();
+    const earliestDate = movedDates[0] ?? null;
+
+    return {
+      uniqueCount: stockGroups.length,
+      evaluatedCount: total,
+      beatPct,
+      avgRet,
+      topPerformers,
+      earliestDate,
+    };
+  }, [filtered, stockGroups]);
+
+  const toggleTicker = (ticker: string) => {
+    setExpandedTickers((prev) => ({ ...prev, [ticker]: !prev[ticker] }));
   };
 
-  const horizonChartData =
-    analytics?.byHorizon.map((h) => ({
-      window: h.window,
-      Predicted: h.avgPredictedPct,
-      Actual: h.avgActualPct,
-      Alpha: h.avgAlphaPct,
-    })) ?? [];
-
   return (
-    <>
-      <div className="section-header">
+    <div className="simple-page">
+      <div className="simple-page-header">
         <div>
-          <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Lock size={17} className="text-sky" />
-            Immutable Prediction History & Outcome Audit
-            <InfoTooltip
-              title="Why Immutable History Matters"
-              content="Every recommendation is permanently frozen when created (price, score, forecasts, and indicators). Actual market performance is then tracked over 1M, 3M, 6M, 1Y, and 3Y windows to objectively measure whether the engine adds real value."
-              align="left"
-            />
-          </h2>
-          <p className="section-sub">
-            Snapshots are locked in SQLite via immutability triggers so past forecasts cannot be altered retroactively. Actual returns are corporate-action adjusted.
+          <h1 className="simple-title">Prediction History</h1>
+          <p className="simple-subtitle">
+            Each stock or fund appears once—click a row to see every date it was picked and how it did
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <div className="pill-group">
-            {WINDOWS.map((w) => (
-              <button
-                key={w}
-                className={`pill-tab ${windowFilter === w ? 'active' : ''}`}
-                onClick={() => setWindowFilter(w)}
-              >
-                {w === 'ALL' ? 'All Matured' : w}
-              </button>
-            ))}
+        <div className="history-controls">
+          <div className="pill-group" role="tablist" aria-label="Grouping mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'stock'}
+              className={`pill-tab ${viewMode === 'stock' ? 'active' : ''}`}
+              onClick={() => setViewMode('stock')}
+            >
+              By Stock
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'date'}
+              className={`pill-tab ${viewMode === 'date' ? 'active' : ''}`}
+              onClick={() => setViewMode('date')}
+            >
+              By Date
+            </button>
           </div>
-          <button className="btn btn-sm" onClick={() => load(windowFilter)} disabled={loading}>
-            <RefreshCw size={13} className={loading ? 'spin' : ''} /> Reload
+
+          <div className="pill-group" role="tablist" aria-label="Filter prediction runs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={runFilter === 'ALL'}
+              className={`pill-tab ${runFilter === 'ALL' ? 'active' : ''}`}
+              onClick={() => setRunFilter('ALL')}
+            >
+              All History
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={runFilter === 'LIVE_SNAPSHOT'}
+              className={`pill-tab ${runFilter === 'LIVE_SNAPSHOT' ? 'active' : ''}`}
+              onClick={() => setRunFilter('LIVE_SNAPSHOT')}
+            >
+              Live Runs
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className={`filter-chip ${stocksOnly ? 'active' : ''}`}
+            onClick={() => setStocksOnly((prev) => !prev)}
+          >
+            Stocks Only
           </button>
         </div>
       </div>
 
-      {/* Summary Statistics Tiles (each with quick info tooltip) */}
-      {analytics && (
-        <div className="grid-5">
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span>Outperformed Benchmark</span>
-              <InfoTooltip
-                title="Outperformed Benchmark (%)"
-                content="The share of matured recommendations whose actual split- and dividend-adjusted total return beat their assigned benchmark (such as SPY or QQQ) over the exact same calendar window."
-                align="left"
-              />
-            </div>
-            <div className="kpi-value tabular text-pos">{analytics.overallBeatBenchmarkPct.toFixed(1)}%</div>
-            <div className="kpi-sub">{analytics.maturedEvaluationsCount} matured evaluations</div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span>Directional Accuracy</span>
-              <InfoTooltip
-                title="Directional Accuracy"
-                content="How often the predicted direction (positive vs. negative return) matched the security's actual realized return over the evaluated time window."
-              />
-            </div>
-            <div className="kpi-value tabular text-sky">{analytics.overallDirectionAccuracyPct.toFixed(1)}%</div>
-            <div className="kpi-sub">Correct sign vs realized return</div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span>Avg Predicted vs Actual</span>
-              <InfoTooltip
-                title="Predicted vs. Actual Return & MAE"
-                content="Compares the average return originally forecasted by the model against what actually happened. Mean Absolute Error (MAE) measures the average percentage-point gap between forecast and reality—smaller is more accurate."
-              />
-            </div>
-            <div className="kpi-value tabular" style={{ fontSize: 19 }}>
-              {fmtPct(analytics.avgPredictedReturnPct)}{' '}
-              <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>vs</span>{' '}
-              <span className={analytics.avgActualReturnPct >= 0 ? 'text-pos' : 'text-neg'}>
-                {fmtPct(analytics.avgActualReturnPct)}
-              </span>
-            </div>
-            <div className="kpi-sub">Mean Abs. Error: {analytics.meanAbsoluteErrorPct.toFixed(1)}%</div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span>Avg Realized Alpha</span>
-              <InfoTooltip
-                title="Realized Alpha"
-                content="Average excess return relative to the benchmark (Actual Security Return minus Benchmark Return). Positive alpha means recommendations outperformed passive benchmark holding."
-              />
-            </div>
-            <div className={`kpi-value tabular ${analytics.avgAlphaPct >= 0 ? 'text-pos' : 'text-neg'}`}>
-              {fmtPct(analytics.avgAlphaPct)}
-            </div>
-            <div className="kpi-sub">Excess total return vs benchmark</div>
-          </div>
-
-          <div className="card">
-            <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <span>Immutable Snapshots</span>
-              <InfoTooltip
-                title="What Are Immutable Historical Snapshots?"
-                content="An immutable snapshot is a permanent, read-only record of a recommendation's original date, price, quant score, forecasts, and indicators. SQLite database triggers block any edits or deletions so historical track records stay 100% honest."
-                align="right"
-              />
-            </div>
-            <div className="kpi-value tabular">{analytics.totalSnapshots}</div>
-            <div className="kpi-sub">Append-only SQLite audit trail</div>
-          </div>
+      <div className="simple-stats-row history-stats-4">
+        <div className="simple-stat stat-tip-wrap" tabIndex={0}>
+          <div className="simple-stat-label stat-label-hover">Unique Picks</div>
+          <div className="simple-stat-value tabular">{overallStats.uniqueCount}</div>
+          <span className="stat-tip-popover" role="tooltip">
+            <strong>Unique Picks</strong>
+            <span>
+              The total number of distinct stocks and funds tracked in the current view (even if a
+              pick was recommended on multiple dates).
+            </span>
+          </span>
         </div>
-      )}
 
-      {/* Predicted vs Actual by Horizon Chart + Category/Regime Tables */}
-      {analytics && (
-        <div className="grid-2">
-          <div className="card">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}>
-              <h3 className="section-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                Predicted vs Actual Average Return by Horizon
-                <InfoTooltip
-                  title="Horizon Accuracy Comparison"
-                  content="Groups matured snapshots by holding period (1M, 3M, 6M, 1Y, 3Y) to compare the original forecasted return (blue), actual total return (green), and benchmark-relative alpha (indigo)."
-                  align="left"
-                />
-              </h3>
-            </div>
-            <p className="section-sub" style={{ marginBottom: 14 }}>
-              Compares original point-in-time forecast against realized split/dividend-adjusted return.
-            </p>
-            {horizonChartData.length > 0 ? (
-              <div style={{ width: '100%', height: 245 }}>
-                <ResponsiveContainer>
-                  <BarChart data={horizonChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                    <XAxis dataKey="window" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-                    <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: '#0f172a',
-                        border: '1px solid rgba(148,163,184,0.28)',
-                        borderRadius: 10,
-                        fontSize: 12,
-                      }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar dataKey="Predicted" fill="#38bdf8" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="Actual" fill="#10b981" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="Alpha" fill="#818cf8" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            ) : (
-              <div style={{ padding: 36, textAlign: 'center', color: 'var(--text-muted)' }}>
-                Awaiting matured milestone windows (1M / 3M / 6M / 1Y).
-              </div>
+        <div className="simple-stat stat-tip-wrap" tabIndex={0}>
+          <div className="simple-stat-label stat-label-hover">Average Change Since Pick</div>
+          <div
+            className={`simple-stat-value tabular ${
+              overallStats.avgRet >= 0 ? 'text-pos' : 'text-neg'
+            }`}
+          >
+            {overallStats.evaluatedCount > 0 ? fmtPct(overallStats.avgRet) : '—'}
+          </div>
+          <span className="stat-tip-popover" role="tooltip">
+            <strong>Average Change Since Pick</strong>
+            <span>
+              The average percentage gain or loss across all past picks from the price on the day
+              each pick was made up to today (including splits and dividends). Today&apos;s new picks
+              aren&apos;t counted until a full day has passed.
+            </span>
+          </span>
+        </div>
+
+        <div className="simple-stat stat-tip-wrap" tabIndex={0}>
+          <div className="simple-stat-label stat-label-hover">Beat the Market</div>
+          <div className="simple-stat-value tabular text-pos">
+            {overallStats.evaluatedCount > 0 ? `${overallStats.beatPct.toFixed(0)}%` : '—'}
+          </div>
+          <span className="stat-tip-popover" role="tooltip">
+            <strong>Beat the Market</strong>
+            <span>
+              The percentage of past picks that gained more (or lost less) than their assigned
+              benchmark—such as SPY or QQQ—over the exact same period since they were picked.
+            </span>
+          </span>
+        </div>
+
+        <div className="simple-stat top-performers-stat stat-tip-wrap" tabIndex={0}>
+          <div className="top-performers-header">
+            <div className="simple-stat-label stat-label-hover">Top 5 Performing Picks</div>
+            {overallStats.earliestDate && (
+              <span className="top-performers-period">
+                Since {formatDate(overallStats.earliestDate)}
+              </span>
             )}
           </div>
-
-          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div>
-              <h3
-                className="section-title"
-                style={{ marginBottom: 8, display: 'inline-flex', alignItems: 'center', gap: 7 }}
-              >
-                Performance by Investment Category
-                <InfoTooltip
-                  title="Category Attribution"
-                  content="Breaks down real-world accuracy separately across Stocks, ETFs, Index Funds, and Mutual Funds so you can see which asset classes the predictive model forecasts most reliably."
-                  align="right"
-                />
-              </h3>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Category</th>
-                      <th>Count</th>
-                      <th>Beat Bench</th>
-                      <th>Avg Pred</th>
-                      <th>Avg Actual</th>
-                      <th>Alpha</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {analytics.byCategory.map((c) => (
-                      <tr key={c.category}>
-                        <td style={{ fontWeight: 600 }}>{assetTypeLabel(c.category)}</td>
-                        <td className="tabular">{c.count}</td>
-                        <td className="tabular text-sky">{c.beatBenchmarkPct.toFixed(1)}%</td>
-                        <td className="tabular">{fmtPct(c.avgPredictedPct)}</td>
-                        <td className={`tabular ${c.avgActualPct >= 0 ? 'text-pos' : 'text-neg'}`}>
-                          {fmtPct(c.avgActualPct)}
-                        </td>
-                        <td className={`tabular ${c.avgAlphaPct >= 0 ? 'text-pos' : 'text-neg'}`}>
-                          {fmtPct(c.avgAlphaPct)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          {overallStats.topPerformers.length > 0 ? (
+            <div className="top-performers-list">
+              {overallStats.topPerformers.map((p) => (
+                <button
+                  key={p.ticker}
+                  type="button"
+                  className="top-performer-row"
+                  onClick={() => onDrillDown(p.ticker)}
+                  title={`${p.name}: beat ${p.benchmark} by ${fmtPct(p.avgAlphaPct)} on average across ${p.count} ${p.count === 1 ? 'pick' : 'picks'}`}
+                >
+                  <span className="top-performer-ticker">{p.ticker}</span>
+                  <span className="top-performer-alpha tabular text-pos">
+                    {fmtPct(p.avgAlphaPct)} vs {p.benchmark}
+                  </span>
+                </button>
+              ))}
             </div>
-
-            <div>
-              <h3
-                className="section-title"
-                style={{ marginBottom: 8, display: 'inline-flex', alignItems: 'center', gap: 7 }}
-              >
-                Performance by Market Regime
-                <InfoTooltip
-                  title="Regime Attribution"
-                  content="Tracks how well recommendations performed depending on the macro environment (Bull, Bear, High Volatility, or Sideways) present on the day each prediction was made."
-                  align="right"
-                />
-              </h3>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Regime at Forecast</th>
-                      <th>Count</th>
-                      <th>Beat Bench</th>
-                      <th>Avg Actual</th>
-                      <th>Avg Alpha</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {analytics.byRegime.map((r) => (
-                      <tr key={r.regime}>
-                        <td><RegimeBadge regime={r.regime} /></td>
-                        <td className="tabular">{r.count}</td>
-                        <td className="tabular text-sky">{r.beatBenchmarkPct.toFixed(1)}%</td>
-                        <td className={`tabular ${r.avgActualPct >= 0 ? 'text-pos' : 'text-neg'}`}>
-                          {fmtPct(r.avgActualPct)}
-                        </td>
-                        <td className={`tabular ${r.avgAlphaPct >= 0 ? 'text-pos' : 'text-neg'}`}>
-                          {fmtPct(r.avgAlphaPct)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          ) : (
+            <div className="simple-stat-value tabular text-muted">—</div>
+          )}
+          <span className="stat-tip-popover stat-tip-right" role="tooltip">
+            <strong>Top 5 Performing Picks</strong>
+            <span>
+              The top 5 picks ranked by how much they outperformed their benchmark on average
+              {overallStats.earliestDate
+                ? ` since ${formatDate(overallStats.earliestDate)}`
+                : ''}
+              . Click any ticker to open its chart and details.
+            </span>
+          </span>
         </div>
-      )}
+      </div>
 
-      {/* Full Immutable Snapshot Audit Table */}
-      <div className="card">
-        <div className="section-header" style={{ marginBottom: 14 }}>
-          <div>
-            <h3
-              className="section-title"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}
-            >
-              Immutable Historical Snapshots ({filteredSnapshots.length})
-              <InfoTooltip
-                title="Immutable Historical Snapshots Explained"
-                content="Each row is a tamper-proof snapshot saved in SQLite (database triggers forbid updating or deleting original predictions). 'LIVE' rows were recorded in real time; 'WALK-FWD' rows were generated strictly point-in-time on past dates without using future data."
-                align="left"
-              />
-            </h3>
-            <p className="section-sub">
-              Click a row to inspect the original supporting indicators preserved at recommendation time.
-            </p>
+      <section className="history-section-card">
+        <button
+          type="button"
+          className="history-section-toggle"
+          onClick={() => setPicksOpen((prev) => !prev)}
+          aria-expanded={picksOpen}
+        >
+          <span className="expand-chevron" aria-hidden="true">
+            {picksOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+          </span>
+          <div className="history-section-toggle-titles">
+            <span className="history-indices-title">Tracked Predictions</span>
+            <span className="history-indices-sub">
+              {overallStats.uniqueCount} unique picks across {dateGroups.length} dates
+            </span>
           </div>
-          <div className="pill-group">
-            {(
-              [
-                ['ALL', 'All Snapshots'],
-                ['LIVE_SNAPSHOT', 'Live Captured'],
-                ['BACKFILLED_WALK_FORWARD', 'Walk-Forward Seeded'],
-              ] as const
-            ).map(([k, lbl]) => (
-              <button
-                key={k}
-                className={`pill-tab ${typeFilter === k ? 'active' : ''}`}
-                onClick={() => setTypeFilter(k)}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
-        </div>
+        </button>
 
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Rec. Date</th>
-                <th>Security</th>
-                <th>Origin</th>
-                <th>Orig. Price</th>
-                <th>Score / Risk</th>
-                <th>Orig. Forecast (S / M / L)</th>
-                <th>Eval Window</th>
-                <th>Actual Return</th>
-                <th>vs Benchmark</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredSnapshots.map((s) => {
-                const ev = getSelectedEval(s);
-                const isExpanded = expandedId === s.id;
-                return (
-                  <React.Fragment key={s.id}>
-                    <tr
-                      className="clickable"
-                      onClick={() => setExpandedId(isExpanded ? null : s.id)}
-                    >
-                      <td className="tabular" style={{ whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                          {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                          {s.recommendationDate}
-                        </div>
-                      </td>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <strong
-                            className="text-sky"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDrillDown(s.ticker);
-                            }}
-                            style={{ cursor: 'pointer' }}
-                          >
-                            {s.ticker}
-                          </strong>
-                          <AssetTypeBadge type={s.assetType} />
-                        </div>
-                        <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{s.name}</div>
-                      </td>
-                      <td>
-                        <span className={`badge ${s.snapshotType === 'LIVE_SNAPSHOT' ? 'badge-emerald' : 'badge-indigo'}`}>
-                          {s.snapshotType === 'LIVE_SNAPSHOT' ? 'LIVE' : 'WALK-FWD'}
-                        </span>
-                      </td>
-                      <td className="tabular">{fmtCurrency(s.originalPrice)}</td>
-                      <td>
-                        <div className="tabular" style={{ fontWeight: 700 }}>{s.originalScore.toFixed(1)}</div>
-                        <div style={{ marginTop: 3 }}><RiskBadge level={s.originalRiskRating} /></div>
-                      </td>
-                      <td className="tabular" style={{ whiteSpace: 'nowrap' }}>
-                        {fmtPct(s.shortPredictedReturnPct)} / {fmtPct(s.mediumPredictedReturnPct)} / {fmtPct(s.longPredictedReturnPct)}
-                      </td>
-                      <td className="tabular">
-                        {ev ? (
-                          <span className="badge badge-slate">
-                            {ev.windowLabel} ({ev.daysElapsed}d)
-                          </span>
-                        ) : (
-                          <span className="text-muted">—</span>
-                        )}
-                      </td>
-                      <td
-                        className={`tabular ${
-                          ev ? (ev.actualTotalReturnPct >= 0 ? 'text-pos' : 'text-neg') : 'text-muted'
-                        }`}
-                        style={{ fontWeight: 700 }}
-                      >
-                        {ev ? fmtPct(ev.actualTotalReturnPct) : 'Pending'}
-                      </td>
-                      <td
-                        className={`tabular ${
-                          ev ? (ev.actualAlphaPct >= 0 ? 'text-pos' : 'text-neg') : 'text-muted'
-                        }`}
-                      >
-                        {ev ? `${fmtPct(ev.actualAlphaPct)} (${s.benchmarkTicker})` : '—'}
-                      </td>
-                      <td>
-                        {ev ? (
-                          ev.isMatured ? (
-                            <span className={`badge ${ev.outperformedBenchmark ? 'badge-emerald' : 'badge-rose'}`}>
-                              {ev.outperformedBenchmark ? 'BEAT BENCH' : 'TRAILED'}
+        {picksOpen && (loading && snapshots.length === 0 ? (
+        <div className="simple-empty">Loading prediction history…</div>
+      ) : filtered.length === 0 ? (
+        <div className="simple-empty">No matching predictions recorded yet.</div>
+      ) : viewMode === 'stock' ? (
+        <div className="simple-table-card">
+          <div className="table-wrap">
+            <table className="simple-table">
+              <thead>
+                <tr>
+                  <th>Pick</th>
+                  <th className="num">Times Picked</th>
+                  <th className="num">Price Now</th>
+                  <th className="num">Avg Return</th>
+                  <th className="num">Beat Market</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stockGroups.map((group) => {
+                  const isOpen = Boolean(expandedTickers[group.ticker]);
+                  return (
+                    <React.Fragment key={group.ticker}>
+                      <tr className="clickable" onClick={() => toggleTicker(group.ticker)}>
+                        <td>
+                          <div className="stock-expand-cell">
+                            <span className="expand-chevron" aria-hidden="true">
+                              {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                             </span>
-                          ) : (
-                            <span className="badge badge-slate">IN PROGRESS</span>
-                          )
-                        ) : (
-                          <span className="badge badge-slate">NEW</span>
-                        )}
-                      </td>
-                    </tr>
-                    {isExpanded && (
-                      <tr>
-                        <td colSpan={10} style={{ background: 'var(--bg-base)', padding: 16 }}>
-                          <div className="grid-2" style={{ gap: 14 }}>
                             <div>
-                              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-sky)', marginBottom: 6 }}>
-                                Original Supporting Indicators Preserved on {s.recommendationDate}
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                                {s.supportingIndicators.map((ind) => (
-                                  <span key={ind.id} className="badge badge-slate">
-                                    {ind.name}: {ind.formattedValue} (z={ind.zScore >= 0 ? '+' : ''}
-                                    {ind.zScore.toFixed(1)})
+                              <div className="pick-inline-row">
+                                <span className="table-ticker">{group.ticker}</span>
+                                {!group.isStock && (
+                                  <span className="mini-type-tag">
+                                    {group.items[0].assetType === 'ETF'
+                                      ? 'ETF'
+                                      : group.items[0].assetType === 'INDEX_FUND'
+                                      ? 'INDEX'
+                                      : 'FUND'}
                                   </span>
-                                ))}
+                                )}
                               </div>
-                              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 10 }}>
-                                <strong>Milestone Evaluations:</strong>{' '}
-                                {Object.values(s.evaluations)
-                                  .map(
-                                    (e) =>
-                                      `${e.windowLabel}: Actual ${fmtPct(e.actualTotalReturnPct)} vs Pred ${fmtPct(
-                                        e.predictedReturnPct
-                                      )} (Alpha ${fmtPct(e.actualAlphaPct)})`
-                                  )
-                                  .join(' · ')}
-                              </div>
-                            </div>
-                            <div>
-                              <div style={{ fontSize: 12, fontWeight: 700, color: '#6ee7b7', marginBottom: 4 }}>
-                                Original Thesis & Risk Notes ({s.modelVersion})
-                              </div>
-                              <ul className="reason-list">
-                                {s.supportingReasons.slice(0, 2).map((r, i) => (
-                                  <li key={`s-${i}`}>{r}</li>
-                                ))}
-                                {s.riskFactors.slice(0, 2).map((r, i) => (
-                                  <li key={`r-${i}`} style={{ color: '#fda4af' }}>
-                                    Risk: {r}
-                                  </li>
-                                ))}
-                              </ul>
+                              <div className="table-name">{group.name}</div>
                             </div>
                           </div>
                         </td>
+                        <td className="num tabular">
+                          <span className="strong">{group.items.length}</span>
+                          <span className="table-sub-inline">
+                            {group.items.length === 1 ? ' pick' : ' picks'}
+                          </span>
+                        </td>
+                        <td className="num tabular">
+                          {group.latestPrice !== null ? fmtCurrency(group.latestPrice) : '—'}
+                        </td>
+                        <td
+                          className={`num tabular strong ${
+                            group.avgReturnPct !== null
+                              ? group.avgReturnPct >= 0
+                                ? 'text-pos'
+                                : 'text-neg'
+                              : 'text-muted'
+                          }`}
+                        >
+                          {group.avgReturnPct !== null ? fmtPct(group.avgReturnPct) : '—'}
+                        </td>
+                        <td className="num tabular">
+                          {group.evaluatedCount > 0 ? (
+                            <span
+                              className={`badge ${
+                                group.beatCount * 2 >= group.evaluatedCount
+                                  ? 'badge-emerald'
+                                  : 'badge-rose'
+                              }`}
+                            >
+                              {group.beatCount} of {group.evaluatedCount}
+                            </span>
+                          ) : (
+                            <span className="badge badge-slate">Today</span>
+                          )}
+                        </td>
                       </tr>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </tbody>
-          </table>
+
+                      {isOpen && (
+                        <tr className="stock-history-drawer">
+                          <td colSpan={5}>
+                            <div className="drawer-inner">
+                              <div className="drawer-header">
+                                <span className="drawer-title">
+                                  All past predictions for {group.ticker}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="pick-detail-link"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onDrillDown(group.ticker);
+                                  }}
+                                >
+                                  View chart & details →
+                                </button>
+                              </div>
+                              <table className="drawer-table">
+                                <thead>
+                                  <tr>
+                                    <th>Date Picked</th>
+                                    <th className="num">Price Then</th>
+                                    <th className="num">Change Since</th>
+                                    <th className="num">Forecast (S / M / L)</th>
+                                    <th>vs Market</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {group.items.map((s) => {
+                                    const ev = getSinceThenEval(s);
+                                    const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                                    return (
+                                      <tr key={s.id}>
+                                        <td>
+                                          <span className="drawer-date">
+                                            {formatDate(s.recommendationDate)}
+                                          </span>
+                                          <span className="drawer-age">
+                                            {formatRelativeAge(
+                                              s.recommendationDate,
+                                              ev?.daysElapsed
+                                            )}
+                                          </span>
+                                          {s.snapshotType === 'LIVE_SNAPSHOT' && (
+                                            <span className="mini-live-tag">Live</span>
+                                          )}
+                                        </td>
+                                        <td className="num tabular">
+                                          {fmtCurrency(s.originalPrice)}
+                                        </td>
+                                        <td
+                                          className={`num tabular strong ${
+                                            hasMoved && ev
+                                              ? ev.actualTotalReturnPct >= 0
+                                                ? 'text-pos'
+                                                : 'text-neg'
+                                              : 'text-muted'
+                                          }`}
+                                        >
+                                          {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
+                                        </td>
+                                        <td className="num tabular forecast-trio">
+                                          {fmtPct(s.shortPredictedReturnPct)} /{' '}
+                                          {fmtPct(s.mediumPredictedReturnPct)} /{' '}
+                                          {fmtPct(s.longPredictedReturnPct)}
+                                        </td>
+                                        <td>
+                                          {hasMoved && ev ? (
+                                            <VsMarketBadge
+                                              ticker={s.ticker}
+                                              benchmark={s.benchmarkTicker}
+                                              ev={ev}
+                                            />
+                                          ) : (
+                                            <span className="badge badge-slate">Today</span>
+                                          )}
+                                        </td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </>
+      ) : (
+        <div className="history-groups">
+          {dateGroups.map((group) => {
+            const isToday = group.daysElapsed === 0;
+            return (
+              <section key={group.date} className="history-group-card">
+                <div className="history-group-header">
+                  <div className="history-group-title-row">
+                    <h2 className="history-group-date">{formatDate(group.date)}</h2>
+                    <span className="history-group-age">
+                      {formatRelativeAge(group.date, group.daysElapsed)}
+                    </span>
+                    <span className={`badge ${group.isLive ? 'badge-emerald' : 'badge-slate'}`}>
+                      {group.isLive ? 'Live App Run' : 'Backtested'}
+                    </span>
+                  </div>
+
+                  {!isToday && group.avgReturnPct !== null ? (
+                    <div className="history-group-summary">
+                      <span
+                        className={`tabular strong ${
+                          group.avgReturnPct >= 0 ? 'text-pos' : 'text-neg'
+                        }`}
+                      >
+                        Avg {fmtPct(group.avgReturnPct)}
+                      </span>
+                      <span className="history-group-sep">·</span>
+                      <span className="history-group-muted">
+                        {group.beatCount}/{group.evaluatedCount} beat market
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="history-group-muted">Baseline saved — tracking starts now</div>
+                  )}
+                </div>
+
+                <div className="table-wrap">
+                  <table className="simple-table">
+                    <thead>
+                      <tr>
+                        <th>Pick</th>
+                        <th className="num">Price Then</th>
+                        <th className="num">Price Now</th>
+                        <th className="num">Change Since</th>
+                        <th className="num">Forecast (S / M / L)</th>
+                        <th>vs Market</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.items.map((s) => {
+                        const ev = getSinceThenEval(s);
+                        const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                        return (
+                          <tr
+                            key={s.id}
+                            className="clickable"
+                            onClick={() => onDrillDown(s.ticker)}
+                          >
+                            <td>
+                              <div className="pick-inline-row">
+                                <span className="table-ticker">{s.ticker}</span>
+                                {s.assetType !== 'STOCK' && (
+                                  <span className="mini-type-tag">ETF</span>
+                                )}
+                              </div>
+                              <div className="table-name">{s.name}</div>
+                            </td>
+                            <td className="num tabular">{fmtCurrency(s.originalPrice)}</td>
+                            <td className="num tabular">
+                              {ev ? fmtCurrency(ev.actualPrice) : '—'}
+                            </td>
+                            <td
+                              className={`num tabular strong ${
+                                hasMoved && ev
+                                  ? ev.actualTotalReturnPct >= 0
+                                    ? 'text-pos'
+                                    : 'text-neg'
+                                  : 'text-muted'
+                              }`}
+                            >
+                              {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
+                            </td>
+                            <td className="num tabular forecast-trio">
+                              {fmtPct(s.shortPredictedReturnPct)} /{' '}
+                              {fmtPct(s.mediumPredictedReturnPct)} /{' '}
+                              {fmtPct(s.longPredictedReturnPct)}
+                            </td>
+                            <td>
+                              {hasMoved && ev ? (
+                                <VsMarketBadge
+                                  ticker={s.ticker}
+                                  benchmark={s.benchmarkTicker}
+                                  ev={ev}
+                                />
+                              ) : (
+                                <span className="badge badge-slate">Today</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ))}
+      </section>
+
+      {indices.length > 0 && (
+        <section className="history-indices-section">
+          <button
+            type="button"
+            className="history-section-toggle"
+            onClick={() => setIndicesOpen((prev) => !prev)}
+            aria-expanded={indicesOpen}
+          >
+            <span className="expand-chevron" aria-hidden="true">
+              {indicesOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+            </span>
+            <div className="history-section-toggle-titles">
+              <span className="history-indices-title">Major Market Indices</span>
+              <span className="history-indices-sub">
+                How the broader market benchmarks have performed for comparison
+              </span>
+            </div>
+          </button>
+
+          {indicesOpen && (
+          <div className="simple-table-card">
+            <div className="table-wrap">
+              <table className="simple-table">
+                <thead>
+                  <tr>
+                    <th>Index</th>
+                    <th className="num">1 Month</th>
+                    <th className="num">3 Months</th>
+                    <th className="num">YTD</th>
+                    <th className="num">1 Year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {indices.map((idx) => (
+                    <tr
+                      key={idx.ticker}
+                      className="clickable"
+                      onClick={() => onDrillDown(idx.ticker)}
+                    >
+                      <td>
+                        <div className="index-tip-wrap" tabIndex={0}>
+                          <span className="table-ticker index-tip-name">{idx.ticker}</span>
+                          <span className="table-name">
+                            {idx.name.replace(` (${idx.ticker})`, '')}
+                          </span>
+                          <span className="index-tip-popover" role="tooltip">
+                            <strong>{idx.name}</strong>
+                            <span>
+                              {INDEX_DESCRIPTIONS[idx.ticker] ??
+                                'Major market benchmark index tracked for comparison.'}
+                            </span>
+                          </span>
+                        </div>
+                      </td>
+                      <td
+                        className={`num tabular strong ${
+                          idx.change1MPct >= 0 ? 'text-pos' : 'text-neg'
+                        }`}
+                      >
+                        {fmtPct(idx.change1MPct)}
+                      </td>
+                      <td
+                        className={`num tabular strong ${
+                          idx.change3MPct >= 0 ? 'text-pos' : 'text-neg'
+                        }`}
+                      >
+                        {fmtPct(idx.change3MPct)}
+                      </td>
+                      <td
+                        className={`num tabular strong ${
+                          idx.changeYTDPct >= 0 ? 'text-pos' : 'text-neg'
+                        }`}
+                      >
+                        {fmtPct(idx.changeYTDPct)}
+                      </td>
+                      <td
+                        className={`num tabular strong ${
+                          idx.change1YPct >= 0 ? 'text-pos' : 'text-neg'
+                        }`}
+                      >
+                        {fmtPct(idx.change1YPct)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          )}
+        </section>
+      )}
+    </div>
   );
 };

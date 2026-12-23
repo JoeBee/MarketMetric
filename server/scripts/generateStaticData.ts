@@ -1,10 +1,42 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { PredictionSnapshotRecord } from '../../shared/types.js';
 import { BENCHMARK_TICKERS } from '../config.js';
 import { MarketDataService } from '../data/marketDataService.js';
 import { getDb } from '../db/database.js';
 import { MarketMetricRepository } from '../db/repository.js';
 import { AnalysisService } from '../engine/analysisService.js';
+
+const LEDGER_PATH = path.resolve(process.cwd(), 'data', 'prediction-ledger.json');
+
+type LedgerSnapshot = Omit<PredictionSnapshotRecord, 'evaluations'>;
+
+function loadLedger(): LedgerSnapshot[] {
+  if (!fs.existsSync(LEDGER_PATH)) return [];
+  try {
+    const raw = fs.readFileSync(LEDGER_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as LedgerSnapshot[]) : [];
+  } catch (err) {
+    console.warn('[StaticData] Could not parse prediction ledger, starting fresh:', err);
+    return [];
+  }
+}
+
+function saveLedger(snapshots: PredictionSnapshotRecord[]): void {
+  const dir = path.dirname(LEDGER_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+
+  const normalized: LedgerSnapshot[] = snapshots
+    .map(({ evaluations: _evaluations, ...immutableFields }) => immutableFields)
+    .sort((a, b) => {
+      const dateCmp = a.recommendationDate.localeCompare(b.recommendationDate);
+      if (dateCmp !== 0) return dateCmp;
+      return a.ticker.localeCompare(b.ticker);
+    });
+
+  fs.writeFileSync(LEDGER_PATH, `${JSON.stringify(normalized, null, 2)}\n`, 'utf8');
+}
 
 async function main() {
   const outDir = path.resolve(process.cwd(), 'public', 'static-data');
@@ -17,7 +49,22 @@ async function main() {
   const dataService = new MarketDataService(repo);
   const analysis = new AnalysisService(repo, dataService);
 
+  // Restore all previously committed immutable snapshots so rebuilds never wipe history
+  const existingLedger = loadLedger();
+  let restored = 0;
+  for (const snap of existingLedger) {
+    if (repo.insertImmutableSnapshot(snap)) restored++;
+  }
+  if (existingLedger.length > 0) {
+    console.log(`[StaticData] Loaded ${restored} immutable snapshots from data/prediction-ledger.json.`);
+  }
+
   await analysis.refreshAndAnalyze({ forceRefresh: true });
+
+  // Persist any newly appended daily snapshots back to the version-controlled ledger
+  const updatedSnapshots = repo.getAllSnapshots();
+  saveLedger(updatedSnapshots);
+  console.log(`[StaticData] Saved ${updatedSnapshots.length} immutable snapshots to data/prediction-ledger.json.`);
 
   const writeJson = (relPath: string, data: unknown) => {
     const full = path.join(outDir, relPath);

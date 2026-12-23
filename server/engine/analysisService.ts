@@ -113,13 +113,7 @@ export class AnalysisService {
     this.latestRegime = regime;
     this.lastRefreshAt = new Date().toISOString();
 
-    // Seed strict no-look-ahead historical walk-forward snapshots on first boot so Prediction History
-    // immediately demonstrates evaluated 1M, 3M, 6M, and 1Y performance tracking.
-    if (this.repo.getSnapshotCount() === 0 && spyBars.length > 300) {
-      this.seedHistoricalWalkForwardSnapshots(dataset, backtest, settings);
-    }
-
-    // Save today's Top 5 as immutable LIVE_SNAPSHOT entries (idempotent per day + ticker)
+    // Save today's Top 5 (stocks & funds) as immutable LIVE_SNAPSHOT entries (idempotent per day + ticker)
     const top5 = selectTop5Opportunities(predictions, settings);
     this.captureSnapshots(top5, 'LIVE_SNAPSHOT');
 
