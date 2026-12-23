@@ -1149,7 +1149,7 @@ table.data-table tbody tr.clickable:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -1714,14 +1714,18 @@ table.drawer-table tbody tr:last-child td {
 }
 
 .search-card-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   border: 1px solid var(--border-subtle);
-  background: transparent;
+  background: rgba(15, 23, 42, 0.72);
   color: var(--text-muted);
   cursor: pointer;
   flex-shrink: 0;
@@ -1941,7 +1945,7 @@ table.drawer-table tbody tr:last-child td {
 .pick-right-summary {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -2919,6 +2923,7 @@ table.drawer-table tbody tr:last-child td {
 }
 
 .search-result-card {
+  position: relative;
   background: linear-gradient(180deg, rgba(30, 58, 95, 0.42) 0%, rgba(19, 34, 58, 0.85) 100%);
   border-color: rgba(56, 189, 248, 0.55);
   box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 10px 28px rgba(2, 6, 23, 0.45);

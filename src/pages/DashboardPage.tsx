@@ -639,6 +639,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   key={`search-${stock.ticker}`}
                   className={`pick-card search-result-card ${isCollapsed ? 'is-collapsed' : ''}`}
                 >
+                  <button
+                    type="button"
+                    className="search-card-remove"
+                    aria-label={`Remove ${stock.ticker}`}
+                    title={`Remove ${stock.ticker}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRemoveSearchedPick(stock.ticker);
+                    }}
+                  >
+                    <X size={13} />
+                  </button>
                   <div
                     className="pick-card-top pick-card-toggle"
                     onClick={() => toggleOne(stock.ticker)}
@@ -897,18 +909,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           </span>
                         </div>
                         </div>
-                        <button
-                          type="button"
-                          className="search-card-remove"
-                          aria-label={`Remove ${stock.ticker}`}
-                          title={`Remove ${stock.ticker}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRemoveSearchedPick(stock.ticker);
-                          }}
-                        >
-                          <X size={16} />
-                        </button>
                       </div>
                     </div>
                   </div>
