@@ -1,339 +1,9 @@
 {
-  "generatedAt": "2026-12-23T23:13:22.958Z",
-  "model": "gemini-2.5-flash",
+  "generatedAt": "2026-12-23T23:27:31.383Z",
+  "model": "gemini-flash-lite-latest",
   "mode": "LIVE_AI",
   "halfLifeDays": 7,
   "scores": {
-    "MSFT": {
-      "ticker": "MSFT",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.909,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "AAPL": {
-      "ticker": "AAPL",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "GOOGL": {
-      "ticker": "GOOGL",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "AMZN": {
-      "ticker": "AMZN",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.909,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "META": {
-      "ticker": "META",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "AVGO": {
-      "ticker": "AVGO",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "JPM": {
-      "ticker": "JPM",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "BRK-B": {
-      "ticker": "BRK-B",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "LLY": {
-      "ticker": "LLY",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "UNH": {
-      "ticker": "UNH",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "V": {
-      "ticker": "V",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "COST": {
-      "ticker": "COST",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "XOM": {
-      "ticker": "XOM",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "CAT": {
-      "ticker": "CAT",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "PG": {
-      "ticker": "PG",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "INTC": {
-      "ticker": "INTC",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "PFE": {
-      "ticker": "PFE",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VOO": {
-      "ticker": "VOO",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "QQQ": {
-      "ticker": "QQQ",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "SCHD": {
-      "ticker": "SCHD",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VTI": {
-      "ticker": "VTI",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VUG": {
-      "ticker": "VUG",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VTV": {
-      "ticker": "VTV",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "IWM": {
-      "ticker": "IWM",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "BND": {
-      "ticker": "BND",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VFIAX": {
-      "ticker": "VFIAX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "FXAIX": {
-      "ticker": "FXAIX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VTSAX": {
-      "ticker": "VTSAX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "FCNTX": {
-      "ticker": "FCNTX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 1,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
     "DODGX": {
       "ticker": "DODGX",
       "score": 0,
@@ -345,16 +15,534 @@
       "source": "Neutral Baseline",
       "updatedAt": "2026-12-23T22:55:11.225Z"
     },
+    "MSFT": {
+      "ticker": "MSFT",
+      "score": -0.7,
+      "rawScore": -2,
+      "timeWeight": 0.372,
+      "sentiment": "NEUTRAL",
+      "rationale": "Microsoft experiences downward price pressure and a pullback from recent record highs amidst broader tech volatility.",
+      "catalysts": [
+        {
+          "headline": "Microsoft Stock Just Fell 20% From Its Record High for the 15th Time Since 1986",
+          "date": "2026-12-14",
+          "source": "The Motley Fool",
+          "impact": -2
+        },
+        {
+          "headline": "Microsoft Stock Hits Seven-Week Low: Is a Bigger Drop Coming?",
+          "date": "2026-12-19",
+          "source": "BeInCrypto",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "AAPL": {
+      "ticker": "AAPL",
+      "score": 2.7,
+      "rawScore": 3,
+      "timeWeight": 0.908,
+      "sentiment": "BULLISH",
+      "rationale": "Apple benefits from supply advantages through a memory crisis positioning it favorably in the smartphone market.",
+      "catalysts": [
+        {
+          "headline": "Apple: The Memory Crisis Is Handing It The Smartphone Market",
+          "date": "2026-12-23",
+          "source": "Seeking Alpha",
+          "impact": 4
+        },
+        {
+          "headline": "Why did Apple Stock Hit an All-Time High Amid US Stock Market Crash?",
+          "date": "2026-12-19",
+          "source": "BeInCrypto",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "score": -2.2,
+      "rawScore": -3,
+      "timeWeight": 0.745,
+      "sentiment": "BEARISH",
+      "rationale": "Nvidia faces regulatory headwinds as political bodies advance chip export restrictions to China.",
+      "catalysts": [
+        {
+          "headline": "Nvidia Stock Faces Another Test as Senate Passes Chip Export Curbs",
+          "date": "2026-12-21",
+          "source": "Barron's",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "score": 2.2,
+      "rawScore": 3,
+      "timeWeight": 0.745,
+      "sentiment": "BULLISH",
+      "rationale": "Alphabet gains positive sentiment following competitive AI model launches at lower relative costs.",
+      "catalysts": [
+        {
+          "headline": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
+          "date": "2026-12-21",
+          "source": "MarketWatch",
+          "impact": 3
+        },
+        {
+          "headline": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+          "date": "2026-12-22",
+          "source": "The Motley Fool",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.908,
+      "sentiment": "NEUTRAL",
+      "rationale": "Routine market chatter and standard valuation analysis without major qualitative catalysts.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "META": {
+      "ticker": "META",
+      "score": 1.6,
+      "rawScore": 2,
+      "timeWeight": 0.822,
+      "sentiment": "BULLISH",
+      "rationale": "Meta maintains positive market momentum despite ongoing internal governance and cost discussion.",
+      "catalysts": [
+        {
+          "headline": "Meta Stock Rides Winning Streak. Why Analyst Says Rising Muse Costs Could Be Good Thing.",
+          "date": "2026-12-22",
+          "source": "Investor's Business Daily",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "score": -1.6,
+      "rawScore": -2,
+      "timeWeight": 0.822,
+      "sentiment": "BEARISH",
+      "rationale": "Broadcom faces pressure from sweeping congressional China chip curbs alongside fluctuating partnership disclosures.",
+      "catalysts": [
+        {
+          "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs",
+          "date": "2026-12-22",
+          "source": "Benzinga",
+          "impact": -3
+        },
+        {
+          "headline": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
+          "date": "2026-12-21",
+          "source": "Yahoo Finance",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "score": -1.2,
+      "rawScore": -2,
+      "timeWeight": 0.611,
+      "sentiment": "NEUTRAL",
+      "rationale": "JPMorgan encounters technical resistance and a retracement from its post-election rally highs.",
+      "catalysts": [
+        {
+          "headline": "JPMorgan Stock Loses Over 100% of Its Post-Election Rally. But Why?",
+          "date": "2026-12-19",
+          "source": "BeInCrypto",
+          "impact": -2
+        },
+        {
+          "headline": "JPMorgan's death cross arrives just as shares bounce",
+          "date": "2026-12-23",
+          "source": "Seeking Alpha",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "BRK-B": {
+      "ticker": "BRK-B",
+      "score": 1.5,
+      "rawScore": 2,
+      "timeWeight": 0.745,
+      "sentiment": "BULLISH",
+      "rationale": "Berkshire Hathaway sees positive sentiment underscored by a strategic equity boost in Delta Air Lines.",
+      "catalysts": [
+        {
+          "headline": "Berkshire boosts stake in Delta Air Lines to 10.6%",
+          "date": "2026-12-21",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "score": 1.1,
+      "rawScore": 3,
+      "timeWeight": 0.372,
+      "sentiment": "NEUTRAL",
+      "rationale": "Eli Lilly announced a massive buyback and dividend increase, boosting shareholder confidence despite valuation debates.",
+      "catalysts": [
+        {
+          "headline": "Eli Lilly Just Announced a $30 Billion Buyback and a Dividend Increase",
+          "date": "2026-12-14",
+          "source": "Barchart.com",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "UNH": {
+      "ticker": "UNH",
+      "score": -1.4,
+      "rawScore": -3,
+      "timeWeight": 0.454,
+      "sentiment": "NEUTRAL",
+      "rationale": "UnitedHealth faces negative sentiment and downward pressure following a cautious 2027 operational outlook.",
+      "catalysts": [
+        {
+          "headline": "UnitedHealth leads peers lower after downbeat 2027 outlook",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "V": {
+      "ticker": "V",
+      "score": 0.9,
+      "rawScore": 1,
+      "timeWeight": 0.908,
+      "sentiment": "NEUTRAL",
+      "rationale": "Visa benefits from positive forward-looking analyst picks and integration into fresh AI commerce initiatives.",
+      "catalysts": [
+        {
+          "headline": "Visa (V) Stock May Be Fully Priced On Fresh AI Commerce News",
+          "date": "2026-12-23",
+          "source": "Yahoo Finance",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "COST": {
+      "ticker": "COST",
+      "score": -0.3,
+      "rawScore": -1,
+      "timeWeight": 0.277,
+      "sentiment": "NEUTRAL",
+      "rationale": "Costco experiences valuation cooling and analyst downgrades driven by tariff and pricing risk concerns.",
+      "catalysts": [
+        {
+          "headline": "Costco (COST) Stock Cools As Q1 Results Meet Tariff And Valuation Risks",
+          "date": "2026-12-11",
+          "source": "Yahoo Finance",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "XOM": {
+      "ticker": "XOM",
+      "score": -0.6,
+      "rawScore": -2,
+      "timeWeight": 0.277,
+      "sentiment": "NEUTRAL",
+      "rationale": "ExxonMobil faces short-term downside pressure directly correlated with falling global oil prices.",
+      "catalysts": [
+        {
+          "headline": "Exxon (XOM) Stock Is Down 4.5% Today: Oil Prices Sink",
+          "date": "2026-12-11",
+          "source": "GuruFocus",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "CAT": {
+      "ticker": "CAT",
+      "score": -0.8,
+      "rawScore": -3,
+      "timeWeight": 0.251,
+      "sentiment": "NEUTRAL",
+      "rationale": "Caterpillar struggles with sector headwinds and construction pauses on AI data center projects.",
+      "catalysts": [
+        {
+          "headline": "Caterpillar Stock Falls As Nscale Pauses Construction at AI Data Center Project",
+          "date": "2026-12-10",
+          "source": "Benzinga",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "PG": {
+      "ticker": "PG",
+      "score": 0.7,
+      "rawScore": 1,
+      "timeWeight": 0.745,
+      "sentiment": "NEUTRAL",
+      "rationale": "Procter & Gamble continues to enjoy strong general investor sentiment heading toward the close of a robust year.",
+      "catalysts": [
+        {
+          "headline": "Procter & Gamble Stock Is Headed for Its Best Year Since 2019",
+          "date": "2026-12-21",
+          "source": "The Motley Fool",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "INTC": {
+      "ticker": "INTC",
+      "score": -4.5,
+      "rawScore": -5,
+      "timeWeight": 0.908,
+      "sentiment": "BEARISH",
+      "rationale": "Intel is facing downward stock pressure compounded by shareholder class action lawsuit announcements.",
+      "catalysts": [
+        {
+          "headline": "Intel Stock Slides Again Wednesday: What's Going On?",
+          "date": "2026-12-23",
+          "source": "Benzinga",
+          "impact": -4
+        },
+        {
+          "headline": "INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Securities Lawsuit",
+          "date": "2026-12-23",
+          "source": "Morningstar",
+          "impact": -6
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "PFE": {
+      "ticker": "PFE",
+      "score": -0.9,
+      "rawScore": -2,
+      "timeWeight": 0.454,
+      "sentiment": "NEUTRAL",
+      "rationale": "Pfizer continues to experience negative market sentiment and downward price trends despite high dividend interest.",
+      "catalysts": [
+        {
+          "headline": "Why Pfizer Stock Keeps Dropping",
+          "date": "2026-12-16",
+          "source": "Nasdaq",
+          "impact": -3
+        },
+        {
+          "headline": "Why Pfizer Stock Dropped Today",
+          "date": "2026-12-15",
+          "source": "Yahoo Finance",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VOO": {
+      "ticker": "VOO",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.411,
+      "sentiment": "NEUTRAL",
+      "rationale": "News surrounding the broad market S&P 500 ETF is routine and focused on standard comparative performance reviews.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "score": 0.7,
+      "rawScore": 1,
+      "timeWeight": 0.745,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive qualitative positioning and standard index reconstitution updates support steady technology growth sentiment.",
+      "catalysts": [
+        {
+          "headline": "Who’s in and who’s out in Nasdaq-100 reconstitution",
+          "date": "2026-12-21",
+          "source": "Invesco",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "SCHD": {
+      "ticker": "SCHD",
+      "score": 0.3,
+      "rawScore": 1,
+      "timeWeight": 0.305,
+      "sentiment": "NEUTRAL",
+      "rationale": "The dividend equity ETF reflects resilient historical performance amidst mixed broader market conditions.",
+      "catalysts": [
+        {
+          "headline": "SCHD Is Up 33% in 2026. Here's Where Wall Street Analysts Think It's Going in 2027.",
+          "date": "2026-12-12",
+          "source": "Yahoo Finance",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VTI": {
+      "ticker": "VTI",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.822,
+      "sentiment": "NEUTRAL",
+      "rationale": "Coverage is primarily educational and routine comparative analysis for first-time or retail investors.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VUG": {
+      "ticker": "VUG",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.251,
+      "sentiment": "NEUTRAL",
+      "rationale": "Discussions regarding growth ETF performance and long-term positioning remain balanced and routine.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VTV": {
+      "ticker": "VTV",
+      "score": 1.8,
+      "rawScore": 3,
+      "timeWeight": 0.611,
+      "sentiment": "BULLISH",
+      "rationale": "Value stocks and the Vanguard Value ETF are benefiting from strong relative performance and favorable market tailwinds.",
+      "catalysts": [
+        {
+          "headline": "VTV Is on Pace for One of Its Best Years Ever",
+          "date": "2026-12-19",
+          "source": "Yahoo Finance",
+          "impact": 4
+        },
+        {
+          "headline": "Vanguard's Value ETF Is Beating VOO for the First Time in 4 Years",
+          "date": "2026-12-15",
+          "source": "The Motley Fool",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "IWM": {
+      "ticker": "IWM",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.745,
+      "sentiment": "NEUTRAL",
+      "rationale": "News flow consists solely of routine educational pieces, fund holdings data, and generic ETF flow tracking.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "BND": {
+      "ticker": "BND",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.501,
+      "sentiment": "NEUTRAL",
+      "rationale": "Recent coverage is limited to standard retirement income planning, yield comparisons, and product features.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VFIAX": {
+      "ticker": "VFIAX",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.501,
+      "sentiment": "NEUTRAL",
+      "rationale": "Headlines discuss general macroeconomic rate expectations and broad market concentration without immediate direct catalysts.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "FXAIX": {
+      "ticker": "FXAIX",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.411,
+      "sentiment": "NEUTRAL",
+      "rationale": "Mentions in fund roundups and standard market tracking represent routine informational content.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "VTSAX": {
+      "ticker": "VTSAX",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.822,
+      "sentiment": "NEUTRAL",
+      "rationale": "Articles focus on routine portfolio concentration analysis and general fund structures.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
+    "FCNTX": {
+      "ticker": "FCNTX",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.611,
+      "sentiment": "NEUTRAL",
+      "rationale": "Coverage is restricted to standard mutual fund recommendations and routine price tracking.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
+    },
     "VWELX": {
       "ticker": "VWELX",
       "score": 0,
       "rawScore": 0,
-      "timeWeight": 1,
+      "timeWeight": 0.454,
       "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
+      "rationale": "Inclusion in standard retirement fund roundups constitutes routine material without immediate risk impact.",
       "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-23T23:27:31.383Z"
     }
   }
 }
