@@ -106,6 +106,24 @@ async function main() {
     }
   }
 
+  // Copy committed qualitative AI/news scores into static bundle (or create a neutral baseline)
+  const qualSrc = path.resolve(process.cwd(), 'data', 'qualitative-scores.json');
+  const qualDest = path.join(outDir, 'qualitative-scores.json');
+  if (fs.existsSync(qualSrc)) {
+    fs.copyFileSync(qualSrc, qualDest);
+    console.log('[StaticData] Bundled data/qualitative-scores.json into public/static-data/.');
+  } else {
+    const emptyQual = {
+      generatedAt: new Date().toISOString(),
+      model: 'none',
+      mode: 'NEUTRAL_BASELINE',
+      halfLifeDays: 7,
+      scores: {},
+    };
+    fs.writeFileSync(qualDest, JSON.stringify(emptyQual), 'utf8');
+    console.log('[StaticData] Wrote neutral baseline public/static-data/qualitative-scores.json.');
+  }
+
   db.close();
   console.log(
     `[StaticData] Generated static bundle in public/static-data/ (${assets.length} assets, ${detailCount} detail files, ${dashboard.dataStatus.liveCount + dashboard.dataStatus.delayedCount} live/delayed).`

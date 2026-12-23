@@ -7,6 +7,7 @@ import {
   MarketOverviewResponse,
   ModelPerformanceReport,
   PredictionSnapshotRecord,
+  QualitativeScoresFile,
 } from '../../shared/types';
 
 const STATIC_SETTINGS_KEY = 'mm_static_settings_v1';
@@ -344,6 +345,14 @@ export const apiClient = {
       () => fetchJsonStrict<ModelPerformanceReport>('/api/model-performance'),
       () => fetchStaticJson<ModelPerformanceReport>('model-performance.json')
     ),
+
+  getQualitativeScores: async (): Promise<QualitativeScoresFile | null> => {
+    try {
+      return await fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json');
+    } catch {
+      return null;
+    }
+  },
 
   retrainModel: (forceRefresh = true) =>
     withStaticFallback(

@@ -5,11 +5,19 @@ import {
   ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
+  Newspaper,
   Search,
   Sparkles,
   X,
 } from 'lucide-react';
-import { AssetPrediction, HorizonKey, HorizonPrediction, RiskLevel } from '../../shared/types';
+import {
+  AssetPrediction,
+  HorizonKey,
+  HorizonPrediction,
+  QualitativeAssetScore,
+  QualitativeScoresFile,
+  RiskLevel,
+} from '../../shared/types';
 import { apiClient } from '../api/client';
 import { AssetTypeBadge, fmtPct } from '../components/MetricBadge';
 
@@ -99,6 +107,102 @@ const HORIZON_META: Array<{ key: HorizonKey; title: string; fallbackRange: strin
   { key: 'long', title: 'Long-Term', fallbackRange: '3–5 Years' },
 ];
 
+function fmtSigned(val: number): string {
+  const rounded = Math.round(val * 10) / 10;
+  const text = Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(1);
+  return rounded > 0 ? `+${text}` : text;
+}
+
+function getCombinedScore(quantScore: number, qual?: QualitativeAssetScore): number {
+  const delta = qual?.score ?? 0;
+  return Math.max(0, Math.min(100, quantScore + delta));
+}
+
+function aiBadgeClass(score: number): string {
+  if (score >= 1) return 'badge-emerald';
+  if (score <= -1) return 'badge-amber';
+  return 'badge-slate';
+}
+
+const AiSignalBadge: React.FC<{ qual?: QualitativeAssetScore }> = ({ qual }) => {
+  const score = qual?.score ?? 0;
+  const label = qual ? `AI: ${fmtSigned(score)}` : 'AI: 0';
+  const title = qual
+    ? `AI News & Policy Modifier (${fmtSigned(score)})`
+    : 'AI News & Policy Modifier (Neutral)';
+  const desc = qual
+    ? qual.rationale
+    : 'No active news/policy adjustment loaded yet. Numerical quant score is unchanged.';
+
+  return (
+    <span className="score-tip-wrap" tabIndex={0} onClick={(e) => e.stopPropagation()}>
+      <span className={`badge ai-score-badge tabular ${aiBadgeClass(score)}`}>{label}</span>
+      <span className="score-tip-popover" role="tooltip">
+        <strong>{title}</strong>
+        <span>{desc}</span>
+        {qual && qual.timeWeight < 1 && (
+          <span className="text-muted">
+            Raw: {fmtSigned(qual.rawScore)} · Time decay weight: {Math.round(qual.timeWeight * 100)}%
+          </span>
+        )}
+      </span>
+    </span>
+  );
+};
+
+const AiCatalystsPanel: React.FC<{ ticker: string; qual?: QualitativeAssetScore }> = ({
+  ticker,
+  qual,
+}) => {
+  const score = qual?.score ?? 0;
+  return (
+    <div className="ai-catalyst-box">
+      <div className="ai-catalyst-header">
+        <span className="ai-catalyst-title">
+          <Newspaper size={14} />
+          <span>AI News &amp; Policy Catalysts</span>
+          <span className={`badge tabular ${aiBadgeClass(score)}`}>
+            {fmtSigned(score)} pts
+          </span>
+        </span>
+        {qual && (
+          <span className="ai-catalyst-source">
+            {qual.source} · {qual.updatedAt.slice(0, 10)}
+          </span>
+        )}
+      </div>
+      <p className="ai-catalyst-rationale">
+        {qual?.rationale ??
+          `No qualitative catalysts recorded for ${ticker} yet. The numerical quant model score remains unchanged.`}
+      </p>
+      {qual && qual.catalysts.length > 0 && (
+        <ul className="ai-catalyst-list">
+          {qual.catalysts.slice(0, 3).map((c, idx) => (
+            <li key={idx}>
+              {c.url ? (
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ai-catalyst-link"
+                >
+                  {c.headline}
+                </a>
+              ) : (
+                <span>{c.headline}</span>
+              )}
+              <span className="ai-catalyst-meta tabular">
+                {c.source ? `${c.source} · ` : ''}
+                {c.date}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
 export const DashboardPage: React.FC<DashboardPageProps> = ({
   picks,
   loading,
@@ -109,6 +213,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [hoveredTicker, setHoveredTicker] = useState<string | null>(null);
   const [aboutOpen, setAboutOpen] = useState<boolean>(false);
+  const [includeAiNews, setIncludeAiNews] = useState<boolean>(false);
+  const [qualData, setQualData] = useState<QualitativeScoresFile | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiClient
+      .getQualitativeScores()
+      .then((res) => {
+        if (active) setQualData(res);
+      })
+      .catch(() => {
+        if (active) setQualData(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Ticker / fund search state
   const [searchQuery, setSearchQuery] = useState('');
@@ -237,6 +358,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
 
         <div className="header-actions-row">
+          <div className="pill-group ai-mode-toggle" role="group" aria-label="Scoring mode">
+            <button
+              type="button"
+              className={`pill-tab ${!includeAiNews ? 'active' : ''}`}
+              onClick={() => setIncludeAiNews(false)}
+            >
+              Quant Only
+            </button>
+            <button
+              type="button"
+              className={`pill-tab ${includeAiNews ? 'active' : ''}`}
+              onClick={() => setIncludeAiNews(true)}
+            >
+              Quant + AI
+            </button>
+          </div>
           <button type="button" className="btn btn-sm" onClick={toggleAll}>
             {anyExpanded ? <ChevronsDownUp size={14} /> : <ChevronsUpDown size={14} />}
             <span>{anyExpanded ? 'Collapse All Picks' : 'Expand All Picks'}</span>
@@ -383,6 +520,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               const isCollapsed = !expanded[stock.ticker];
               const isTipOpen = hoveredTicker === stock.ticker;
               const reasons = stock.supportingReasons.slice(0, 3);
+              const qual = qualData?.scores?.[stock.ticker];
+              const aiDelta = qual?.score ?? 0;
+              const displayScore = includeAiNews
+                ? getCombinedScore(stock.overallScore, qual)
+                : stock.overallScore;
               return (
                 <article
                   key={`search-${stock.ticker}`}
@@ -466,6 +608,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             </div>
                           </div>
 
+                          <AiSignalBadge qual={qual} />
+
                           <div
                             className="why-buy-wrap"
                             onMouseEnter={() => setHoveredTicker(stock.ticker)}
@@ -491,6 +635,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               <div className="why-buy-popover" role="tooltip">
                                 <div className="why-buy-title">
                                   Why {stock.ticker} looks strong
+                                </div>
+                                <div className="ai-breakdown-box tabular">
+                                  <div className="ai-breakdown-row">
+                                    <span>Numerical (Quant)</span>
+                                    <strong>{stock.overallScore.toFixed(1)}</strong>
+                                  </div>
+                                  <div className="ai-breakdown-row">
+                                    <span>AI News &amp; Policy</span>
+                                    <strong
+                                      className={
+                                        aiDelta > 0
+                                          ? 'text-pos'
+                                          : aiDelta < 0
+                                          ? 'text-warn'
+                                          : 'text-muted'
+                                      }
+                                    >
+                                      {fmtSigned(aiDelta)}
+                                    </strong>
+                                  </div>
+                                  <div className="ai-breakdown-row ai-breakdown-row-total">
+                                    <span>Combined Score</span>
+                                    <strong>{getCombinedScore(stock.overallScore, qual).toFixed(1)}</strong>
+                                  </div>
                                 </div>
                                 {reasons.length > 0 ? (
                                   <ul className="why-buy-list">
@@ -563,15 +731,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="pick-score tabular text-sky">
-                            {stock.overallScore.toFixed(0)}
+                            {displayScore.toFixed(0)}
                             <span className="pick-score-denom">/100</span>
                           </div>
+                          {includeAiNews && (
+                            <div className="ai-delta-line tabular">
+                              Quant {stock.overallScore.toFixed(0)} · AI {fmtSigned(aiDelta)}
+                            </div>
+                          )}
                           <span className="score-tip-popover" role="tooltip">
-                            <strong>Model Score ({stock.overallScore.toFixed(1)}/100)</strong>
+                            <strong>
+                              {includeAiNews
+                                ? `Combined Score (${displayScore.toFixed(1)}/100)`
+                                : `Model Score (${stock.overallScore.toFixed(1)}/100)`}
+                            </strong>
                             <span>
-                              Combines 15 factors—momentum, trend, valuation, quality, growth,
-                              income, and volatility—into one ranking. Higher means stronger
-                              historical odds of beating the benchmark, not a guarantee.
+                              {includeAiNews
+                                ? `Pure numerical quant score (${stock.overallScore.toFixed(1)}) plus time-decayed AI news & policy modifier (${fmtSigned(aiDelta)}). Clamped between 0 and 100.`
+                                : 'Combines 15 factors—momentum, trend, valuation, quality, growth, income, and volatility—into one ranking. Higher means stronger historical odds of beating the benchmark, not a guarantee.'}
                             </span>
                           </span>
                         </div>
@@ -726,6 +903,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
                       </div>
 
+                      <AiCatalystsPanel ticker={stock.ticker} qual={qual} />
+
                       <div className="pick-card-footer">
                         <span className="pick-reason">
                           {stock.supportingReasons[0] ??
@@ -751,6 +930,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           const isCollapsed = !expanded[stock.ticker];
           const isTipOpen = hoveredTicker === stock.ticker;
           const reasons = stock.supportingReasons.slice(0, 3);
+          const qual = qualData?.scores?.[stock.ticker];
+          const aiDelta = qual?.score ?? 0;
+          const displayScore = includeAiNews
+            ? getCombinedScore(stock.overallScore, qual)
+            : stock.overallScore;
 
           return (
             <article key={stock.ticker} className={`pick-card ${isCollapsed ? 'is-collapsed' : ''}`}>
@@ -818,6 +1002,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
                       </div>
 
+                      <AiSignalBadge qual={qual} />
+
                       <div
                         className="why-buy-wrap"
                         onMouseEnter={() => setHoveredTicker(stock.ticker)}
@@ -843,6 +1029,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           <div className="why-buy-popover" role="tooltip">
                             <div className="why-buy-title">
                               Why {stock.ticker} looks strong
+                            </div>
+                            <div className="ai-breakdown-box tabular">
+                              <div className="ai-breakdown-row">
+                                <span>Numerical (Quant)</span>
+                                <strong>{stock.overallScore.toFixed(1)}</strong>
+                              </div>
+                              <div className="ai-breakdown-row">
+                                <span>AI News &amp; Policy</span>
+                                <strong
+                                  className={
+                                    aiDelta > 0
+                                      ? 'text-pos'
+                                      : aiDelta < 0
+                                      ? 'text-warn'
+                                      : 'text-muted'
+                                  }
+                                >
+                                  {fmtSigned(aiDelta)}
+                                </strong>
+                              </div>
+                              <div className="ai-breakdown-row ai-breakdown-row-total">
+                                <span>Combined Score</span>
+                                <strong>{getCombinedScore(stock.overallScore, qual).toFixed(1)}</strong>
+                              </div>
                             </div>
                             {reasons.length > 0 ? (
                               <ul className="why-buy-list">
@@ -913,15 +1123,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="pick-score tabular text-sky">
-                        {stock.overallScore.toFixed(0)}
+                        {displayScore.toFixed(0)}
                         <span className="pick-score-denom">/100</span>
                       </div>
+                      {includeAiNews && (
+                        <div className="ai-delta-line tabular">
+                          Quant {stock.overallScore.toFixed(0)} · AI {fmtSigned(aiDelta)}
+                        </div>
+                      )}
                       <span className="score-tip-popover" role="tooltip">
-                        <strong>Model Score ({stock.overallScore.toFixed(1)}/100)</strong>
+                        <strong>
+                          {includeAiNews
+                            ? `Combined Score (${displayScore.toFixed(1)}/100)`
+                            : `Model Score (${stock.overallScore.toFixed(1)}/100)`}
+                        </strong>
                         <span>
-                          Combines 15 factors—momentum, trend, valuation, quality, growth, income,
-                          and volatility—into one ranking. Higher means stronger historical odds of
-                          beating the benchmark, not a guarantee.
+                          {includeAiNews
+                            ? `Pure numerical quant score (${stock.overallScore.toFixed(1)}) plus time-decayed AI news & policy modifier (${fmtSigned(aiDelta)}). Clamped between 0 and 100.`
+                            : 'Combines 15 factors—momentum, trend, valuation, quality, growth, income, and volatility—into one ranking. Higher means stronger historical odds of beating the benchmark, not a guarantee.'}
                         </span>
                       </span>
                     </div>
@@ -1053,6 +1272,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     </div>
                   </div>
 
+                  <AiCatalystsPanel ticker={stock.ticker} qual={qual} />
+
                   <div className="pick-card-footer">
                     <span className="pick-reason">
                       {stock.supportingReasons[0] ??
@@ -1122,6 +1343,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   <li>
                     <strong>Return &amp; risk kept separate:</strong> Estimates expected return and
                     the odds of beating its benchmark (like SPY) separately from downside risk.
+                  </li>
+                  <li>
+                    <strong>Numerical vs. AI news kept separate:</strong> The quant score stays pure,
+                    while an optional bounded AI modifier (-10 to +10) tracks time-decayed news and
+                    policy catalysts. Toggle between <em>Quant Only</em> and <em>Quant + AI</em> above.
                   </li>
                 </ul>
               </div>

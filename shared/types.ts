@@ -390,3 +390,31 @@ export interface DashboardResponse {
   };
   settings: AppSettings;
 }
+
+export interface QualitativeCatalyst {
+  headline: string;
+  date: string; // YYYY-MM-DD
+  source?: string;
+  impact: number; // -10 to +10 contribution hint
+  url?: string;
+}
+
+export interface QualitativeAssetScore {
+  ticker: string;
+  score: number; // Time-decayed bounded modifier (-10 to +10)
+  rawScore: number; // Undecayed AI modifier (-10 to +10)
+  timeWeight: number; // 0 to 1 exponential decay multiplier
+  sentiment: 'BULLISH' | 'NEUTRAL' | 'BEARISH';
+  rationale: string; // One-sentence plain-English summary
+  catalysts: QualitativeCatalyst[];
+  source: string; // e.g., 'Gemini AI + Google News RSS'
+  updatedAt: string; // ISO timestamp
+}
+
+export interface QualitativeScoresFile {
+  generatedAt: string;
+  model: string;
+  mode: 'LIVE_AI' | 'HEADLINE_ONLY' | 'NEUTRAL_BASELINE';
+  halfLifeDays: number;
+  scores: Record<string, QualitativeAssetScore>;
+}

@@ -1692,6 +1692,122 @@ table.drawer-table tbody tr:last-child td {
   flex-wrap: wrap;
 }
 
+/* Qualitative AI News & Policy Layer */
+.ai-mode-toggle {
+  padding: 2px;
+  border-radius: 9px;
+}
+
+.ai-mode-toggle .pill-tab {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.ai-score-badge {
+  cursor: help;
+}
+
+.ai-delta-line {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.ai-breakdown-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.ai-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.ai-breakdown-row-total {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 4px;
+  margin-top: 2px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.ai-catalyst-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.ai-catalyst-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.ai-catalyst-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ai-catalyst-source {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ai-catalyst-rationale {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.ai-catalyst-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ai-catalyst-meta {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.ai-catalyst-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ai-catalyst-link:hover {
+  color: var(--accent-sky);
+  text-decoration: underline;
+}
+
 .pick-card.is-collapsed {
   padding: 16px 22px;
   gap: 0;

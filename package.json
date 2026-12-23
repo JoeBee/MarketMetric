@@ -10,6 +10,7 @@
     "dev:client": "vite",
     "build": "vite build && tsc -p tsconfig.server.json",
     "generate:static-data": "tsx server/scripts/generateStaticData.ts",
+    "generate:qualitative": "tsx server/scripts/generateQualitativeScores.ts",
     "build:pages": "npm run generate:static-data && vite build",
     "start": "node dist-server/server/index.js",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
