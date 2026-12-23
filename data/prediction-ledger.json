@@ -1,1 +1,428 @@
-[]
+[
+  {
+    "id": "9254dd9f1b0cfcf4",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-23T23:43:49.613Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "BND",
+    "name": "Vanguard Total Bond Market ETF",
+    "assetType": "ETF",
+    "sector": "Fixed Income",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 70.75,
+    "originalScore": 60.8,
+    "originalRiskRating": "LOW",
+    "originalConfidence": 69,
+    "originalOutperformanceProb": 51.6,
+    "marketRegimeAtCreation": "HIGH_VOLATILITY",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.3,
+    "mediumPredictedReturnPct": 15.2,
+    "longPredictedReturnPct": 82.3,
+    "supportingReasons": [
+      "Dividend Yield & 5Y Growth (4.14% yield) ranks in the top tier of the universe (z = +2.0).",
+      "Volatility Stability (Low-Vol Factor) (4.7% ann. vol) ranks in the top tier of the universe (z = +1.3).",
+      "1-Year Downside Drawdown Resilience (-4.5% max DD) ranks in the top tier of the universe (z = +1.2).",
+      "14-Day RSI Mean-Reversion Balance (RSI 53) ranks in the top tier of the universe (z = +1.1)."
+    ],
+    "riskFactors": [
+      "Weaker 12–1 month price momentum (-0.3%, z = -0.5) could drag relative performance.",
+      "Macro regime headwind: current high volatility environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "-0.3%",
+        "zScore": -0.509
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+1.0%",
+        "zScore": 0.258
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-2.5%",
+        "zScore": -0.228
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-0.4%",
+        "zScore": -0.177
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 53",
+        "zScore": 1.066
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "4.7% ann. vol",
+        "zScore": 1.317
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-4.5% max DD",
+        "zScore": 1.217
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "N/A",
+        "zScore": 0
+      }
+    ],
+    "aiNewsScore": 0,
+    "aiNewsRationale": "News coverage focuses on standard yield comparisons and income generation rather than disruptive catalysts.",
+    "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "beaac304b263e924",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-23T23:43:49.613Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "NVDA",
+    "name": "NVIDIA Corporation",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 140.81,
+    "originalScore": 71.7,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 70,
+    "originalOutperformanceProb": 59.4,
+    "marketRegimeAtCreation": "HIGH_VOLATILITY",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 2.1,
+    "mediumPredictedReturnPct": 19.8,
+    "longPredictedReturnPct": 112.4,
+    "supportingReasons": [
+      "Forward Earnings Yield (E/P) (11.8% (8.5x P/E)) ranks in the top tier of the universe (z = +2.8).",
+      "Return on Invested Capital (ROIC) (65.0%) ranks in the top tier of the universe (z = +1.7).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.5).",
+      "3-Month Earnings Estimate Revisions (+3.7%) ranks in the top tier of the universe (z = +0.7)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (88.4% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -50.1% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker volatility stability (low-vol factor) (88.4% ann. vol, z = -2.8) could drag relative performance.",
+      "Weaker 12–1 month price momentum (-30.5%, z = -2.4) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "-30.5%",
+        "zScore": -2.431
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-37.5%",
+        "zScore": -2.234
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-24.6%",
+        "zScore": -1.387
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-13.9%",
+        "zScore": -1.596
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 42",
+        "zScore": -0.406
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "88.4% ann. vol",
+        "zScore": -2.75
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-50.1% max DD",
+        "zScore": -1.969
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "11.8% (8.5x P/E)",
+        "zScore": 2.75
+      }
+    ],
+    "aiNewsScore": -0.7,
+    "aiNewsRationale": "Regulatory headwinds from new chip export curbs introduced by the Senate weigh on outlook, offsetting strong demand.",
+    "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "f1b3c1ff8a042897",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-23T23:43:49.613Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "SCHD",
+    "name": "Schwab U.S. Dividend Equity ETF",
+    "assetType": "ETF",
+    "sector": "Dividend & Quality",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 34.51,
+    "originalScore": 63,
+    "originalRiskRating": "LOW",
+    "originalConfidence": 71,
+    "originalOutperformanceProb": 52.1,
+    "marketRegimeAtCreation": "HIGH_VOLATILITY",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.4,
+    "mediumPredictedReturnPct": 16.1,
+    "longPredictedReturnPct": 82.7,
+    "supportingReasons": [
+      "12–1 Month Price Momentum (+26.6%) ranks in the top tier of the universe (z = +1.2).",
+      "Dividend Yield & 5Y Growth (2.98% yield) ranks in the top tier of the universe (z = +1.2).",
+      "1-Year Downside Drawdown Resilience (-8.0% max DD) ranks in the top tier of the universe (z = +0.9).",
+      "Balance Sheet & Fee Efficiency (ER 0.06%) ranks in the top tier of the universe (z = +0.8)."
+    ],
+    "riskFactors": [
+      "Weaker 14-day rsi mean-reversion balance (RSI 40, z = -0.6) could drag relative performance.",
+      "Macro regime headwind: current high volatility environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+26.6%",
+        "zScore": 1.212
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+4.5%",
+        "zScore": 0.487
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+9.8%",
+        "zScore": 0.415
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+6.5%",
+        "zScore": 0.553
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 40",
+        "zScore": -0.579
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "16.2% ann. vol",
+        "zScore": 0.739
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-8.0% max DD",
+        "zScore": 0.915
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "5.4% (18.6x P/E)",
+        "zScore": -0.023
+      }
+    ],
+    "aiNewsScore": 0.3,
+    "aiNewsRationale": "SCHD shows resilience backed by a strong annual performance and continued income-focused investor demand.",
+    "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "f7e84a07bfed7112",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-23T23:43:49.613Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "V",
+    "name": "Visa Inc.",
+    "assetType": "STOCK",
+    "sector": "Financials",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 440.76,
+    "originalScore": 69.9,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 76,
+    "originalOutperformanceProb": 53.8,
+    "marketRegimeAtCreation": "HIGH_VOLATILITY",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 4,
+    "mediumPredictedReturnPct": 17.8,
+    "longPredictedReturnPct": 85.2,
+    "supportingReasons": [
+      "3-Month Trend Velocity (+22.1%) ranks in the top tier of the universe (z = +1.6).",
+      "50/200-Day Moving Average Trend (+16.5%) ranks in the top tier of the universe (z = +1.6).",
+      "6-Month Relative Strength vs Benchmark (+32.4%) ranks in the top tier of the universe (z = +1.6).",
+      "14-Day RSI Mean-Reversion Balance (RSI 57) ranks in the top tier of the universe (z = +1.4)."
+    ],
+    "riskFactors": [
+      "Rich valuation multiple (35.8x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker book & sales valuation discipline (P/S 17.9 / P/B 23.0, z = -0.9) could drag relative performance.",
+      "Weaker forward earnings yield (e/p) (3.9% (25.7x P/E), z = -0.7) could drag relative performance.",
+      "Macro regime headwind: current high volatility environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+16.0%",
+        "zScore": 0.532
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+22.1%",
+        "zScore": 1.63
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+32.4%",
+        "zScore": 1.6
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+16.5%",
+        "zScore": 1.603
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 57",
+        "zScore": 1.432
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "23.1% ann. vol",
+        "zScore": 0.394
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-17.2% max DD",
+        "zScore": 0.257
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "3.9% (25.7x P/E)",
+        "zScore": -0.701
+      }
+    ],
+    "aiNewsScore": 0.9,
+    "aiNewsRationale": "Positive attention surrounding new AI commerce developments provides a modest boost to market positioning.",
+    "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "bbcca578879bb079",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-23T23:43:49.613Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "XOM",
+    "name": "Exxon Mobil Corporation",
+    "assetType": "STOCK",
+    "sector": "Energy",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 159.18,
+    "originalScore": 87.8,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 76,
+    "originalOutperformanceProb": 58.8,
+    "marketRegimeAtCreation": "HIGH_VOLATILITY",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.9,
+    "mediumPredictedReturnPct": 24,
+    "longPredictedReturnPct": 96.5,
+    "supportingReasons": [
+      "3-Month Earnings Estimate Revisions (+14.9%) ranks in the top tier of the universe (z = +2.8).",
+      "12–1 Month Price Momentum (+40.7%) ranks in the top tier of the universe (z = +2.1).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.5).",
+      "Book & Sales Valuation Discipline (P/S 1.7 / P/B 2.4) ranks in the top tier of the universe (z = +1.2)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (27.9% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -21.2% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker return on invested capital (roic) (14.8%, z = -0.7) could drag relative performance.",
+      "Macro regime headwind: current high volatility environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+40.7%",
+        "zScore": 2.112
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-0.6%",
+        "zScore": 0.152
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+17.0%",
+        "zScore": 0.794
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+6.5%",
+        "zScore": 0.557
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 44",
+        "zScore": -0.072
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "27.9% ann. vol",
+        "zScore": 0.155
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-21.2% max DD",
+        "zScore": -0.078
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "7.7% (13.1x P/E)",
+        "zScore": 1.022
+      }
+    ],
+    "aiNewsScore": -0.6,
+    "aiNewsRationale": "ExxonMobil shares experienced pullbacks driven by sinking global oil prices and broader energy sector softness.",
+    "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  }
+]
