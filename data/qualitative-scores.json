@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:27:31.383Z",
+  "generatedAt": "2026-12-23T23:33:07.589Z",
   "model": "gemini-flash-lite-latest",
   "mode": "LIVE_AI",
   "halfLifeDays": 7,
@@ -17,18 +17,12 @@
     },
     "MSFT": {
       "ticker": "MSFT",
-      "score": -0.7,
+      "score": -1.2,
       "rawScore": -2,
-      "timeWeight": 0.372,
+      "timeWeight": 0.611,
       "sentiment": "NEUTRAL",
-      "rationale": "Microsoft experiences downward price pressure and a pullback from recent record highs amidst broader tech volatility.",
+      "rationale": "Microsoft shares faced downward pressure, hitting a seven-week low amid recent market pullbacks.",
       "catalysts": [
-        {
-          "headline": "Microsoft Stock Just Fell 20% From Its Record High for the 15th Time Since 1986",
-          "date": "2026-12-14",
-          "source": "The Motley Fool",
-          "impact": -2
-        },
         {
           "headline": "Microsoft Stock Hits Seven-Week Low: Is a Bigger Drop Coming?",
           "date": "2026-12-19",
@@ -37,15 +31,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "AAPL": {
       "ticker": "AAPL",
       "score": 2.7,
       "rawScore": 3,
-      "timeWeight": 0.908,
+      "timeWeight": 0.907,
       "sentiment": "BULLISH",
-      "rationale": "Apple benefits from supply advantages through a memory crisis positioning it favorably in the smartphone market.",
+      "rationale": "Apple demonstrated relative strength and gained a market advantage amid memory supply challenges for competitors.",
       "catalysts": [
         {
           "headline": "Apple: The Memory Crisis Is Handing It The Smartphone Market",
@@ -61,15 +55,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "NVDA": {
       "ticker": "NVDA",
       "score": -2.2,
       "rawScore": -3,
-      "timeWeight": 0.745,
+      "timeWeight": 0.744,
       "sentiment": "BEARISH",
-      "rationale": "Nvidia faces regulatory headwinds as political bodies advance chip export restrictions to China.",
+      "rationale": "Nvidia faces geopolitical headwinds following the Senate's passage of restrictive chip export curbs.",
       "catalysts": [
         {
           "headline": "Nvidia Stock Faces Another Test as Senate Passes Chip Export Curbs",
@@ -79,21 +73,21 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "GOOGL": {
       "ticker": "GOOGL",
-      "score": 2.2,
-      "rawScore": 3,
-      "timeWeight": 0.745,
+      "score": 3,
+      "rawScore": 4,
+      "timeWeight": 0.744,
       "sentiment": "BULLISH",
-      "rationale": "Alphabet gains positive sentiment following competitive AI model launches at lower relative costs.",
+      "rationale": "Alphabet received positive catalysts from rapid-fire AI product launches and competitive test results.",
       "catalysts": [
         {
           "headline": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
           "date": "2026-12-21",
           "source": "MarketWatch",
-          "impact": 3
+          "impact": 4
         },
         {
           "headline": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
@@ -103,18 +97,18 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "AMZN": {
       "ticker": "AMZN",
       "score": 0,
       "rawScore": 0,
-      "timeWeight": 0.908,
+      "timeWeight": 0.907,
       "sentiment": "NEUTRAL",
-      "rationale": "Routine market chatter and standard valuation analysis without major qualitative catalysts.",
+      "rationale": "News flow for Amazon remains routine with general market commentary and minor stock movements.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "META": {
       "ticker": "META",
@@ -122,7 +116,7 @@
       "rawScore": 2,
       "timeWeight": 0.822,
       "sentiment": "BULLISH",
-      "rationale": "Meta maintains positive market momentum despite ongoing internal governance and cost discussion.",
+      "rationale": "Meta experienced positive momentum despite debates surrounding upcoming corporate governance changes.",
       "catalysts": [
         {
           "headline": "Meta Stock Rides Winning Streak. Why Analyst Says Rising Muse Costs Could Be Good Thing.",
@@ -132,7 +126,7 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "AVGO": {
       "ticker": "AVGO",
@@ -140,10 +134,10 @@
       "rawScore": -2,
       "timeWeight": 0.822,
       "sentiment": "BEARISH",
-      "rationale": "Broadcom faces pressure from sweeping congressional China chip curbs alongside fluctuating partnership disclosures.",
+      "rationale": "Broadcom faced regulatory headwinds from a legislative vote targeting China chip exports.",
       "catalysts": [
         {
-          "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs",
+          "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs: What's Going On?",
           "date": "2026-12-22",
           "source": "Benzinga",
           "impact": -3
@@ -152,11 +146,11 @@
           "headline": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
           "date": "2026-12-21",
           "source": "Yahoo Finance",
-          "impact": 1
+          "impact": -1
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "JPM": {
       "ticker": "JPM",
@@ -164,31 +158,25 @@
       "rawScore": -2,
       "timeWeight": 0.611,
       "sentiment": "NEUTRAL",
-      "rationale": "JPMorgan encounters technical resistance and a retracement from its post-election rally highs.",
+      "rationale": "JPMorgan experienced a pullback and technical headwinds, losing its post-election rally momentum.",
       "catalysts": [
         {
           "headline": "JPMorgan Stock Loses Over 100% of Its Post-Election Rally. But Why?",
           "date": "2026-12-19",
           "source": "BeInCrypto",
           "impact": -2
-        },
-        {
-          "headline": "JPMorgan's death cross arrives just as shares bounce",
-          "date": "2026-12-23",
-          "source": "Seeking Alpha",
-          "impact": -2
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "BRK-B": {
       "ticker": "BRK-B",
       "score": 1.5,
       "rawScore": 2,
-      "timeWeight": 0.745,
+      "timeWeight": 0.744,
       "sentiment": "BULLISH",
-      "rationale": "Berkshire Hathaway sees positive sentiment underscored by a strategic equity boost in Delta Air Lines.",
+      "rationale": "Berkshire Hathaway received positive sentiment following strategic equity stake adjustments and a consistently strong historical track record.",
       "catalysts": [
         {
           "headline": "Berkshire boosts stake in Delta Air Lines to 10.6%",
@@ -198,7 +186,7 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "LLY": {
       "ticker": "LLY",
@@ -206,7 +194,7 @@
       "rawScore": 3,
       "timeWeight": 0.372,
       "sentiment": "NEUTRAL",
-      "rationale": "Eli Lilly announced a massive buyback and dividend increase, boosting shareholder confidence despite valuation debates.",
+      "rationale": "Eli Lilly announced major shareholder-friendly initiatives including a substantial buyback and dividend increase, supporting positive sentiment.",
       "catalysts": [
         {
           "headline": "Eli Lilly Just Announced a $30 Billion Buyback and a Dividend Increase",
@@ -216,7 +204,7 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "UNH": {
       "ticker": "UNH",
@@ -224,7 +212,7 @@
       "rawScore": -3,
       "timeWeight": 0.454,
       "sentiment": "NEUTRAL",
-      "rationale": "UnitedHealth faces negative sentiment and downward pressure following a cautious 2027 operational outlook.",
+      "rationale": "UnitedHealth faced downward pressure on its stock and sentiment following a disappointing earnings and operational outlook for 2027.",
       "catalysts": [
         {
           "headline": "UnitedHealth leads peers lower after downbeat 2027 outlook",
@@ -234,15 +222,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "V": {
       "ticker": "V",
       "score": 0.9,
       "rawScore": 1,
-      "timeWeight": 0.908,
+      "timeWeight": 0.907,
       "sentiment": "NEUTRAL",
-      "rationale": "Visa benefits from positive forward-looking analyst picks and integration into fresh AI commerce initiatives.",
+      "rationale": "Visa benefits from favorable growth projections and new developments in AI commerce, though valuation concerns remain a minor headwind.",
       "catalysts": [
         {
           "headline": "Visa (V) Stock May Be Fully Priced On Fresh AI Commerce News",
@@ -252,25 +240,25 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "COST": {
       "ticker": "COST",
-      "score": -0.3,
+      "score": -0.4,
       "rawScore": -1,
-      "timeWeight": 0.277,
+      "timeWeight": 0.372,
       "sentiment": "NEUTRAL",
-      "rationale": "Costco experiences valuation cooling and analyst downgrades driven by tariff and pricing risk concerns.",
+      "rationale": "Costco experienced a cool-down in sentiment due to analyst downgrades and growing exposure to tariff and valuation risks.",
       "catalysts": [
         {
-          "headline": "Costco (COST) Stock Cools As Q1 Results Meet Tariff And Valuation Risks",
-          "date": "2026-12-11",
-          "source": "Yahoo Finance",
-          "impact": -1
+          "headline": "Costco Stock Gets a Downgrade. Why Its Rally May Have Run Out of Road",
+          "date": "2026-12-14",
+          "source": "Barron's",
+          "impact": -2
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "XOM": {
       "ticker": "XOM",
@@ -278,7 +266,7 @@
       "rawScore": -2,
       "timeWeight": 0.277,
       "sentiment": "NEUTRAL",
-      "rationale": "ExxonMobil faces short-term downside pressure directly correlated with falling global oil prices.",
+      "rationale": "Exxon Mobil faced short-term negative sentiment driven by declining underlying commodity and oil prices.",
       "catalysts": [
         {
           "headline": "Exxon (XOM) Stock Is Down 4.5% Today: Oil Prices Sink",
@@ -288,15 +276,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "CAT": {
       "ticker": "CAT",
-      "score": -0.8,
+      "score": -0.7,
       "rawScore": -3,
-      "timeWeight": 0.251,
+      "timeWeight": 0.25,
       "sentiment": "NEUTRAL",
-      "rationale": "Caterpillar struggles with sector headwinds and construction pauses on AI data center projects.",
+      "rationale": "Caterpillar encountered notable negative headwinds driven by concerns over AI infrastructure spending slowdowns and project pauses.",
       "catalysts": [
         {
           "headline": "Caterpillar Stock Falls As Nscale Pauses Construction at AI Data Center Project",
@@ -306,15 +294,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "PG": {
       "ticker": "PG",
       "score": 0.7,
       "rawScore": 1,
-      "timeWeight": 0.745,
+      "timeWeight": 0.744,
       "sentiment": "NEUTRAL",
-      "rationale": "Procter & Gamble continues to enjoy strong general investor sentiment heading toward the close of a robust year.",
+      "rationale": "Procter & Gamble maintains stable positive sentiment as it heads toward one of its strongest annual performances in recent years.",
       "catalysts": [
         {
           "headline": "Procter & Gamble Stock Is Headed for Its Best Year Since 2019",
@@ -324,15 +312,15 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "INTC": {
       "ticker": "INTC",
-      "score": -4.5,
-      "rawScore": -5,
-      "timeWeight": 0.908,
+      "score": -3.6,
+      "rawScore": -4,
+      "timeWeight": 0.907,
       "sentiment": "BEARISH",
-      "rationale": "Intel is facing downward stock pressure compounded by shareholder class action lawsuit announcements.",
+      "rationale": "Intel continues to face downward stock pressure alongside broader semiconductor sector weakness and negative market sentiment.",
       "catalysts": [
         {
           "headline": "Intel Stock Slides Again Wednesday: What's Going On?",
@@ -341,14 +329,14 @@
           "impact": -4
         },
         {
-          "headline": "INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Securities Lawsuit",
-          "date": "2026-12-23",
-          "source": "Morningstar",
-          "impact": -6
+          "headline": "Intel falls 7% as broader market and chip peers decline",
+          "date": "2026-12-10",
+          "source": "Seeking Alpha",
+          "impact": -3
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "PFE": {
       "ticker": "PFE",
@@ -356,7 +344,7 @@
       "rawScore": -2,
       "timeWeight": 0.454,
       "sentiment": "NEUTRAL",
-      "rationale": "Pfizer continues to experience negative market sentiment and downward price trends despite high dividend interest.",
+      "rationale": "Pfizer experiences ongoing downward stock momentum, though mitigated by stable dividend appeal and options interest.",
       "catalysts": [
         {
           "headline": "Why Pfizer Stock Keeps Dropping",
@@ -372,76 +360,109 @@
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VOO": {
       "ticker": "VOO",
-      "score": 0,
-      "rawScore": 0,
+      "score": 0.4,
+      "rawScore": 1,
       "timeWeight": 0.411,
       "sentiment": "NEUTRAL",
-      "rationale": "News surrounding the broad market S&P 500 ETF is routine and focused on standard comparative performance reviews.",
-      "catalysts": [],
+      "rationale": "Broad market index sentiment remains generally stable, with ongoing comparisons against competing value and sector ETFs.",
+      "catalysts": [
+        {
+          "headline": "Vanguard's Value ETF Is Beating VOO for the First Time in 4 Years",
+          "date": "2026-12-15",
+          "source": "The Motley Fool",
+          "impact": 0
+        }
+      ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "QQQ": {
       "ticker": "QQQ",
       "score": 0.7,
       "rawScore": 1,
-      "timeWeight": 0.745,
+      "timeWeight": 0.744,
       "sentiment": "NEUTRAL",
-      "rationale": "Positive qualitative positioning and standard index reconstitution updates support steady technology growth sentiment.",
+      "rationale": "Technology and growth sentiment remains resilient alongside index reconstitution updates, despite occasional macro pullbacks.",
       "catalysts": [
         {
           "headline": "Who’s in and who’s out in Nasdaq-100 reconstitution",
           "date": "2026-12-21",
           "source": "Invesco",
           "impact": 1
+        },
+        {
+          "headline": "Why is Invesco QQQ Trust stock sliding today?",
+          "date": "2026-12-10",
+          "source": "Investing.com",
+          "impact": -2
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "SCHD": {
       "ticker": "SCHD",
-      "score": 0.3,
-      "rawScore": 1,
+      "score": 0.6,
+      "rawScore": 2,
       "timeWeight": 0.305,
       "sentiment": "NEUTRAL",
-      "rationale": "The dividend equity ETF reflects resilient historical performance amidst mixed broader market conditions.",
+      "rationale": "Dividend-focused sentiment remains robust supported by strong historical performance and defensive positioning.",
       "catalysts": [
         {
-          "headline": "SCHD Is Up 33% in 2026. Here's Where Wall Street Analysts Think It's Going in 2027.",
+          "headline": "SCHD Is Up 33% in 2026. Here's Where Wall Street Analysts Think It's Going in 2027",
           "date": "2026-12-12",
           "source": "Yahoo Finance",
-          "impact": 2
+          "impact": 3
+        },
+        {
+          "headline": "SCHD: Nowhere To Hide In A Brutal Market",
+          "date": "2026-12-11",
+          "source": "Seeking Alpha",
+          "impact": -1
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VTI": {
       "ticker": "VTI",
-      "score": 0,
-      "rawScore": 0,
+      "score": 0.8,
+      "rawScore": 1,
       "timeWeight": 0.822,
       "sentiment": "NEUTRAL",
-      "rationale": "Coverage is primarily educational and routine comparative analysis for first-time or retail investors.",
-      "catalysts": [],
+      "rationale": "Total stock market sentiment remains steady with favorable structural comparisons for beginner investors.",
+      "catalysts": [
+        {
+          "headline": "The Best ETF for a First-Time Investor: VOO and VTI Both Charge 0.03%",
+          "date": "2026-12-22",
+          "source": "24/7 Wall St.",
+          "impact": 1
+        }
+      ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VUG": {
       "ticker": "VUG",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.251,
+      "score": 0.6,
+      "rawScore": 1,
+      "timeWeight": 0.553,
       "sentiment": "NEUTRAL",
-      "rationale": "Discussions regarding growth ETF performance and long-term positioning remain balanced and routine.",
-      "catalysts": [],
+      "rationale": "Growth ETF sentiment experiences typical cyclical fluctuations alongside long-term positioning narratives.",
+      "catalysts": [
+        {
+          "headline": "Vanguard's Growth ETF Is Down for 2026. Here's the Price I Expect It to Reach in 5 Years",
+          "date": "2026-12-18",
+          "source": "The Motley Fool",
+          "impact": -1
+        }
+      ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VTV": {
       "ticker": "VTV",
@@ -449,34 +470,34 @@
       "rawScore": 3,
       "timeWeight": 0.611,
       "sentiment": "BULLISH",
-      "rationale": "Value stocks and the Vanguard Value ETF are benefiting from strong relative performance and favorable market tailwinds.",
+      "rationale": "Value stocks are seeing strong positive sentiment and outperformance heading into the new year.",
       "catalysts": [
         {
           "headline": "VTV Is on Pace for One of Its Best Years Ever",
           "date": "2026-12-19",
           "source": "Yahoo Finance",
-          "impact": 4
+          "impact": 3
         },
         {
-          "headline": "Vanguard's Value ETF Is Beating VOO for the First Time in 4 Years",
-          "date": "2026-12-15",
-          "source": "The Motley Fool",
+          "headline": "Value Stocks Are Crushing Growth Heading Into 2027",
+          "date": "2026-12-20",
+          "source": "Nasdaq",
           "impact": 3
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "IWM": {
       "ticker": "IWM",
       "score": 0,
       "rawScore": 0,
-      "timeWeight": 0.745,
+      "timeWeight": 0.744,
       "sentiment": "NEUTRAL",
-      "rationale": "News flow consists solely of routine educational pieces, fund holdings data, and generic ETF flow tracking.",
+      "rationale": "News flow consists solely of routine educational articles and standard fund summaries.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "BND": {
       "ticker": "BND",
@@ -484,21 +505,28 @@
       "rawScore": 0,
       "timeWeight": 0.501,
       "sentiment": "NEUTRAL",
-      "rationale": "Recent coverage is limited to standard retirement income planning, yield comparisons, and product features.",
+      "rationale": "Recent coverage focuses on standard comparisons of yield, income generation, and retirement utility without material macro shocks.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VFIAX": {
       "ticker": "VFIAX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.501,
+      "score": -0.3,
+      "rawScore": -1,
+      "timeWeight": 0.277,
       "sentiment": "NEUTRAL",
-      "rationale": "Headlines discuss general macroeconomic rate expectations and broad market concentration without immediate direct catalysts.",
-      "catalysts": [],
+      "rationale": "Macro commentary highlights a disconnect between market expectations and fewer projected Federal Reserve rate hikes.",
+      "catalysts": [
+        {
+          "headline": "Vanguard sees room for fewer 2027 rate hikes than the Fed projects",
+          "date": "2026-12-11",
+          "source": "Seeking Alpha",
+          "impact": -1
+        }
+      ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "FXAIX": {
       "ticker": "FXAIX",
@@ -506,10 +534,10 @@
       "rawScore": 0,
       "timeWeight": 0.411,
       "sentiment": "NEUTRAL",
-      "rationale": "Mentions in fund roundups and standard market tracking represent routine informational content.",
+      "rationale": "Fund features and lists constitute the primary coverage with no specific qualitative headwinds or tailwinds.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VTSAX": {
       "ticker": "VTSAX",
@@ -517,21 +545,21 @@
       "rawScore": 0,
       "timeWeight": 0.822,
       "sentiment": "NEUTRAL",
-      "rationale": "Articles focus on routine portfolio concentration analysis and general fund structures.",
+      "rationale": "Headlines discuss broad indexing mechanics and concentration risk without immediate qualitative catalysts.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "FCNTX": {
       "ticker": "FCNTX",
       "score": 0,
       "rawScore": 0,
-      "timeWeight": 0.611,
+      "timeWeight": 0.411,
       "sentiment": "NEUTRAL",
-      "rationale": "Coverage is restricted to standard mutual fund recommendations and routine price tracking.",
+      "rationale": "Mentions in top-fund lists are routine and immaterial to fundamental qualitative risk.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     },
     "VWELX": {
       "ticker": "VWELX",
@@ -539,10 +567,10 @@
       "rawScore": 0,
       "timeWeight": 0.454,
       "sentiment": "NEUTRAL",
-      "rationale": "Inclusion in standard retirement fund roundups constitutes routine material without immediate risk impact.",
+      "rationale": "Inclusion in retirement-focused lists represents standard, ongoing financial media content.",
       "catalysts": [],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-23T23:27:31.383Z"
+      "updatedAt": "2026-12-23T23:33:07.589Z"
     }
   }
 }
