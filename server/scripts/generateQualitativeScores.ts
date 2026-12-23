@@ -108,6 +108,10 @@ async function fetchFinnhubHeadlines(ticker: string, apiKey: string): Promise<Ra
     }));
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchGoogleNewsRss(ticker: string, companyName: string): Promise<RawHeadline[]> {
   const query = `${ticker} ${companyName.split(' ')[0]} stock OR ETF news`;
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(
@@ -115,10 +119,13 @@ async function fetchGoogleNewsRss(ticker: string, companyName: string): Promise<
   )}+when:14d&hl=en-US&gl=US&ceid=US:en`;
 
   const res = await fetch(url, {
-    signal: AbortSignal.timeout(8000),
-    headers: { 'User-Agent': 'MarketMetric-Qualitative-Bot/1.0' },
+    signal: AbortSignal.timeout(10000),
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MarketMetric-Bot/1.0)' },
   });
-  if (!res.ok) return [];
+  if (!res.ok) {
+    console.warn(`[Qualitative] Google News RSS failed for ${ticker}: HTTP ${res.status}`);
+    return [];
+  }
   const xml = await res.text();
 
   const items: RawHeadline[] = [];
@@ -155,10 +162,16 @@ async function fetchHeadlines(
   finnhubApiKey?: string
 ): Promise<RawHeadline[]> {
   if (finnhubApiKey) {
-    const finnhub = await fetchFinnhubHeadlines(ticker, finnhubApiKey).catch(() => []);
+    const finnhub = await fetchFinnhubHeadlines(ticker, finnhubApiKey).catch((err) => {
+      console.warn(`[Qualitative] Finnhub error for ${ticker}:`, err instanceof Error ? err.message : err);
+      return [];
+    });
     if (finnhub.length > 0) return finnhub;
   }
-  return fetchGoogleNewsRss(ticker, name).catch(() => []);
+  return fetchGoogleNewsRss(ticker, name).catch((err) => {
+    console.warn(`[Qualitative] RSS error for ${ticker}:`, err instanceof Error ? err.message : err);
+    return [];
+  });
 }
 
 interface LlmScoreResponse {
@@ -219,30 +232,64 @@ function parseLlmJson(rawText: string): LlmScoreResponse | null {
   }
 }
 
-async function scoreWithGemini(prompt: string, apiKey: string): Promise<LlmScoreResponse | null> {
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+let activeGeminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
-  const res = await fetch(url, {
-    method: 'POST',
-    signal: AbortSignal.timeout(15000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
-  if (!res.ok) return null;
-  const data = (await res.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-  };
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  return text ? parseLlmJson(text) : null;
+async function scoreWithGemini(
+  ticker: string,
+  prompt: string,
+  apiKey: string
+): Promise<LlmScoreResponse | null> {
+  const candidates = [activeGeminiModel, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
+    .filter((m, idx, arr) => arr.indexOf(m) === idx);
+
+  for (const model of candidates) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = await fetch(url, {
+        method: 'POST',
+        signal: AbortSignal.timeout(20000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0,
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+
+      if (res.ok) {
+        activeGeminiModel = model;
+        const data = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = text ? parseLlmJson(text) : null;
+        if (!parsed) {
+          console.warn(`[Qualitative] Gemini (${model}) returned unparseable JSON for ${ticker}.`);
+        }
+        return parsed;
+      }
+
+      const body = await res.text().catch(() => '');
+      const snippet = body.replace(/\s+/g, ' ').slice(0, 240);
+      if (res.status === 429 && attempt === 0) {
+        console.warn(`[Qualitative] Gemini (${model}) 429 rate-limit for ${ticker}, retrying in 4s...`);
+        await sleep(4000);
+        continue;
+      }
+      if (res.status === 404) {
+        console.warn(`[Qualitative] Gemini model ${model} returned 404, trying fallback model...`);
+        break;
+      }
+      console.warn(`[Qualitative] Gemini (${model}) failed for ${ticker}: HTTP ${res.status} — ${snippet}`);
+      return null;
+    }
+  }
+  return null;
 }
 
 async function scoreWithAnthropic(prompt: string, apiKey: string): Promise<LlmScoreResponse | null> {
@@ -370,13 +417,16 @@ async function main() {
 
   let scoredCount = 0;
   let reusedCount = 0;
+  let emptyHeadlinesCount = 0;
+  let llmFailCount = 0;
 
   for (const asset of CORE_UNIVERSE) {
     const prev = existing?.scores?.[asset.ticker];
     const headlines = await fetchHeadlines(asset.ticker, asset.name, finnhubKey);
 
     if (headlines.length === 0) {
-      if (prev) {
+      emptyHeadlinesCount++;
+      if (prev && prev.rawScore !== 0) {
         const latestDate = prev.catalysts[0]?.date ?? prev.updatedAt.slice(0, 10);
         const timeWeight = computeTimeWeight(latestDate, nowMs);
         const decayed = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, prev.rawScore * timeWeight));
@@ -387,7 +437,7 @@ async function main() {
           sentiment: sentimentForScore(decayed),
         };
       } else {
-        scores[asset.ticker] = buildBaselineEntry(asset.ticker, nowIso);
+        scores[asset.ticker] = prev ?? buildBaselineEntry(asset.ticker, nowIso);
       }
       continue;
     }
@@ -411,10 +461,17 @@ async function main() {
 
     const prompt = buildPrompt(asset.ticker, asset.name, asset.sector, headlines);
     const llm = geminiKey
-      ? await scoreWithGemini(prompt, geminiKey).catch(() => null)
-      : await scoreWithAnthropic(prompt, anthropicKey!).catch(() => null);
+      ? await scoreWithGemini(asset.ticker, prompt, geminiKey).catch((err) => {
+          console.warn(`[Qualitative] Gemini exception for ${asset.ticker}:`, err instanceof Error ? err.message : err);
+          return null;
+        })
+      : await scoreWithAnthropic(prompt, anthropicKey!).catch((err) => {
+          console.warn(`[Qualitative] Anthropic exception for ${asset.ticker}:`, err instanceof Error ? err.message : err);
+          return null;
+        });
 
     if (!llm) {
+      llmFailCount++;
       scores[asset.ticker] = prev ?? buildBaselineEntry(asset.ticker, nowIso);
       continue;
     }
@@ -442,18 +499,19 @@ async function main() {
       updatedAt: nowIso,
     };
     scoredCount++;
+    await sleep(400);
   }
 
   const out: QualitativeScoresFile = {
     generatedAt: nowIso,
-    model: modelLabel,
+    model: geminiKey ? activeGeminiModel : modelLabel,
     mode: 'LIVE_AI',
     halfLifeDays: HALF_LIFE_DAYS,
     scores,
   };
   writeOutput(out);
   console.log(
-    `[Qualitative] Completed AI scoring: ${scoredCount} newly scored, ${reusedCount} reused (deduplicated).`
+    `[Qualitative] Completed AI scoring: ${scoredCount} newly scored, ${reusedCount} reused, ${emptyHeadlinesCount} no-headlines, ${llmFailCount} llm-failed (model=${out.model}).`
   );
 }
 
