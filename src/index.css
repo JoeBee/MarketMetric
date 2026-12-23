@@ -1707,6 +1707,95 @@ table.drawer-table tbody tr:last-child td {
   cursor: help;
 }
 
+.pick-score-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-score-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(129, 140, 248, 0.45);
+  background: rgba(129, 140, 248, 0.08);
+  cursor: help;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ai-score-tile:hover,
+.ai-score-tile:focus-visible {
+  border-color: rgba(129, 140, 248, 0.85);
+  background: rgba(129, 140, 248, 0.14);
+}
+
+.ai-tile-pos {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.ai-tile-pos .ai-tile-value {
+  color: #6ee7b7;
+}
+
+.ai-tile-neg {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.ai-tile-neg .ai-tile-value {
+  color: #fcd34d;
+}
+
+.ai-tile-neutral .ai-tile-value {
+  color: #c7d2fe;
+}
+
+.ai-tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.ai-tile-value {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.ai-tile-sub {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.ai-tile-popover {
+  width: 310px;
+  right: 0;
+  left: auto;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.ai-tip-scale {
+  display: block;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
 .ai-delta-line {
   font-size: 10.5px;
   font-weight: 600;

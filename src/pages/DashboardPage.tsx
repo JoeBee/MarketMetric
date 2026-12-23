@@ -118,35 +118,71 @@ function getCombinedScore(quantScore: number, qual?: QualitativeAssetScore): num
   return Math.max(0, Math.min(100, quantScore + delta));
 }
 
+function aiScoreTone(score: number): 'pos' | 'neg' | 'neutral' {
+  if (score >= 1) return 'pos';
+  if (score <= -1) return 'neg';
+  return 'neutral';
+}
+
+function aiScoreLabel(score: number): string {
+  if (score >= 5) return 'Strong Tailwind';
+  if (score >= 1.5) return 'Positive Catalyst';
+  if (score > 0.2) return 'Slight Tailwind';
+  if (score <= -5) return 'Strong Headwind';
+  if (score <= -1.5) return 'Negative Headwind';
+  if (score < -0.2) return 'Slight Drag';
+  return 'Neutral';
+}
+
 function aiBadgeClass(score: number): string {
   if (score >= 1) return 'badge-emerald';
   if (score <= -1) return 'badge-amber';
   return 'badge-slate';
 }
 
-const AiSignalBadge: React.FC<{ qual?: QualitativeAssetScore }> = ({ qual }) => {
+const AiSignalTile: React.FC<{ qual?: QualitativeAssetScore }> = ({ qual }) => {
   const score = qual?.score ?? 0;
-  const label = qual ? `AI: ${fmtSigned(score)}` : 'AI: 0';
-  const title = qual
-    ? `AI News & Policy Modifier (${fmtSigned(score)})`
-    : 'AI News & Policy Modifier (Neutral)';
-  const desc = qual
+  const tone = aiScoreTone(score);
+  const strength = aiScoreLabel(score);
+  const valueText = fmtSigned(score);
+  const rationale = qual
     ? qual.rationale
-    : 'No active news/policy adjustment loaded yet. Numerical quant score is unchanged.';
+    : 'No active news or policy adjustment yet. The pure numerical quant score is unchanged.';
 
   return (
-    <span className="score-tip-wrap" tabIndex={0} onClick={(e) => e.stopPropagation()}>
-      <span className={`badge ai-score-badge tabular ${aiBadgeClass(score)}`}>{label}</span>
-      <span className="score-tip-popover" role="tooltip">
-        <strong>{title}</strong>
-        <span>{desc}</span>
-        {qual && qual.timeWeight < 1 && (
+    <div
+      className={`ai-score-tile ai-tile-${tone} score-tip-wrap`}
+      tabIndex={0}
+      onClick={(e) => e.stopPropagation()}
+      aria-label={`AI News & Policy modifier ${valueText} (${strength})`}
+    >
+      <span className="ai-tile-label">
+        <Newspaper size={10} />
+        <span>AI News</span>
+      </span>
+      <span className="ai-tile-value tabular">{valueText}</span>
+      <span className="ai-tile-sub">±10 scale</span>
+
+      <span className="score-tip-popover ai-tile-popover" role="tooltip">
+        <strong>
+          AI News &amp; Policy: {valueText} ({strength})
+        </strong>
+        <span>{rationale}</span>
+        <span className="ai-tip-scale">
+          <strong>What this number means:</strong> Scored from <strong>-10</strong> (major headwind:
+          tariffs, lawsuits, negative shocks) through <strong>0</strong> (routine/neutral news) to{' '}
+          <strong>+10</strong> (major tailwind: policy boosts, breakthroughs, upbeat sentiment).
+          Values like <strong>-0.6</strong> or <strong>+2.2</strong> are modest nudges—not a
+          replacement for the numerical Quant Score.
+        </span>
+        {qual && (
           <span className="text-muted">
-            Raw: {fmtSigned(qual.rawScore)} · Time decay weight: {Math.round(qual.timeWeight * 100)}%
+            Raw AI score: {fmtSigned(qual.rawScore)} · Recency weight:{' '}
+            {Math.round(qual.timeWeight * 100)}% ({qual.source})
           </span>
         )}
       </span>
-    </span>
+    </div>
   );
 };
 
@@ -162,7 +198,7 @@ const AiCatalystsPanel: React.FC<{ ticker: string; qual?: QualitativeAssetScore 
           <Newspaper size={14} />
           <span>AI News &amp; Policy Catalysts</span>
           <span className={`badge tabular ${aiBadgeClass(score)}`}>
-            {fmtSigned(score)} pts
+            {fmtSigned(score)} / ±10 · {aiScoreLabel(score)}
           </span>
         </span>
         {qual && (
@@ -608,8 +644,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             </div>
                           </div>
 
-                          <AiSignalBadge qual={qual} />
-
                           <div
                             className="why-buy-wrap"
                             onMouseEnter={() => setHoveredTicker(stock.ticker)}
@@ -724,7 +758,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
                       )}
 
-                      <div className="pick-price-block">
+                      <div className="pick-score-pair">
+                        <AiSignalTile qual={qual} />
+                        <div className="pick-price-block">
                         <div
                           className="score-tip-wrap"
                           tabIndex={0}
@@ -781,6 +817,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 : 'Composite multi-factor ranking score out of 100.'}
                             </span>
                           </span>
+                        </div>
                         </div>
                       </div>
                     </div>
@@ -1002,8 +1039,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
                       </div>
 
-                      <AiSignalBadge qual={qual} />
-
                       <div
                         className="why-buy-wrap"
                         onMouseEnter={() => setHoveredTicker(stock.ticker)}
@@ -1116,7 +1151,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     </div>
                   )}
 
-                  <div className="pick-price-block">
+                  <div className="pick-score-pair">
+                    <AiSignalTile qual={qual} />
+                    <div className="pick-price-block">
                     <div
                       className="score-tip-wrap"
                       tabIndex={0}
@@ -1173,6 +1210,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             : 'Composite multi-factor ranking score out of 100.'}
                         </span>
                       </span>
+                    </div>
                     </div>
                   </div>
                 </div>
