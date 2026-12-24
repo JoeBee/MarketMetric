@@ -241,9 +241,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
   const [visibleDateCount, setVisibleDateCount] = useState<number>(INITIAL_DATE_GROUPS_LIMIT);
   const [snapshots, setSnapshots] = useState<PredictionSnapshotRecord[]>([]);
   const [indices, setIndices] = useState<IndexPerformanceItem[]>([]);
+  const [dailyChangeByTicker, setDailyChangeByTicker] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [picksOpen, setPicksOpen] = useState(true);
-  const [indicesOpen, setIndicesOpen] = useState(true);
+  const [indicesOpen, setIndicesOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -251,11 +252,21 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
     Promise.all([
       apiClient.getHistory('ALL'),
       apiClient.getMarketOverview().catch(() => null),
+      apiClient.getAssets().catch(() => null),
     ])
-      .then(([histRes, marketRes]) => {
+      .then(([histRes, marketRes, assetsRes]) => {
         if (cancelled) return;
         setSnapshots(histRes.snapshots);
         if (marketRes?.indices) setIndices(marketRes.indices);
+        if (assetsRes?.items) {
+          const map: Record<string, number> = {};
+          for (const item of assetsRes.items) {
+            if (typeof item.dailyChangePct === 'number' && Number.isFinite(item.dailyChangePct)) {
+              map[item.ticker.toUpperCase()] = item.dailyChangePct;
+            }
+          }
+          setDailyChangeByTicker(map);
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -595,10 +606,12 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
             {overallStats.evaluatedCount > 0 ? `${overallStats.beatPct.toFixed(0)}%` : '—'}
           </div>
           <span className="stat-tip-popover" role="tooltip">
-            <strong>Beat the Market</strong>
+            <strong>Beat the Market (Cumulative Since Each Pick)</strong>
             <span>
-              The percentage of past picks that gained more (or lost less) than their assigned
-              benchmark—such as SPY or QQQ—over the exact same period since they were picked.
+              The percentage of individual past picks that gained more (or lost less) than their
+              assigned benchmark—such as SPY or QQQ—cumulatively from each pick&apos;s date up to
+              today. This is NOT daily, monthly, or a 3-horizon average; same-day picks aren&apos;t
+              counted until a full day has passed.
             </span>
           </span>
         </div>
@@ -681,9 +694,9 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                   </th>
                   <th className="num">
                     <ColHeaderTip
-                      label="Price Now"
-                      title="Price Now"
-                      description="The latest share price today (unadjusted). Click a row to compare it against the price on each date it was picked."
+                      label="Today %"
+                      title="Today's Gain / Loss (%)"
+                      description="The percentage price gain or loss for this stock or fund during the most recent trading day compared to the previous market close."
                     />
                   </th>
                   <th className="num">
@@ -696,8 +709,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                   <th className="num">
                     <ColHeaderTip
                       label="Beat Market"
-                      title="Beat the Market"
-                      description="How many past picks (excluding same-day picks) gained more—or lost less—than the asset's benchmark (such as SPY or QQQ) over the exact same period since each pick date."
+                      title="Beat the Market (Cumulative Since Each Pick)"
+                      description="Counts how many individual past pick dates outperformed the asset's benchmark (such as SPY or QQQ) cumulatively from that pick date up to today. This is NOT daily, monthly, or a 3-horizon check—for example, '1 of 2' means 1 of 2 past picks beat the market so far. Same-day picks aren't counted yet."
                     />
                   </th>
                 </tr>
@@ -736,8 +749,18 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                             {group.items.length === 1 ? ' pick' : ' picks'}
                           </span>
                         </td>
-                        <td className="num tabular">
-                          {group.latestPrice !== null ? fmtCurrency(group.latestPrice) : '—'}
+                        <td
+                          className={`num tabular strong ${
+                            dailyChangeByTicker[group.ticker.toUpperCase()] !== undefined
+                              ? dailyChangeByTicker[group.ticker.toUpperCase()] >= 0
+                                ? 'text-pos'
+                                : 'text-neg'
+                              : 'text-muted'
+                          }`}
+                        >
+                          {dailyChangeByTicker[group.ticker.toUpperCase()] !== undefined
+                            ? fmtPct(dailyChangeByTicker[group.ticker.toUpperCase()])
+                            : '—'}
                         </td>
                         <td
                           className={`num tabular strong ${
@@ -971,7 +994,13 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                       <tr>
                         <th>Pick</th>
                         <th className="num">Price Then</th>
-                        <th className="num">Price Now</th>
+                        <th className="num">
+                          <ColHeaderTip
+                            label="Today %"
+                            title="Today's Gain / Loss (%)"
+                            description="The percentage price gain or loss for this stock or fund during the most recent trading day compared to the previous market close."
+                          />
+                        </th>
                         <th className="num">Change Since</th>
                         <th className="num" title="Model score at the time of prediction">
                           Score
@@ -1016,8 +1045,18 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                               <div className="table-name">{s.name}</div>
                             </td>
                             <td className="num tabular">{fmtCurrency(s.originalPrice)}</td>
-                            <td className="num tabular">
-                              {ev ? fmtCurrency(ev.actualPrice) : '—'}
+                            <td
+                              className={`num tabular strong ${
+                                dailyChangeByTicker[s.ticker.toUpperCase()] !== undefined
+                                  ? dailyChangeByTicker[s.ticker.toUpperCase()] >= 0
+                                    ? 'text-pos'
+                                    : 'text-neg'
+                                  : 'text-muted'
+                              }`}
+                            >
+                              {dailyChangeByTicker[s.ticker.toUpperCase()] !== undefined
+                                ? fmtPct(dailyChangeByTicker[s.ticker.toUpperCase()])
+                                : '—'}
                             </td>
                             <td
                               className={`num tabular strong ${
