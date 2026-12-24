@@ -21,6 +21,7 @@ import {
 import { apiClient } from '../api/client';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { AssetTypeBadge, fmtPct } from '../components/MetricBadge';
+import { loadSavedSearchTickers, persistSearchTickers } from '../utils/searchTickers';
 
 interface DashboardPageProps {
   picks: AssetPrediction[];
@@ -107,35 +108,6 @@ const HORIZON_META: Array<{ key: HorizonKey; title: string; fallbackRange: strin
   { key: 'medium', title: 'Medium-Term', fallbackRange: '6–12 Months' },
   { key: 'long', title: 'Long-Term', fallbackRange: '3–5 Years' },
 ];
-
-const SAVED_SEARCH_TICKERS_KEY = 'mm_saved_search_tickers_v1';
-
-function loadSavedSearchTickers(): string[] {
-  try {
-    const raw = localStorage.getItem(SAVED_SEARCH_TICKERS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .map((t) => (typeof t === 'string' ? t.trim().toUpperCase() : ''))
-      .filter(Boolean)
-      .filter((t, idx, arr) => arr.indexOf(t) === idx);
-  } catch {
-    return [];
-  }
-}
-
-function persistSearchTickers(tickers: string[]): void {
-  try {
-    if (tickers.length === 0) {
-      localStorage.removeItem(SAVED_SEARCH_TICKERS_KEY);
-    } else {
-      localStorage.setItem(SAVED_SEARCH_TICKERS_KEY, JSON.stringify(tickers));
-    }
-  } catch {
-    // Ignore storage quota/privacy errors
-  }
-}
 
 function fmtSigned(val: number): string {
   const rounded = Math.round(val * 10) / 10;

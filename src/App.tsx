@@ -113,7 +113,10 @@ export const App: React.FC = () => {
             onOpenHistory={() => setActiveTab('history')}
           />
         ) : (
-          <HistoryPage onDrillDown={(ticker) => setSelectedTicker(ticker)} />
+          <HistoryPage
+            currentTop5Tickers={topStocks.map((s) => s.ticker)}
+            onDrillDown={(ticker) => setSelectedTicker(ticker)}
+          />
         )}
       </main>
 

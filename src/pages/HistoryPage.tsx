@@ -9,8 +9,10 @@ import {
 import { apiClient } from '../api/client';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { fmtCurrency, fmtPct } from '../components/MetricBadge';
+import { loadSavedSearchTickers } from '../utils/searchTickers';
 
 interface HistoryPageProps {
+  currentTop5Tickers?: string[];
   onDrillDown: (ticker: string) => void;
 }
 
@@ -130,6 +132,24 @@ const AiRatingCell: React.FC<{ score?: number; rationale?: string }> = ({ score,
   );
 };
 
+const ColHeaderTip: React.FC<{
+  label: string;
+  title: string;
+  description: string;
+  align?: 'left' | 'right';
+}> = ({ label, title, description, align = 'right' }) => (
+  <span className="stat-tip-wrap th-tip-wrap" tabIndex={0}>
+    <span className="stat-label-hover">{label}</span>
+    <span
+      className={`stat-tip-popover th-tip-popover ${align === 'right' ? 'stat-tip-right' : ''}`}
+      role="tooltip"
+    >
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </span>
+  </span>
+);
+
 const VsMarketBadge: React.FC<{
   ticker: string;
   benchmark: string;
@@ -186,7 +206,10 @@ interface DateGroup {
   evaluatedCount: number;
 }
 
-export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
+export const HistoryPage: React.FC<HistoryPageProps> = ({
+  currentTop5Tickers = [],
+  onDrillDown,
+}) => {
   const [viewMode, setViewMode] = useState<ViewMode>('stock');
   const [runFilter, setRunFilter] = useState<RunFilter>('ALL');
   const [stocksOnly, setStocksOnly] = useState<boolean>(false);
@@ -217,13 +240,42 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
     };
   }, []);
 
+  const allowedTickers = useMemo(() => {
+    const allowed = new Set<string>();
+    // Include current Top 5 tickers
+    for (const t of currentTop5Tickers) {
+      if (t) allowed.add(t.toUpperCase());
+    }
+    // Include tickers currently tracked under Search
+    for (const t of loadSavedSearchTickers()) {
+      allowed.add(t.toUpperCase());
+    }
+    // Include tickers that ranked Top 5 by model score on any recorded date in history
+    const byDate = new Map<string, PredictionSnapshotRecord[]>();
+    for (const s of snapshots) {
+      const list = byDate.get(s.recommendationDate) ?? [];
+      list.push(s);
+      byDate.set(s.recommendationDate, list);
+    }
+    for (const list of byDate.values()) {
+      const top5OnDate = [...list]
+        .sort((a, b) => b.originalScore - a.originalScore)
+        .slice(0, 5);
+      for (const item of top5OnDate) {
+        allowed.add(item.ticker.toUpperCase());
+      }
+    }
+    return allowed;
+  }, [snapshots, currentTop5Tickers]);
+
   const filtered = useMemo(() => {
     return snapshots.filter((s) => {
+      if (!allowedTickers.has(s.ticker.toUpperCase())) return false;
       if (runFilter === 'LIVE_SNAPSHOT' && s.snapshotType !== 'LIVE_SNAPSHOT') return false;
       if (stocksOnly && s.assetType !== 'STOCK') return false;
       return true;
     });
-  }, [snapshots, runFilter, stocksOnly]);
+  }, [snapshots, allowedTickers, runFilter, stocksOnly]);
 
   const stockGroups = useMemo<StockGroup[]>(() => {
     const map = new Map<string, PredictionSnapshotRecord[]>();
@@ -365,7 +417,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
         <div>
           <h1 className="simple-title">Prediction History</h1>
           <p className="simple-subtitle">
-            Each stock or fund appears once—click a row to see every date it was picked and how it did
+            Only shows picks that ranked Top 5 on a recorded date or are currently tracked from search
           </p>
         </div>
 
@@ -541,10 +593,34 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
               <thead>
                 <tr>
                   <th>Pick</th>
-                  <th className="num">Times Picked</th>
-                  <th className="num">Price Now</th>
-                  <th className="num">Avg Return</th>
-                  <th className="num">Beat Market</th>
+                  <th className="num">
+                    <ColHeaderTip
+                      label="Times Picked"
+                      title="Times Picked"
+                      description="Number of separate dates this stock or fund was recorded in history (as a Top 5 pick or a tracked search result)."
+                    />
+                  </th>
+                  <th className="num">
+                    <ColHeaderTip
+                      label="Price Now"
+                      title="Price Now"
+                      description="The latest share price today (unadjusted). Click a row to compare it against the price on each date it was picked."
+                    />
+                  </th>
+                  <th className="num">
+                    <ColHeaderTip
+                      label="Avg Return"
+                      title="Average Return Since Pick"
+                      description="Average cumulative total return from each pick date up to today—NOT a daily, monthly, or yearly rate. Includes splits and dividends; same-day picks are excluded until at least 1 day has passed."
+                    />
+                  </th>
+                  <th className="num">
+                    <ColHeaderTip
+                      label="Beat Market"
+                      title="Beat the Market"
+                      description="How many past picks (excluding same-day picks) gained more—or lost less—than the asset's benchmark (such as SPY or QQQ) over the exact same period since each pick date."
+                    />
+                  </th>
                 </tr>
               </thead>
               <tbody>
