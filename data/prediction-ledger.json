@@ -170,6 +170,92 @@
     "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
   },
   {
+    "id": "085b2759d2257017",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-24T00:34:53.397Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "PLTR",
+    "name": "Palantir Technologies Inc.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 207.83,
+    "originalScore": 79.9,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 81,
+    "originalOutperformanceProb": 53,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.7,
+    "mediumPredictedReturnPct": 25.6,
+    "longPredictedReturnPct": 100.7,
+    "supportingReasons": [
+      "6-Month Relative Strength vs Benchmark (+98.9%) ranks in the top tier of the universe (z = +2.8).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "50/200-Day Moving Average Trend (+13.7%) ranks in the top tier of the universe (z = +1.3).",
+      "3-Month Earnings Estimate Revisions (+6.2%) ranks in the top tier of the universe (z = +1.3)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (56.8% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -44.8% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Rich valuation multiple (139.5x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker forward earnings yield (e/p) (1.2% (81.7x P/E), z = -1.7) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "-17.8%",
+        "zScore": -1.156
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+7.9%",
+        "zScore": 0.698
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+98.9%",
+        "zScore": 2.75
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+13.7%",
+        "zScore": 1.335
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 71",
+        "zScore": -0.362
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "56.8% ann. vol",
+        "zScore": -1.071
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-44.8% max DD",
+        "zScore": -1.508
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "1.2% (81.7x P/E)",
+        "zScore": -1.733
+      }
+    ],
+    "aiNewsScore": 1.1,
+    "aiNewsRationale": "Positive market sentiment and strong technical breakouts drive an optimistic qualitative outlook.",
+    "aiNewsUpdatedAt": "2026-12-24T00:34:05.855Z"
+  },
+  {
     "id": "f1b3c1ff8a042897",
     "snapshotType": "LIVE_SNAPSHOT",
     "createdAt": "2026-12-23T23:43:49.613Z",
@@ -252,6 +338,92 @@
     "aiNewsScore": 0.3,
     "aiNewsRationale": "SCHD shows resilience backed by a strong annual performance and continued income-focused investor demand.",
     "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "d2207f44497df63b",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-24T00:34:53.397Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "TXN",
+    "name": "Texas Instruments Incorporated",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 293.7,
+    "originalScore": 72,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 85,
+    "originalOutperformanceProb": 50.8,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.7,
+    "mediumPredictedReturnPct": 23.2,
+    "longPredictedReturnPct": 89.8,
+    "supportingReasons": [
+      "12–1 Month Price Momentum (+66.4%) ranks in the top tier of the universe (z = +2.4).",
+      "3-Month Earnings Estimate Revisions (+6.5%) ranks in the top tier of the universe (z = +1.4).",
+      "Revenue, Earnings & FCF Growth (+56.7%) ranks in the top tier of the universe (z = +1.1).",
+      "3-Month Trend Velocity (+9.0%) ranks in the top tier of the universe (z = +0.8)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (60.3% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -23.4% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Rich valuation multiple (39.0x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker volatility stability (low-vol factor) (60.3% ann. vol, z = -1.2) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+66.4%",
+        "zScore": 2.364
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+9.0%",
+        "zScore": 0.774
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-5.5%",
+        "zScore": -0.405
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+5.8%",
+        "zScore": 0.482
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 50",
+        "zScore": 0.746
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "60.3% ann. vol",
+        "zScore": -1.233
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-23.4% max DD",
+        "zScore": -0.289
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "4.0% (24.9x P/E)",
+        "zScore": -0.542
+      }
+    ],
+    "aiNewsScore": -0.3,
+    "aiNewsRationale": "Slight valuation headwind noted regarding security narratives, but overall news flow remains routine.",
+    "aiNewsUpdatedAt": "2026-12-24T00:34:05.855Z"
   },
   {
     "id": "f7e84a07bfed7112",
@@ -338,6 +510,90 @@
     "aiNewsScore": 0.9,
     "aiNewsRationale": "Positive attention surrounding new AI commerce developments provides a modest boost to market positioning.",
     "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "8cfd2b784fa352f0",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-24T00:34:53.397Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "XLV",
+    "name": "Health Care Select Sector SPDR Fund",
+    "assetType": "ETF",
+    "sector": "Health Care",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 179.76,
+    "originalScore": 60.2,
+    "originalRiskRating": "LOW",
+    "originalConfidence": 80,
+    "originalOutperformanceProb": 48.4,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.4,
+    "mediumPredictedReturnPct": 16.3,
+    "longPredictedReturnPct": 81.9,
+    "supportingReasons": [
+      "50/200-Day Moving Average Trend (+11.7%) ranks in the top tier of the universe (z = +1.1).",
+      "1-Year Downside Drawdown Resilience (-10.5% max DD) ranks in the top tier of the universe (z = +0.8).",
+      "Balance Sheet & Fee Efficiency (ER 0.08%) ranks in the top tier of the universe (z = +0.6).",
+      "Volatility Stability (Low-Vol Factor) (19.9% ann. vol) ranks in the top tier of the universe (z = +0.6)."
+    ],
+    "riskFactors": [
+      "Weaker forward earnings yield (e/p) (3.3% (30.7x P/E), z = -0.9) could drag relative performance.",
+      "Broad equity market drawdowns, unexpected earnings misses, or interest-rate surprises could cause performance to trail expectations."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+17.0%",
+        "zScore": 0.298
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+6.2%",
+        "zScore": 0.588
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+15.8%",
+        "zScore": 0.572
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+11.7%",
+        "zScore": 1.112
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 44",
+        "zScore": 0.021
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "19.9% ann. vol",
+        "zScore": 0.621
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-10.5% max DD",
+        "zScore": 0.804
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "3.3% (30.7x P/E)",
+        "zScore": -0.867
+      }
+    ],
+    "aiNewsScore": 0.3,
+    "aiNewsRationale": "Sector rotation interest toward healthcare provides a mild tailwind amidst broader market corrections.",
+    "aiNewsUpdatedAt": "2026-12-24T00:34:05.855Z"
   },
   {
     "id": "bbcca578879bb079",
