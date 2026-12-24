@@ -26,6 +26,26 @@ const INDEX_DESCRIPTIONS: Record<string, string> = {
 
 type ViewMode = 'stock' | 'date';
 type RunFilter = 'ALL' | 'LIVE_SNAPSHOT';
+type RangeFilter = '30D' | '90D' | '1Y' | 'ALL';
+
+const RANGE_DAYS: Record<RangeFilter, number | null> = {
+  '30D': 30,
+  '90D': 90,
+  '1Y': 365,
+  ALL: null,
+};
+
+const INITIAL_DATE_GROUPS_LIMIT = 15;
+const INITIAL_DRAWER_ROWS_LIMIT = 10;
+
+function formatShortDate(dateStr: string): string {
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+  });
+}
 
 function formatDate(dateStr: string): string {
   const parsed = new Date(`${dateStr}T00:00:00`);
@@ -192,6 +212,8 @@ interface StockGroup {
   latestDate: string;
   latestPrice: number | null;
   avgReturnPct: number | null;
+  earliestMovedDate: string | null;
+  avgDaysElapsed: number | null;
   beatCount: number;
   evaluatedCount: number;
 }
@@ -212,8 +234,11 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('stock');
   const [runFilter, setRunFilter] = useState<RunFilter>('ALL');
+  const [rangeFilter, setRangeFilter] = useState<RangeFilter>('90D');
   const [stocksOnly, setStocksOnly] = useState<boolean>(false);
   const [expandedTickers, setExpandedTickers] = useState<Record<string, boolean>>({});
+  const [expandedDrawersAll, setExpandedDrawersAll] = useState<Record<string, boolean>>({});
+  const [visibleDateCount, setVisibleDateCount] = useState<number>(INITIAL_DATE_GROUPS_LIMIT);
   const [snapshots, setSnapshots] = useState<PredictionSnapshotRecord[]>([]);
   const [indices, setIndices] = useState<IndexPerformanceItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -269,13 +294,19 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
   }, [snapshots, currentTop5Tickers]);
 
   const filtered = useMemo(() => {
+    const daysLimit = RANGE_DAYS[rangeFilter];
+    const cutoffIso =
+      daysLimit !== null
+        ? new Date(Date.now() - daysLimit * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+        : null;
     return snapshots.filter((s) => {
       if (!allowedTickers.has(s.ticker.toUpperCase())) return false;
       if (runFilter === 'LIVE_SNAPSHOT' && s.snapshotType !== 'LIVE_SNAPSHOT') return false;
       if (stocksOnly && s.assetType !== 'STOCK') return false;
+      if (cutoffIso && s.recommendationDate < cutoffIso) return false;
       return true;
     });
-  }, [snapshots, allowedTickers, runFilter, stocksOnly]);
+  }, [snapshots, allowedTickers, runFilter, stocksOnly, rangeFilter]);
 
   const stockGroups = useMemo<StockGroup[]>(() => {
     const map = new Map<string, PredictionSnapshotRecord[]>();
@@ -293,11 +324,26 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
         const evals = items
           .map((i) => getSinceThenEval(i))
           .filter((e): e is PredictionEvaluation => Boolean(e));
-        const moved = evals.filter((e) => e.daysElapsed > 0);
+        const movedPairs = items
+          .map((i) => ({ item: i, ev: getSinceThenEval(i) }))
+          .filter((x): x is { item: PredictionSnapshotRecord; ev: PredictionEvaluation } =>
+            Boolean(x.ev && x.ev.daysElapsed > 0)
+          );
+        const moved = movedPairs.map((x) => x.ev);
         const latestEval = evals[0];
         const avgReturnPct =
           moved.length > 0
             ? moved.reduce((sum, e) => sum + e.actualTotalReturnPct, 0) / moved.length
+            : null;
+        const avgDaysElapsed =
+          moved.length > 0
+            ? Math.round(moved.reduce((sum, e) => sum + e.daysElapsed, 0) / moved.length)
+            : null;
+        const earliestMovedDate =
+          movedPairs.length > 0
+            ? movedPairs
+                .map((x) => x.item.recommendationDate)
+                .sort((a, b) => a.localeCompare(b))[0]
             : null;
         const beatCount = moved.filter((e) => e.outperformedBenchmark).length;
 
@@ -310,6 +356,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           latestDate: items[0].recommendationDate,
           latestPrice: latestEval?.actualPrice ?? items[0].originalPrice,
           avgReturnPct,
+          earliestMovedDate,
+          avgDaysElapsed,
           beatCount,
           evaluatedCount: moved.length,
         };
@@ -396,12 +444,17 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
       .map((s) => s.recommendationDate)
       .sort();
     const earliestDate = movedDates[0] ?? null;
+    const avgDaysElapsed =
+      total > 0
+        ? Math.round(movedEvals.reduce((sum, e) => sum + e.daysElapsed, 0) / total)
+        : null;
 
     return {
       uniqueCount: stockGroups.length,
       evaluatedCount: total,
       beatPct,
       avgRet,
+      avgDaysElapsed,
       topPerformers,
       earliestDate,
     };
@@ -464,6 +517,24 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
             </button>
           </div>
 
+          <div className="pill-group" role="tablist" aria-label="Date range">
+            {(['30D', '90D', '1Y', 'ALL'] as RangeFilter[]).map((rng) => (
+              <button
+                key={rng}
+                type="button"
+                role="tab"
+                aria-selected={rangeFilter === rng}
+                className={`pill-tab ${rangeFilter === rng ? 'active' : ''}`}
+                onClick={() => {
+                  setRangeFilter(rng);
+                  setVisibleDateCount(INITIAL_DATE_GROUPS_LIMIT);
+                }}
+              >
+                {rng === 'ALL' ? 'All Dates' : rng}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             className={`filter-chip ${stocksOnly ? 'active' : ''}`}
@@ -500,6 +571,14 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           >
             {overallStats.evaluatedCount > 0 ? fmtPct(overallStats.avgRet) : '—'}
           </div>
+          {overallStats.earliestDate && (
+            <div className="simple-stat-sub">
+              Since {formatShortDate(overallStats.earliestDate)}
+              {overallStats.avgDaysElapsed !== null
+                ? ` · ${overallStats.avgDaysElapsed}d avg`
+                : ''}
+            </div>
+          )}
           <span className="stat-tip-popover" role="tooltip">
             <strong>Average Change Since Pick</strong>
             <span>
@@ -669,7 +748,14 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                               : 'text-muted'
                           }`}
                         >
-                          {group.avgReturnPct !== null ? fmtPct(group.avgReturnPct) : '—'}
+                          <div>
+                            {group.avgReturnPct !== null ? fmtPct(group.avgReturnPct) : '—'}
+                          </div>
+                          {group.earliestMovedDate && (
+                            <div className="table-sub-period">
+                              since {formatShortDate(group.earliestMovedDate)}
+                            </div>
+                          )}
                         </td>
                         <td className="num tabular">
                           {group.evaluatedCount > 0 ? (
@@ -731,7 +817,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    {group.items.map((s) => {
+                                    {(expandedDrawersAll[group.ticker]
+                                      ? group.items
+                                      : group.items.slice(0, INITIAL_DRAWER_ROWS_LIMIT)
+                                    ).map((s) => {
                                       const ev = getSinceThenEval(s);
                                       const hasMoved = Boolean(ev && ev.daysElapsed > 0);
                                       const origPe = getOriginalPe(s);
@@ -810,6 +899,25 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                   </tbody>
                                 </table>
                               </div>
+                              {group.items.length > INITIAL_DRAWER_ROWS_LIMIT && (
+                                <div className="history-show-more-row">
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm btn-ghost"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setExpandedDrawersAll((prev) => ({
+                                        ...prev,
+                                        [group.ticker]: !prev[group.ticker],
+                                      }));
+                                    }}
+                                  >
+                                    {expandedDrawersAll[group.ticker]
+                                      ? 'Show fewer'
+                                      : `Show all ${group.items.length} picks`}
+                                  </button>
+                                </div>
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -823,7 +931,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
         </div>
       ) : (
         <div className="history-groups">
-          {dateGroups.map((group) => {
+          {dateGroups.slice(0, visibleDateCount).map((group) => {
             const isToday = group.daysElapsed === 0;
             return (
               <section key={group.date} className="history-group-card">
@@ -970,6 +1078,18 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
               </section>
             );
           })}
+          {dateGroups.length > visibleDateCount && (
+            <div className="history-show-more-row">
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setVisibleDateCount((prev) => prev + INITIAL_DATE_GROUPS_LIMIT)}
+              >
+                Show {Math.min(INITIAL_DATE_GROUPS_LIMIT, dateGroups.length - visibleDateCount)} more{' '}
+                {dateGroups.length - visibleDateCount === 1 ? 'date' : 'dates'} ({dateGroups.length - visibleDateCount} remaining)
+              </button>
+            </div>
+          )}
         </div>
       ))}
       </section>

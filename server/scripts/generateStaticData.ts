@@ -135,12 +135,24 @@ async function main() {
   writeJson('model-performance.json', modelPerformance);
   writeJson('settings.json', settings);
 
-  // History across all milestone filters
+  // History across all milestone filters (cap frontend bundle size while keeping full immutable ledger on disk)
+  const MAX_STATIC_HISTORY_SNAPSHOTS = 1000;
+  const trimSnapshots = (list: PredictionSnapshotRecord[]): PredictionSnapshotRecord[] =>
+    list.length > MAX_STATIC_HISTORY_SNAPSHOTS
+      ? list.slice(0, MAX_STATIC_HISTORY_SNAPSHOTS)
+      : list;
+
   const allHistory = await analysis.getPredictionHistory();
-  writeJson('history.json', { ...allHistory, snapshots: attachAiMeta(allHistory.snapshots) });
+  writeJson('history.json', {
+    ...allHistory,
+    snapshots: trimSnapshots(attachAiMeta(allHistory.snapshots)),
+  });
   for (const w of ['1M', '3M', '6M', '1Y', '3Y']) {
     const filtered = await analysis.getPredictionHistory(w);
-    writeJson(`history-${w}.json`, { ...filtered, snapshots: attachAiMeta(filtered.snapshots) });
+    writeJson(`history-${w}.json`, {
+      ...filtered,
+      snapshots: trimSnapshots(attachAiMeta(filtered.snapshots)),
+    });
   }
 
   // Asset details for every tracked asset + major benchmark
