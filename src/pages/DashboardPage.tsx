@@ -343,6 +343,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [searchedPicks, setSearchedPicks] = useState<AssetPrediction[]>([]);
   const [loadingSearchedPick, setLoadingSearchedPick] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [failedSearchTicker, setFailedSearchTicker] = useState<string | null>(null);
   const searchWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -392,6 +393,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     setSearchQuery('');
     setSearchResults([]);
     setSearchError(null);
+    setFailedSearchTicker(null);
     setLoadingSearchedPick(true);
     try {
       const detail = await apiClient.getAssetDetail(clean);
@@ -414,6 +416,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       setSearchError(
         `${friendlyDetail} Try another active ticker (for example AMD, SOXX, UBER, or COR) or check back shortly.`
       );
+      setFailedSearchTicker(clean);
     } finally {
       setLoadingSearchedPick(false);
     }
@@ -616,14 +619,29 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {searchError && (
           <div className="search-error-banner">
             <span>{searchError}</span>
-            <button
-              type="button"
-              className="dash-search-clear"
-              aria-label="Dismiss error"
-              onClick={() => setSearchError(null)}
-            >
-              <X size={15} />
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              {failedSearchTicker && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  disabled={loadingSearchedPick}
+                  onClick={() => handleSelectSymbol(failedSearchTicker)}
+                >
+                  Retry {failedSearchTicker}
+                </button>
+              )}
+              <button
+                type="button"
+                className="dash-search-clear"
+                aria-label="Dismiss error"
+                onClick={() => {
+                  setSearchError(null);
+                  setFailedSearchTicker(null);
+                }}
+              >
+                <X size={15} />
+              </button>
+            </div>
           </div>
         )}
 
