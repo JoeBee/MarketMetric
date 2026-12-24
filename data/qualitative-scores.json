@@ -1,1359 +1,14 @@
 {
-  "generatedAt": "2026-12-24T15:03:34.121Z",
+  "generatedAt": "2026-12-24T16:48:37.152Z",
   "model": "gemini-flash-lite-latest",
   "mode": "LIVE_AI",
   "halfLifeDays": 7,
   "scores": {
-    "DODGX": {
-      "ticker": "DODGX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.909,
-      "sentiment": "NEUTRAL",
-      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
-      "catalysts": [],
-      "source": "Neutral Baseline",
-      "updatedAt": "2026-12-23T22:55:11.225Z"
-    },
-    "VWELX": {
-      "ticker": "VWELX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Featured in standard retirement income and planning guides, representing routine financial media coverage.",
-      "catalysts": [
-        {
-          "headline": "7 Best Funds for Retirement",
-          "date": "2026-12-16",
-          "source": "US News Money",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T14:55:14.300Z"
-    },
-    "MSFT": {
-      "ticker": "MSFT",
-      "score": -0.7,
-      "rawScore": -2,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Recent market correction and unusual put option activity highlight near-term caution despite solid historical resilience.",
-      "catalysts": [
-        {
-          "headline": "Microsoft Stock Just Fell 20% From Its Record High for the 15th Time Since 1986",
-          "date": "2026-12-14",
-          "source": "The Motley Fool",
-          "impact": -3
-        },
-        {
-          "headline": "Unusual Put Option Activity in Microsoft Ahead of Earnings Next Month - Is MSFT Too Cheap Here?",
-          "date": "2026-12-23",
-          "source": "Barchart.com",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "AAPL": {
-      "ticker": "AAPL",
-      "score": 2.6,
-      "rawScore": 3,
-      "timeWeight": 0.851,
-      "sentiment": "BULLISH",
-      "rationale": "Favorable industry dynamics like a memory crisis position Apple well to capture broader smartphone market share.",
-      "catalysts": [
-        {
-          "headline": "Apple: The Memory Crisis Is Handing It The Smartphone Market",
-          "date": "2026-12-23",
-          "source": "Seeking Alpha",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "score": -1.9,
-      "rawScore": -3,
-      "timeWeight": 0.632,
-      "sentiment": "BEARISH",
-      "rationale": "Regulatory headwinds from newly passed Senate export curbs pose a tangible risk to international chip revenues.",
-      "catalysts": [
-        {
-          "headline": "Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs",
-          "date": "2026-12-20",
-          "source": "Yahoo Finance",
-          "impact": -3
-        },
-        {
-          "headline": "Nvidia Stock Faces Another Test as Senate Passes Chip Export Curbs",
-          "date": "2026-12-21",
-          "source": "Barron's",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "GOOGL": {
-      "ticker": "GOOGL",
-      "score": 3.9,
-      "rawScore": 5,
-      "timeWeight": 0.771,
-      "sentiment": "BULLISH",
-      "rationale": "Strong momentum driven by high-performing, cost-efficient AI developments like Gemini Helium has ignited heavy investor buying.",
-      "catalysts": [
-        {
-          "headline": "Wall Street Is Piling Into Alphabet Stock: Up 10.5% in 4 Days on Gemini Helium",
-          "date": "2026-12-22",
-          "source": "24/7 Wall St.",
-          "impact": 5
-        },
-        {
-          "headline": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-          "date": "2026-12-22",
-          "source": "The Motley Fool",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "AMZN": {
-      "ticker": "AMZN",
-      "score": 0.8,
-      "rawScore": 1,
-      "timeWeight": 0.771,
-      "sentiment": "NEUTRAL",
-      "rationale": "Consistent positive sentiment and stable performance anchor the stock despite limited specific macro catalysts.",
-      "catalysts": [
-        {
-          "headline": "Amazon Stock Edges Higher Tuesday: What's Going On?",
-          "date": "2026-12-22",
-          "source": "Benzinga",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "META": {
-      "ticker": "META",
-      "score": 1.9,
-      "rawScore": 2,
-      "timeWeight": 0.94,
-      "sentiment": "BULLISH",
-      "rationale": "Robust December market performance is partially offset by ongoing regulatory and compliance scrutiny in the EU.",
-      "catalysts": [
-        {
-          "headline": "Meta Stock Is Having Its Best December Since 2013",
-          "date": "2026-12-24",
-          "source": "Yahoo Finance",
-          "impact": 4
-        },
-        {
-          "headline": "Meta Stock: What the EU's TikTok Addictive-Design Fine Means for Meta Platforms",
-          "date": "2026-12-23",
-          "source": "The Motley Fool",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "AVGO": {
-      "ticker": "AVGO",
-      "score": -1.5,
-      "rawScore": -2,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "House votes on China chip curbs and fluctuating financial ties introduce volatile sentiment, though offset by strong endorsements.",
-      "catalysts": [
-        {
-          "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs: What's Going On?",
-          "date": "2026-12-22",
-          "source": "Benzinga",
-          "impact": -3
-        },
-        {
-          "headline": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
-          "date": "2026-12-21",
-          "source": "Yahoo Finance",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "JPM": {
-      "ticker": "JPM",
-      "score": 0.7,
-      "rawScore": 1,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Substantial capital cushions provide fundamental safety, though mixed technical signals keep near-term sentiment muted.",
-      "catalysts": [
-        {
-          "headline": "JPMorgan Chase’s $32 Billion Cushion Against Bad Loans",
-          "date": "2026-12-21",
-          "source": "The Motley Fool",
-          "impact": 2
-        },
-        {
-          "headline": "JPMorgan's death cross arrives just as shares bounce",
-          "date": "2026-12-23",
-          "source": "Seeking Alpha",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BRK-B": {
-      "ticker": "BRK-B",
-      "score": 1.4,
-      "rawScore": 2,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Berkshire Hathaway demonstrates steady historical resilience alongside a notable increase in its Delta Air Lines stake.",
-      "catalysts": [
-        {
-          "headline": "Berkshire boosts stake in Delta Air Lines to 10.6%",
-          "date": "2026-12-21",
-          "source": "Seeking Alpha",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "LLY": {
-      "ticker": "LLY",
-      "score": 1,
-      "rawScore": 3,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Eli Lilly bolstered shareholder sentiment with a massive $30 billion buyback and dividend increase, alongside positive executive outlooks.",
-      "catalysts": [
-        {
-          "headline": "Eli Lilly Just Announced a $30 Billion Buyback and a Dividend Increase",
-          "date": "2026-12-14",
-          "source": "Barchart.com",
-          "impact": 4
-        },
-        {
-          "headline": "Eli Lilly’s CEO, David Ricks, Just Announced Great News for Investors",
-          "date": "2026-12-20",
-          "source": "The Motley Fool",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "UNH": {
-      "ticker": "UNH",
-      "score": -1.7,
-      "rawScore": -4,
-      "timeWeight": 0.426,
-      "sentiment": "BEARISH",
-      "rationale": "UnitedHealth shares faced downward pressure following a disappointing 2027 outlook and downbeat revenue guidance.",
-      "catalysts": [
-        {
-          "headline": "UnitedHealth leads peers lower after downbeat 2027 outlook",
-          "date": "2026-12-16",
-          "source": "Seeking Alpha",
-          "impact": -4
-        },
-        {
-          "headline": "UnitedHealth Stock Dips on Disappointing FY27 Revenue Guidance",
-          "date": "2026-12-16",
-          "source": "Benzinga",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "V": {
-      "ticker": "V",
-      "score": 0.9,
-      "rawScore": 1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Visa remains well-positioned in digital payments with minor positive attention directed toward AI commerce integration.",
-      "catalysts": [
-        {
-          "headline": "Visa (V) Stock May Be Fully Priced On Fresh AI Commerce News",
-          "date": "2026-12-23",
-          "source": "Yahoo Finance",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "COST": {
-      "ticker": "COST",
-      "score": -0.3,
-      "rawScore": -1,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Costco reported solid earnings, but sentiment is slightly tempered by valuation concerns and ongoing tariff risk discussions.",
-      "catalysts": [
-        {
-          "headline": "Costco (COST) Stock Cools As Q1 Results Meet Tariff And Valuation Risks",
-          "date": "2026-12-11",
-          "source": "Yahoo Finance",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XOM": {
-      "ticker": "XOM",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "ExxonMobil news remains standard sector value-comparison chatter without significant qualitative shocks.",
-      "catalysts": [],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "CAT": {
-      "ticker": "CAT",
-      "score": -2.3,
-      "rawScore": -3,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "Caterpillar heads toward a difficult year-end due to broader AI bust fears weighing heavily on heavy machinery demand sentiment.",
-      "catalysts": [
-        {
-          "headline": "Caterpillar Heads for Worst Year Since 2018 on AI Bust Fears",
-          "date": "2026-12-22",
-          "source": "Bloomberg.com",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "PG": {
-      "ticker": "PG",
-      "score": 2.3,
-      "rawScore": 3,
-      "timeWeight": 0.771,
-      "sentiment": "BULLISH",
-      "rationale": "Procter & Gamble gains strong endorsement from top analyst picks heading into 2027 alongside digital and AI adoption initiatives.",
-      "catalysts": [
-        {
-          "headline": "Procter & Gamble and Colgate-Palmolive are top sector picks at UBS",
-          "date": "2026-12-22",
-          "source": "Seeking Alpha",
-          "impact": 3
-        },
-        {
-          "headline": "Procter & Gamble is a buy into 2027 as it embraces AI, Piper Sandler says",
-          "date": "2026-12-16",
-          "source": "CNBC",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "INTC": {
-      "ticker": "INTC",
-      "score": -4.3,
-      "rawScore": -5,
-      "timeWeight": 0.851,
-      "sentiment": "BEARISH",
-      "rationale": "Intel is facing legal headwinds, including a new class-action securities lawsuit and Fab 28 operational disruptions.",
-      "catalysts": [
-        {
-          "headline": "INTC Shareholder Alert: Investors With Losses May Seek to Lead the Class Action in Intel Corporation Securities Lawsuit",
-          "date": "2026-12-23",
-          "source": "Morningstar",
-          "impact": -5
-        },
-        {
-          "headline": "What Does Intel (INTC) Need To Prove After Its Lawsuit And Fab 28 Disruption?",
-          "date": "2026-12-21",
-          "source": "Yahoo Finance",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "PFE": {
-      "ticker": "PFE",
-      "score": -0.9,
-      "rawScore": -2,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Pfizer continues to experience downward stock pressure and negative sentiment, despite some unusual options activity.",
-      "catalysts": [
-        {
-          "headline": "Why Pfizer Stock Keeps Dropping",
-          "date": "2026-12-16",
-          "source": "Nasdaq",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "AMD": {
-      "ticker": "AMD",
-      "score": -0.9,
-      "rawScore": -1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "AMD is experiencing mild downward price pressure amidst broader technology sector sentiment adjustments.",
-      "catalysts": [
-        {
-          "headline": "Why Is AMD Stock Falling?",
-          "date": "2026-12-23",
-          "source": "Trefis",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "TSLA": {
-      "ticker": "TSLA",
-      "score": 2.1,
-      "rawScore": 3,
-      "timeWeight": 0.698,
-      "sentiment": "BULLISH",
-      "rationale": "Tesla shares have gained momentum, trading back above key psychological thresholds driven by production milestones and positive market attention.",
-      "catalysts": [
-        {
-          "headline": "Forget SpaceX—Tesla Stock Is Back Above $400",
-          "date": "2026-12-21",
-          "source": "Barron's",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "NFLX": {
-      "ticker": "NFLX",
-      "score": 0.3,
-      "rawScore": 1,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Netflix faces mixed sentiment with waning viewer engagement offset by expansion into lucrative merchandising opportunities.",
-      "catalysts": [
-        {
-          "headline": "Netflix Stock Downgraded As Viewer Engagement Wanes",
-          "date": "2026-12-11",
-          "source": "Investor's Business Daily",
-          "impact": -3
-        },
-        {
-          "headline": "Netflix cashing in on lucrative merchandising business -- Bloomberg",
-          "date": "2026-12-23",
-          "source": "Seeking Alpha",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "CRM": {
-      "ticker": "CRM",
-      "score": -1.3,
-      "rawScore": -3,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Salesforce faces negative sentiment and analyst downgrades driven by growing AI-related concerns.",
-      "catalysts": [
-        {
-          "headline": "Salesforce Stock Is Downgraded Due To A.I. Concerns",
-          "date": "2026-12-16",
-          "source": "TradingView",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "ORCL": {
-      "ticker": "ORCL",
-      "score": 2.1,
-      "rawScore": 6,
-      "timeWeight": 0.349,
-      "sentiment": "BULLISH",
-      "rationale": "Oracle delivered strong quarterly results with surging cloud revenues, significantly beating expectations despite capital expenditure scrutiny.",
-      "catalysts": [
-        {
-          "headline": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
-          "date": "2026-12-14",
-          "source": "CNBC",
-          "impact": 7
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "QCOM": {
-      "ticker": "QCOM",
-      "score": -1,
-      "rawScore": -2,
-      "timeWeight": 0.519,
-      "sentiment": "NEUTRAL",
-      "rationale": "Qualcomm faces headwinds including internal restructuring, layoffs, and strategic test points across smartphone and automotive markets.",
-      "catalysts": [
-        {
-          "headline": "Qualcomm Layoffs Are the Least of the Stock’s Worries",
-          "date": "2026-12-18",
-          "source": "Barron's",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "TXN": {
-      "ticker": "TXN",
-      "score": 0.9,
-      "rawScore": 2,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Positive peer sentiment and slight overvaluation concerns balance out, resulting in a mildly favorable outlook.",
-      "catalysts": [
-        {
-          "headline": "Texas Instruments adds 5% alongside gains across chip peers (TXN)",
-          "date": "2026-12-16",
-          "source": "Seeking Alpha",
-          "impact": 3
-        },
-        {
-          "headline": "Texas Instruments (TXN) Stock Could Be 21% Overvalued On Quantum Security News",
-          "date": "2026-12-11",
-          "source": "Yahoo Finance",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "PLTR": {
-      "ticker": "PLTR",
-      "score": 3.5,
-      "rawScore": 5,
-      "timeWeight": 0.698,
-      "sentiment": "BULLISH",
-      "rationale": "Strong bullish momentum and positive technical breakouts drive an upbeat public sentiment.",
-      "catalysts": [
-        {
-          "headline": "Palantir Stock Is Roaring. Here’s How High It Can Go in 2027.",
-          "date": "2026-12-21",
-          "source": "Barchart.com",
-          "impact": 5
-        },
-        {
-          "headline": "Is Palantir Headed For Another Massive Inning As Stock Breaks Out?",
-          "date": "2026-12-18",
-          "source": "Investor's Business Daily",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "DIS": {
-      "ticker": "DIS",
-      "score": 0.9,
-      "rawScore": 1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong target hikes and multi-year highs are slightly offset by poor initial critical reception for key content.",
-      "catalysts": [
-        {
-          "headline": "DIS Stock Surges To Over Four-Year Highs: Why These Three Analysts Have Hiked Price Targets On Disney",
-          "date": "2026-12-23",
-          "source": "Yahoo Finance",
-          "impact": 4
-        },
-        {
-          "headline": "Disney stock drops after 'Avengers: Doomsday' scores a record low on Rotten Tomatoes",
-          "date": "2026-12-17",
-          "source": "Yahoo Finance",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "WMT": {
-      "ticker": "WMT",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Standard market commentary and routine stock evaluations yield a neutral qualitative impact.",
-      "catalysts": [
-        {
-          "headline": "Is Walmart (WMT) Stock a Buy Before 2027?",
-          "date": "2026-12-23",
-          "source": "The Motley Fool",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "HD": {
-      "ticker": "HD",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "News coverage is limited to routine options chain listings and unrelated foreign company tickers.",
-      "catalysts": [],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "KO": {
-      "ticker": "KO",
-      "score": 0.8,
-      "rawScore": 1,
-      "timeWeight": 0.771,
-      "sentiment": "NEUTRAL",
-      "rationale": "Steady performance and fair valuation assessments maintain a stable, slightly positive sentiment.",
-      "catalysts": [
-        {
-          "headline": "Coca-Cola (KO) Stock May Trade Near Fair Value After Nordic Bottling Shift",
-          "date": "2026-12-22",
-          "source": "Yahoo Finance",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "PEP": {
-      "ticker": "PEP",
-      "score": -1.5,
-      "rawScore": -2,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "Activist investor pressure from Elliott and a relative underperformance compared to competitors create minor headwinds.",
-      "catalysts": [
-        {
-          "headline": "Elliott Is Turning Up the Pressure on PepsiCo. Should You Buy PEP Stock Now?",
-          "date": "2026-12-22",
-          "source": "Barchart.com",
-          "impact": -2
-        },
-        {
-          "headline": "PepsiCo (PEP) Stock Could Trade At A Discount On Its 7% Slide",
-          "date": "2026-12-21",
-          "source": "Yahoo Finance",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "ABBV": {
-      "ticker": "ABBV",
-      "score": 1,
-      "rawScore": 3,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Favorable clinical trial results for key treatments bolster sentiment despite competitive industry pressures.",
-      "catalysts": [
-        {
-          "headline": "AbbVie posts late-stage trial win for Rinvoq in hidradenitis suppurativa",
-          "date": "2026-12-14",
-          "source": "Seeking Alpha",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "MU": {
-      "ticker": "MU",
-      "score": -0.9,
-      "rawScore": -2,
-      "timeWeight": 0.47,
-      "sentiment": "NEUTRAL",
-      "rationale": "Micron faced downward stock pressure despite beating earnings estimates due to high market expectations.",
-      "catalysts": [
-        {
-          "headline": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
-          "date": "2026-12-17",
-          "source": "CNBC",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "TSM": {
-      "ticker": "TSM",
-      "score": 0.5,
-      "rawScore": 2,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong November sales indicate continued robust AI spending momentum alongside new plant expansions.",
-      "catalysts": [
-        {
-          "headline": "Taiwan Semiconductor's November sales show AI spending continues, Wedbush says",
-          "date": "2026-12-11",
-          "source": "Seeking Alpha",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "ASML": {
-      "ticker": "ASML",
-      "score": -3.1,
-      "rawScore": -4,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "New US legislation regarding China sales threatens to disrupt ASML's servicing and operations.",
-      "catalysts": [
-        {
-          "headline": "ASML Says U.S. Chip Bill Could Disrupt China Servicing as Stock Falls 5%",
-          "date": "2026-12-22",
-          "source": "Yahoo Finance",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "AMAT": {
-      "ticker": "AMAT",
-      "score": -2.3,
-      "rawScore": -3,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "Regulatory export vote risks and analyst caution create headwinds for equipment makers like Applied Materials.",
-      "catalysts": [
-        {
-          "headline": "Applied Materials retreats 6% amid Citi's semiconductor caution and chip-export vote",
-          "date": "2026-12-22",
-          "source": "Seeking Alpha",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "MRVL": {
-      "ticker": "MRVL",
-      "score": -0.8,
-      "rawScore": -1,
-      "timeWeight": 0.771,
-      "sentiment": "NEUTRAL",
-      "rationale": "Return of export curbs creates potential valuation headwinds and near-term market friction.",
-      "catalysts": [
-        {
-          "headline": "Marvell (MRVL) Stock May Trade At A Premium As Export Curbs Return",
-          "date": "2026-12-22",
-          "source": "Yahoo Finance",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "ADBE": {
-      "ticker": "ADBE",
-      "score": -1.6,
-      "rawScore": -3,
-      "timeWeight": 0.519,
-      "sentiment": "BEARISH",
-      "rationale": "Slower growth outlook and heavy insider share sales by an executive chair weigh on sentiment.",
-      "catalysts": [
-        {
-          "headline": "Adobe Stock: Executive Chair Just Sold 41% of His Shares",
-          "date": "2026-12-18",
-          "source": "24/7 Wall St.",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "NOW": {
-      "ticker": "NOW",
-      "score": -3.9,
-      "rawScore": -5,
-      "timeWeight": 0.771,
-      "sentiment": "BEARISH",
-      "rationale": "Steep stock declines coincide with a broader software sell-off and a newly filed securities fraud class action investigation.",
-      "catalysts": [
-        {
-          "headline": "What Should ServiceNow, Inc. Investors Know After 27% Stock Drop? The Law Offices of Frank R. Cruz Outlines Securities Fraud Class Action Lead Plaintiff Deadline",
-          "date": "2026-12-22",
-          "source": "Morningstar",
-          "impact": -5
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "PANW": {
-      "ticker": "PANW",
-      "score": 0.9,
-      "rawScore": 1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strategic acquisition of Terra Security bolsters Palo Alto's agentic offensive AI capabilities.",
-      "catalysts": [
-        {
-          "headline": "Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders",
-          "date": "2026-12-23",
-          "source": "Palo Alto Networks",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "CRWD": {
-      "ticker": "CRWD",
-      "score": 2.1,
-      "rawScore": 3,
-      "timeWeight": 0.698,
-      "sentiment": "BULLISH",
-      "rationale": "Positive technical momentum and high growth interest offset standard debate between bulls and bears.",
-      "catalysts": [
-        {
-          "headline": "CrowdStrike (NASDAQ:CRWD): High Growth Momentum Meets Breakout Setup",
-          "date": "2026-12-21",
-          "source": "ChartMill",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "IBM": {
-      "ticker": "IBM",
-      "score": 1.7,
-      "rawScore": 5,
-      "timeWeight": 0.349,
-      "sentiment": "BULLISH",
-      "rationale": "Strong endorsement from prominent investors and a durable leadership position in quantum computing drive positive sentiment.",
-      "catalysts": [
-        {
-          "headline": "IBM's leadership position in quantum computing appears durable: Stifel",
-          "date": "2026-12-14",
-          "source": "Seeking Alpha",
-          "impact": 5
-        },
-        {
-          "headline": "Josh Brown buys IBM, says buyers are ‘in control’ here",
-          "date": "2026-12-22",
-          "source": "CNBC",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "CSCO": {
-      "ticker": "CSCO",
-      "score": 3.4,
-      "rawScore": 4,
-      "timeWeight": 0.851,
-      "sentiment": "BULLISH",
-      "rationale": "Bullish sentiment boosted by strong yearly performance and optimism surrounding AI-driven cybersecurity expansion.",
-      "catalysts": [
-        {
-          "headline": "CSCO Stock Heads For Best Year Since 2003 — Cisco Product Chief Warns AI Agents Could Push Cybersecurity Into A ‘Larger Market Than Coding’",
-          "date": "2026-12-23",
-          "source": "Stocktwits",
-          "impact": 5
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "UBER": {
-      "ticker": "UBER",
-      "score": -1.4,
-      "rawScore": -2,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Ongoing market concerns and sentiment pressure regarding robotaxi competition weigh slightly on the stock.",
-      "catalysts": [
-        {
-          "headline": "Can Uber Stock Shake Robotaxi Fears? Why Analyst Says Risk 'Overstated.'",
-          "date": "2026-12-21",
-          "source": "Investor's Business Daily",
-          "impact": -2
-        },
-        {
-          "headline": "Uber snaps record losing streak as robotaxi pressure drags on the stock",
-          "date": "2026-12-16",
-          "source": "CNBC",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SHOP": {
-      "ticker": "SHOP",
-      "score": 1.3,
-      "rawScore": 5,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong holiday sales momentum and broad growth catalysts provide significant positive sentiment.",
-      "catalysts": [
-        {
-          "headline": "Stock Market Today, Dec. 11: Shopify Jumps on Strong Holiday Sales Momentum and Broadening Growth",
-          "date": "2026-12-11",
-          "source": "The Motley Fool",
-          "impact": 5
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "MA": {
-      "ticker": "MA",
-      "score": 1.5,
-      "rawScore": 2,
-      "timeWeight": 0.771,
-      "sentiment": "BULLISH",
-      "rationale": "Routine compounding performance and steady positioning with minimal qualitative friction.",
-      "catalysts": [],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BAC": {
-      "ticker": "BAC",
-      "score": -0.3,
-      "rawScore": -1,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Insider selling activity hints at potential near-term weakness despite ongoing tech investments.",
-      "catalysts": [
-        {
-          "headline": "Insiders At Bank of America Sold US$31m In Stock, Alluding To Potential Weakness",
-          "date": "2026-12-11",
-          "source": "Moomoo",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "GS": {
-      "ticker": "GS",
-      "score": 1.7,
-      "rawScore": 2,
-      "timeWeight": 0.851,
-      "sentiment": "BULLISH",
-      "rationale": "Strategic ETF suite acquisition news highlights ongoing portfolio expansion.",
-      "catalysts": [
-        {
-          "headline": "Goldman Sachs Agrees to Acquire Suite of Flagship ETFs From KraneShares",
-          "date": "2026-12-23",
-          "source": "KraneShares",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BLK": {
-      "ticker": "BLK",
-      "score": 1.7,
-      "rawScore": 4,
-      "timeWeight": 0.426,
-      "sentiment": "BULLISH",
-      "rationale": "BlackRock benefits from strategic crypto expansion via Coinbase and innovative retail marketing initiatives, though facing private market competition.",
-      "catalysts": [
-        {
-          "headline": "Coinbase brings BlackRock's iShares ETFs to crypto investors",
-          "date": "2026-12-16",
-          "source": "CoinDesk",
-          "impact": 5
-        },
-        {
-          "headline": "BlackRock Turns ETF Marketing Into Grocery Store Pop-Up",
-          "date": "2026-12-17",
-          "source": "Bloomberg.com",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SCHW": {
-      "ticker": "SCHW",
-      "score": -1.7,
-      "rawScore": -2,
-      "timeWeight": 0.851,
-      "sentiment": "BEARISH",
-      "rationale": "Charles Schwab is facing negative public sentiment and operational headwind following another Thinkorswim platform outage.",
-      "catalysts": [
-        {
-          "headline": "Charles Schwab (SCHW) Hit By Another Thinkorswim Outage, Is The Stock Still Cheap?",
-          "date": "2026-12-23",
-          "source": "Yahoo Finance",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "MCD": {
-      "ticker": "MCD",
-      "score": 2.6,
-      "rawScore": 3,
-      "timeWeight": 0.851,
-      "sentiment": "BULLISH",
-      "rationale": "McDonald's benefits from positive consumer sentiment and cultural engagement driven by high-profile marketing collaborations.",
-      "catalysts": [
-        {
-          "headline": "'Home Alone' Deal Gives McDonald's Huge Week. Snoopy Also Brings Holiday Cheer.",
-          "date": "2026-12-23",
-          "source": "Investor's Business Daily",
-          "impact": 4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SBUX": {
-      "ticker": "SBUX",
-      "score": -0.9,
-      "rawScore": -1,
-      "timeWeight": 0.94,
-      "sentiment": "NEUTRAL",
-      "rationale": "Starbucks experiences mixed qualitative sentiment regarding structural store closures, portfolio resets, and efficiency plans.",
-      "catalysts": [
-        {
-          "headline": "SBUX's Store Closures and Portfolio Reset: Will Efficiency Improve?",
-          "date": "2026-12-24",
-          "source": "TradingView",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "NKE": {
-      "ticker": "NKE",
-      "score": -3.1,
-      "rawScore": -6,
-      "timeWeight": 0.519,
-      "sentiment": "BEARISH",
-      "rationale": "Nike suffers from severe negative sentiment, sharp revenue declines, and multiple analyst downgrades hitting multi-year lows.",
-      "catalysts": [
-        {
-          "headline": "Nike declines 6% following fiscal Q2 results",
-          "date": "2026-12-18",
-          "source": "Seeking Alpha",
-          "impact": -5
-        },
-        {
-          "headline": "Nike (NYSE: NKE) stock price forecast 2027: Wall Street cuts targets as revenue falls 11%",
-          "date": "2026-12-22",
-          "source": "Beinsure",
-          "impact": -6
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "JNJ": {
-      "ticker": "JNJ",
-      "score": 3.1,
-      "rawScore": 4,
-      "timeWeight": 0.771,
-      "sentiment": "BULLISH",
-      "rationale": "Johnson & Johnson gains a significant legal victory regarding Tylenol litigation, reducing regulatory and liability overhang.",
-      "catalysts": [
-        {
-          "headline": "J&J, Kenvue win Texas appeals court ruling on Tylenol autism claims",
-          "date": "2026-12-22",
-          "source": "Seeking Alpha",
-          "impact": 6
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "MRK": {
-      "ticker": "MRK",
-      "score": 1.7,
-      "rawScore": 2,
-      "timeWeight": 0.851,
-      "sentiment": "BULLISH",
-      "rationale": "Merck receives positive regulatory momentum from priority review news, helping balance upcoming patent cliff concerns.",
-      "catalysts": [
-        {
-          "headline": "Merck (MRK) Stock May Look Reasonable On Priority Review News",
-          "date": "2026-12-23",
-          "source": "Simply Wall St",
-          "impact": 3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "CVX": {
-      "ticker": "CVX",
-      "score": 0.4,
-      "rawScore": 1,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Chevron expands its international footprint with major term sheets in Iraq, offsetting recent pressures from fluctuating oil prices.",
-      "catalysts": [
-        {
-          "headline": "Chevron signs term sheets for Iraq's West Qurna 2, Nasiriyah oilfields",
-          "date": "2026-12-16",
-          "source": "Seeking Alpha",
-          "impact": 4
-        },
-        {
-          "headline": "Why Chevron (CVX) Stock Is Down 4.4% Today: Oil Prices Sink",
-          "date": "2026-12-11",
-          "source": "GuruFocus",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "GE": {
-      "ticker": "GE",
-      "score": -0.7,
-      "rawScore": -2,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "GE Aerospace faces technical headwinds following testing failures in its 777X engine fix alongside mixed analyst sentiment.",
-      "catalysts": [
-        {
-          "headline": "Boeing, GE Aerospace shares fall after 777X engine fix fails testing",
-          "date": "2026-12-14",
-          "source": "Seeking Alpha",
-          "impact": -4
-        },
-        {
-          "headline": "General Electric (GE) Stock Could Be 15% Overvalued As Ohio Engine Expansion Looms",
-          "date": "2026-12-23",
-          "source": "Yahoo Finance",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "LMT": {
-      "ticker": "LMT",
-      "score": 2.1,
-      "rawScore": 3,
-      "timeWeight": 0.698,
-      "sentiment": "BULLISH",
-      "rationale": "Lockheed Martin benefits from positive contract awards such as defense modifications and strong income durability.",
-      "catalysts": [
-        {
-          "headline": "Lockheed Martin wins $276.3M F-35 modification, and $31.8M GPS IIIF antenna award",
-          "date": "2026-12-21",
-          "source": "Seeking Alpha",
-          "impact": 4
-        },
-        {
-          "headline": "Lockheed Martin (NYSE:LMT) Stands Out for Dividend Quality and Income Durability",
-          "date": "2026-12-14",
-          "source": "ChartMill",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BA": {
-      "ticker": "BA",
-      "score": -1,
-      "rawScore": -3,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Boeing continues to grapple with ongoing aerospace program challenges, including engine testing setbacks alongside its supply chain.",
-      "catalysts": [
-        {
-          "headline": "Boeing, GE Aerospace shares fall after 777X engine fix fails testing",
-          "date": "2026-12-14",
-          "source": "Seeking Alpha",
-          "impact": -4
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "NEE": {
-      "ticker": "NEE",
-      "score": 0.9,
-      "rawScore": 1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "NextEra Energy maintains stable utility appeal supported by steady dividend growth, despite broader sector fluctuations.",
-      "catalysts": [
-        {
-          "headline": "NextEra Energy and Xcel Energy Both Yield 3% but One Has Grown Its Dividend Nearly Twice as Fast",
-          "date": "2026-12-23",
-          "source": "24/7 Wall St.",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BABA": {
-      "ticker": "BABA",
-      "score": 0.7,
-      "rawScore": 1,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Alibaba exhibits positive short-term momentum from artificial intelligence milestones, countered slightly by ongoing class-action legal risks.",
-      "catalysts": [
-        {
-          "headline": "Why Is Alibaba Stock Surging Monday?",
-          "date": "2026-12-21",
-          "source": "Benzinga",
-          "impact": 3
-        },
-        {
-          "headline": "Faruqi & Faruqi, LLP Urges Alibaba Group Holding Limited Investors to Seek Counsel Before Class Action Deadline",
-          "date": "2026-12-23",
-          "source": "Morningstar",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "COR": {
-      "ticker": "COR",
-      "score": 0.3,
-      "rawScore": 1,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Cencora maintains a favorable market technical structure and steady operational sentiment, despite lingering sector-specific risks.",
-      "catalysts": [
-        {
-          "headline": "Cencora (NYSE:COR) Combines Technical Strength With a Breakout Setup",
-          "date": "2026-12-14",
-          "source": "ChartMill",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VOO": {
-      "ticker": "VOO",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.771,
-      "sentiment": "NEUTRAL",
-      "rationale": "General routine discussions regarding broad-market ETF positioning and strategy for the upcoming year without material catalysts.",
-      "catalysts": [],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "QQQ": {
-      "ticker": "QQQ",
-      "score": 0.7,
-      "rawScore": 1,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Invesco QQQ experiences constructive index portfolio adjustments and generally optimistic outlooks regarding tech-heavy allocation.",
-      "catalysts": [
-        {
-          "headline": "Who’s in and who’s out in Nasdaq-100 reconstitution",
-          "date": "2026-12-21",
-          "source": "Invesco",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SCHD": {
-      "ticker": "SCHD",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "News coverage consists of standard historical performance reviews and general portfolio comparisons with no material qualitative catalysts.",
-      "catalysts": [
-        {
-          "headline": "How SCHD Held Up in the 2020 Crash and the 2022 Bear Market, and What That Means for 2027",
-          "date": "2026-12-21",
-          "source": "The Globe and Mail",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VTI": {
-      "ticker": "VTI",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.771,
-      "sentiment": "NEUTRAL",
-      "rationale": "Articles focus on routine broad-market comparisons and general investment advice without specific external risk or policy catalysts.",
-      "catalysts": [
-        {
-          "headline": "The Best ETF for a First-Time Investor: VOO and VTI Both Charge 0.03%, but One Is the Better Buy for 2027",
-          "date": "2026-12-22",
-          "source": "Yahoo Finance",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VUG": {
-      "ticker": "VUG",
-      "score": -0.7,
-      "rawScore": -2,
-      "timeWeight": 0.349,
-      "sentiment": "NEUTRAL",
-      "rationale": "Sentiment reflects minor headwinds from recent growth stock pullbacks and volatile tech trade evaluations.",
-      "catalysts": [
-        {
-          "headline": "Is VUG ETF's 16% Fall A Dip To Buy?",
-          "date": "2026-12-14",
-          "source": "Yahoo Finance",
-          "impact": -2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
     "VTV": {
       "ticker": "VTV",
       "score": 1.7,
       "rawScore": 3,
-      "timeWeight": 0.573,
+      "timeWeight": 0.569,
       "sentiment": "BULLISH",
       "rationale": "Value stocks are experiencing strong outperformance and favorable sentiment heading into the new year.",
       "catalysts": [
@@ -1373,424 +28,11 @@
       "source": "Gemini AI + Google News RSS",
       "updatedAt": "2026-12-24T15:03:34.121Z"
     },
-    "IWM": {
-      "ticker": "IWM",
-      "score": 1.9,
-      "rawScore": 2,
-      "timeWeight": 0.94,
-      "sentiment": "BULLISH",
-      "rationale": "Positive seasonal sentiment around small-cap performance during midterm cycles lifts short-term outlooks.",
-      "catalysts": [
-        {
-          "headline": "Santa Rally: Small Caps Beat the Nasdaq in Midterm Years",
-          "date": "2026-12-24",
-          "source": "Benzinga",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "BND": {
-      "ticker": "BND",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Fixed income commentary remains standard regarding historical yields and income generation with no disruptive policy news.",
-      "catalysts": [
-        {
-          "headline": "Retirement Ends the Paycheck. These 3 Vanguard ETFs Have Paid Monthly Since at Least 2009",
-          "date": "2026-12-23",
-          "source": "24/7 Wall St.",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SOXX": {
-      "ticker": "SOXX",
-      "score": -0.9,
-      "rawScore": -3,
-      "timeWeight": 0.286,
-      "sentiment": "NEUTRAL",
-      "rationale": "Semiconductor sector sentiment remains weighed down by previous sharp drawdowns and technical struggles.",
-      "catalysts": [
-        {
-          "headline": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
-          "date": "2026-12-12",
-          "source": "The Motley Fool",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SMH": {
-      "ticker": "SMH",
-      "score": -0.8,
-      "rawScore": -3,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Continued volatility and AI trade selloff concerns create a cautious qualitative backdrop for semiconductor funds.",
-      "catalysts": [
-        {
-          "headline": "AI Stock Selloff Sends Semiconductor ETF SMH Crashing 32% Since October — But This Fund Manager Sees ‘One of the Best Buying Opportunities’",
-          "date": "2026-12-11",
-          "source": "TradingView",
-          "impact": -3
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VIG": {
-      "ticker": "VIG",
-      "score": 0.3,
-      "rawScore": 1,
-      "timeWeight": 0.286,
-      "sentiment": "NEUTRAL",
-      "rationale": "Positive qualitative sentiment surrounding steady asset growth and long-term dividend accumulation strategies.",
-      "catalysts": [
-        {
-          "headline": "Schwab's SCHD Extends Dividend Streak to 15 Years as Vanguard's VIG Closes In on Asset Lead",
-          "date": "2026-12-12",
-          "source": "BigGo Finance",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VYM": {
-      "ticker": "VYM",
-      "score": 0.4,
-      "rawScore": 1,
-      "timeWeight": 0.385,
-      "sentiment": "NEUTRAL",
-      "rationale": "Favorable retail and media attention highlighting dividend yield portfolios for upcoming income strategies.",
-      "catalysts": [
-        {
-          "headline": "3 Vanguard ETFs You Can Buy and Hold Forever to Generate $50,000 in Yearly Dividend Income, Starting in 2027",
-          "date": "2026-12-15",
-          "source": "The Motley Fool",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "JEPI": {
-      "ticker": "JEPI",
-      "score": -0.7,
-      "rawScore": -1,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Mild negative headwinds regarding potential Federal Reserve rate policy impacts on options-based income strategies.",
-      "catalysts": [
-        {
-          "headline": "JEPI: Sell Before The Fed Strikes Again",
-          "date": "2026-12-21",
-          "source": "Seeking Alpha",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SGOV": {
-      "ticker": "SGOV",
-      "score": 0.3,
-      "rawScore": 1,
-      "timeWeight": 0.259,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong investor interest and inflows as a top BlackRock ETF performer amid interest rate positioning.",
-      "catalysts": [
-        {
-          "headline": "BlackRock's Biggest ETF Winners in 2026: IVV, SGOV & CORO",
-          "date": "2026-12-11",
-          "source": "ETF Database",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VXUS": {
-      "ticker": "VXUS",
-      "score": 0.9,
-      "rawScore": 1,
-      "timeWeight": 0.851,
-      "sentiment": "NEUTRAL",
-      "rationale": "Positive mentions as an effective diversification tool for retirees seeking international equity exposure.",
-      "catalysts": [
-        {
-          "headline": "The Best ETF for Retirees Who Own Too Much SPY: VXUS Holds 8,986 Stocks Outside the U.S. and Yields 2.77%",
-          "date": "2026-12-23",
-          "source": "Yahoo Finance",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLK": {
-      "ticker": "XLK",
-      "score": 0.9,
-      "rawScore": 2,
-      "timeWeight": 0.47,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong positive market momentum driven by broad tech sector gains heading into year-end.",
-      "catalysts": [
-        {
-          "headline": "Tech sector on track for biggest two-day gain since April 2025 (XLK)",
-          "date": "2026-12-17",
-          "source": "Seeking Alpha",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLF": {
-      "ticker": "XLF",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Routine news and standard options tracking without major directional qualitative catalysts.",
-      "catalysts": [],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLV": {
-      "ticker": "XLV",
-      "score": 0.3,
-      "rawScore": 1,
-      "timeWeight": 0.316,
-      "sentiment": "NEUTRAL",
-      "rationale": "Heightened investor interest in healthcare rotation strategies amidst broader market corrections.",
-      "catalysts": [
-        {
-          "headline": "The Nasdaq Is in Correction. Is Now the Time to Rotate to Healthcare?",
-          "date": "2026-12-13",
-          "source": "The Motley Fool",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "RSP": {
-      "ticker": "RSP",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "General commentary and routine distribution announcements without material shocks.",
-      "catalysts": [
-        {
-          "headline": "Invesco S&P 500 Equal Weight ETF declares quarterly distribution of $0.8073",
-          "date": "2026-12-21",
-          "source": "TradingView",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "VGT": {
-      "ticker": "VGT",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.385,
-      "sentiment": "NEUTRAL",
-      "rationale": "Standard discussion around AI valuations and minor distribution news without structural headwinds.",
-      "catalysts": [
-        {
-          "headline": "Vanguard Information Technology ETF To Go Ex-Dividend On December 16th, 2026 With 0.0668 USD Dividend Per Share",
-          "date": "2026-12-15",
-          "source": "Moomoo",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SCHG": {
-      "ticker": "SCHG",
-      "score": 0.5,
-      "rawScore": 1,
-      "timeWeight": 0.519,
-      "sentiment": "NEUTRAL",
-      "rationale": "Positive sentiment highlighting growth buying opportunities amid tech sector pullbacks.",
-      "catalysts": [
-        {
-          "headline": "SCHG: Irrational AI Sell-Off Creates Unique Opportunity",
-          "date": "2026-12-18",
-          "source": "Seeking Alpha",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "JEPQ": {
-      "ticker": "JEPQ",
-      "score": 0.4,
-      "rawScore": 1,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Strong continuing investor inflows driven by options-based income strategies.",
-      "catalysts": [
-        {
-          "headline": "Options-Based ETFs Drive JPMorgan's ETF Inflows, Led by JEPQ",
-          "date": "2026-12-16",
-          "source": "ETF Trends",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "TLT": {
-      "ticker": "TLT",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.385,
-      "sentiment": "NEUTRAL",
-      "rationale": "Routine options availability and general macroeconomic positioning with no specific major surprise.",
-      "catalysts": [
-        {
-          "headline": "December 30th Options Now Available For iShares Trust - iShares 20+ Year Treasury Bond ETF (TLT)",
-          "date": "2026-12-15",
-          "source": "Nasdaq",
-          "impact": 0
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "GLD": {
-      "ticker": "GLD",
-      "score": 1.5,
-      "rawScore": 2,
-      "timeWeight": 0.771,
-      "sentiment": "BULLISH",
-      "rationale": "Positive fund flows reflecting strong investor interest and safe-haven demand.",
-      "catalysts": [
-        {
-          "headline": "Weekly ETF flows: Eight of 11 sectors record outflows; gold leads inflows",
-          "date": "2026-12-22",
-          "source": "TradingView",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "SLV": {
-      "ticker": "SLV",
-      "score": -0.5,
-      "rawScore": -1,
-      "timeWeight": 0.519,
-      "sentiment": "NEUTRAL",
-      "rationale": "Mixed fundamental commentary and noted large drawdowns from prior peaks weigh on sentiment.",
-      "catalysts": [
-        {
-          "headline": "Silver: That Supply Deficit Isn't As Bullish As It Sounds",
-          "date": "2026-12-18",
-          "source": "Seeking Alpha",
-          "impact": -1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLE": {
-      "ticker": "XLE",
-      "score": 0.7,
-      "rawScore": 1,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Favorable valuation commentary entering the new year alongside stable distribution declarations.",
-      "catalysts": [
-        {
-          "headline": "Energy Select Sector SPDR ETF declares quarterly distribution of $0.3981",
-          "date": "2026-12-21",
-          "source": "TradingView",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLI": {
-      "ticker": "XLI",
-      "score": 0.4,
-      "rawScore": 1,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Industrial sector shows positive momentum with notable stock winners heading into year-end.",
-      "catalysts": [
-        {
-          "headline": "Vestis, RXO and Bloom Energy lead industrial stock winners in 2026 (XLI)",
-          "date": "2026-12-16",
-          "source": "Seeking Alpha",
-          "impact": 2
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLP": {
-      "ticker": "XLP",
-      "score": 1.4,
-      "rawScore": 2,
-      "timeWeight": 0.698,
-      "sentiment": "NEUTRAL",
-      "rationale": "Investor sentiment shifts toward consumer staples as a defensive play amid broader tech volatility.",
-      "catalysts": [
-        {
-          "headline": "Amid Tech Volatility, Investors Turn to Consumer Staples",
-          "date": "2026-12-21",
-          "source": "ETF Trends",
-          "impact": 2
-        },
-        {
-          "headline": "These 10 consumer staples stocks are the sector's biggest winners heading into year-end (XLP)",
-          "date": "2026-12-17",
-          "source": "Seeking Alpha",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "XLY": {
-      "ticker": "XLY",
-      "score": 0.4,
-      "rawScore": 1,
-      "timeWeight": 0.426,
-      "sentiment": "NEUTRAL",
-      "rationale": "Consumer discretionary sector highlights mixed performance with select top-performing stocks driving interest.",
-      "catalysts": [
-        {
-          "headline": "Lindblad Expeditions, SharkNinja lead consumer discretionary stock winners in 2026 (XLY)",
-          "date": "2026-12-16",
-          "source": "Seeking Alpha",
-          "impact": 1
-        }
-      ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
     "EFA": {
       "ticker": "EFA",
       "score": 0.3,
       "rawScore": 1,
-      "timeWeight": 0.349,
+      "timeWeight": 0.347,
       "sentiment": "NEUTRAL",
       "rationale": "International equity inflows and bullish options activity reflect supportive market sentiment despite minor technical breaks.",
       "catalysts": [
@@ -1814,7 +56,7 @@
       "ticker": "VFIAX",
       "score": -0.3,
       "rawScore": -1,
-      "timeWeight": 0.259,
+      "timeWeight": 0.258,
       "sentiment": "NEUTRAL",
       "rationale": "Macroeconomic policy caution regarding interest rates weighs slightly on broad market sentiment.",
       "catalysts": [
@@ -1825,17 +67,6 @@
           "impact": -1
         }
       ],
-      "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
-    },
-    "FXAIX": {
-      "ticker": "FXAIX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.385,
-      "sentiment": "NEUTRAL",
-      "rationale": "Routine fund recognition and index updates without major qualitative market disruptions.",
-      "catalysts": [],
       "source": "Gemini AI + Google News RSS",
       "updatedAt": "2026-12-24T15:03:34.121Z"
     },
@@ -1850,52 +81,1781 @@
       "source": "Gemini AI + Google News RSS",
       "updatedAt": "2026-12-24T15:03:34.121Z"
     },
+    "DODGX": {
+      "ticker": "DODGX",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.909,
+      "sentiment": "NEUTRAL",
+      "rationale": "No active AI news modifier yet — showing pure numerical quant score.",
+      "catalysts": [],
+      "source": "Neutral Baseline",
+      "updatedAt": "2026-12-23T22:55:11.225Z"
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "score": -0.8,
+      "rawScore": -1,
+      "timeWeight": 0.845,
+      "sentiment": "NEUTRAL",
+      "rationale": "Unusual put option activity and a recent pullback reflect mild near-term sentiment caution.",
+      "catalysts": [
+        {
+          "headline": "Unusual Put Option Activity in Microsoft Ahead of Earnings Next Month",
+          "date": "2026-12-23",
+          "source": "Barchart.com",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "AAPL": {
+      "ticker": "AAPL",
+      "score": 1.7,
+      "rawScore": 2,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Industry memory trends are favorably positioning the company to capture smartphone market share.",
+      "catalysts": [
+        {
+          "headline": "Apple: The Memory Crisis Is Handing It The Smartphone Market",
+          "date": "2026-12-23",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "score": -1.9,
+      "rawScore": -3,
+      "timeWeight": 0.628,
+      "sentiment": "BEARISH",
+      "rationale": "New Senate chip export curbs present regulatory and geopolitical headwinds for revenue growth.",
+      "catalysts": [
+        {
+          "headline": "Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs",
+          "date": "2026-12-20",
+          "source": "Yahoo Finance",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "score": 2.8,
+      "rawScore": 4,
+      "timeWeight": 0.693,
+      "sentiment": "BULLISH",
+      "rationale": "Strong public sentiment and positive performance tests for the new Gemini AI model fueled a notable stock rally.",
+      "catalysts": [
+        {
+          "headline": "Alphabet Stock Jumps as Google Unleashes New Gemini AI Model",
+          "date": "2026-12-21",
+          "source": "Yahoo Finance",
+          "impact": 4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.845,
+      "sentiment": "NEUTRAL",
+      "rationale": "News flow remains routine with standard market positioning and no major qualitative catalysts.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "META": {
+      "ticker": "META",
+      "score": 1.9,
+      "rawScore": 2,
+      "timeWeight": 0.933,
+      "sentiment": "BULLISH",
+      "rationale": "Strong seasonal momentum buoys the stock despite minor regulatory scrutiny regarding EU design rules.",
+      "catalysts": [
+        {
+          "headline": "Meta Stock Is Having Its Best December Since 2013",
+          "date": "2026-12-24",
+          "source": "Yahoo Finance",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "score": -1.5,
+      "rawScore": -2,
+      "timeWeight": 0.765,
+      "sentiment": "BEARISH",
+      "rationale": "Legislative China chip curbs and geopolitical headwinds weigh on shares despite robust AI demand.",
+      "catalysts": [
+        {
+          "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs",
+          "date": "2026-12-22",
+          "source": "Benzinga",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "Mixed technical indicators and steady reserve cushions balance each other out neutrally.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BRK-B": {
+      "ticker": "BRK-B",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.383,
+      "sentiment": "NEUTRAL",
+      "rationale": "Continuous positive sentiment regarding leadership transition resilience and historical performance stability.",
+      "catalysts": [
+        {
+          "headline": "Berkshire Hathaway (BRKB) Stock Rose 34% in the Year After Charlie Munger Died. Can It Hold Up Without Warren Buffett?",
+          "date": "2026-12-15",
+          "source": "The Motley Fool",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "score": 0.7,
+      "rawScore": 2,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "Upbeat shareholder-friendly announcements including major buybacks and supportive executive commentary.",
+      "catalysts": [
+        {
+          "headline": "Eli Lilly Just Announced a $30 Billion Buyback and a Dividend Increase",
+          "date": "2026-12-14",
+          "source": "Barchart.com",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "UNH": {
+      "ticker": "UNH",
+      "score": -1.3,
+      "rawScore": -3,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Pressured by a downbeat outlook and disappointing revenue guidance impacting market sentiment.",
+      "catalysts": [
+        {
+          "headline": "UnitedHealth leads peers lower after downbeat 2027 outlook",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "V": {
+      "ticker": "V",
+      "score": 0.8,
+      "rawScore": 1,
+      "timeWeight": 0.845,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive qualitative positioning aided by developments in AI commerce and strong analyst interest.",
+      "catalysts": [
+        {
+          "headline": "Visa (V) Stock May Be Fully Priced On Fresh AI Commerce News",
+          "date": "2026-12-23",
+          "source": "Yahoo Finance",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "COST": {
+      "ticker": "COST",
+      "score": -0.3,
+      "rawScore": -1,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Facing routine near-term headwinds related to tariff exposure and rich valuation concerns.",
+      "catalysts": [
+        {
+          "headline": "Costco (COST) Stock Cools As Q1 Results Meet Tariff And Valuation Risks",
+          "date": "2026-12-11",
+          "source": "Yahoo Finance",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XOM": {
+      "ticker": "XOM",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Routine sector comparison and neutral valuation discussions without overarching macro shocks.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "CAT": {
+      "ticker": "CAT",
+      "score": -1,
+      "rawScore": -4,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Significant negative sentiment driven by pausing AI data center projects and fears of an industrial slowdown.",
+      "catalysts": [
+        {
+          "headline": "Caterpillar Stock Plunges 8% as an AI Data Center Hits Pause",
+          "date": "2026-12-11",
+          "source": "24/7 Wall St.",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "PG": {
+      "ticker": "PG",
+      "score": 1.5,
+      "rawScore": 2,
+      "timeWeight": 0.765,
+      "sentiment": "BULLISH",
+      "rationale": "Strong sector analyst backing and positive performance trends heading toward year-end.",
+      "catalysts": [
+        {
+          "headline": "Procter & Gamble and Colgate-Palmolive are top sector picks at UBS",
+          "date": "2026-12-22",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "INTC": {
+      "ticker": "INTC",
+      "score": -2.1,
+      "rawScore": -3,
+      "timeWeight": 0.693,
+      "sentiment": "BEARISH",
+      "rationale": "Intel faces ongoing headwinds from manufacturing disruptions and legal challenges, despite potential positive catalysts from new foundry customers.",
+      "catalysts": [
+        {
+          "headline": "What Does Intel (INTC) Need To Prove After Its Lawsuit And Fab 28 Disruption?",
+          "date": "2026-12-21",
+          "source": "Yahoo Finance",
+          "impact": -4
+        },
+        {
+          "headline": "A New Manufacturing Customer Could Change the Way Investors Look at Intel",
+          "date": "2026-12-22",
+          "source": "24/7 Wall St.",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "PFE": {
+      "ticker": "PFE",
+      "score": -0.8,
+      "rawScore": -2,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Pfizer continues to experience downward pressure on its stock price due to persistent negative market sentiment and dropping valuations.",
+      "catalysts": [
+        {
+          "headline": "Why Pfizer Stock Keeps Dropping",
+          "date": "2026-12-16",
+          "source": "Nasdaq",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "AMD": {
+      "ticker": "AMD",
+      "score": -0.8,
+      "rawScore": -1,
+      "timeWeight": 0.845,
+      "sentiment": "NEUTRAL",
+      "rationale": "AMD faces short-term downward price volatility amidst broader semiconductor sector uncertainty.",
+      "catalysts": [
+        {
+          "headline": "Why Is AMD Stock Falling?",
+          "date": "2026-12-23",
+          "source": "Trefis",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "TSLA": {
+      "ticker": "TSLA",
+      "score": 2.1,
+      "rawScore": 3,
+      "timeWeight": 0.693,
+      "sentiment": "BULLISH",
+      "rationale": "Tesla shares have experienced positive momentum, surpassing key psychological thresholds alongside strong manufacturing milestone updates.",
+      "catalysts": [
+        {
+          "headline": "Forget SpaceX—Tesla Stock Is Back Above $400",
+          "date": "2026-12-21",
+          "source": "Barron's",
+          "impact": 4
+        },
+        {
+          "headline": "'Tesla Went From Zero to 2M Cars/Year,' Says Elon Musk. TSLA Has Jumped 12% in a Month",
+          "date": "2026-12-23",
+          "source": "24/7 Wall St.",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "NFLX": {
+      "ticker": "NFLX",
+      "score": -0.5,
+      "rawScore": -2,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Netflix faces negative sentiment driven by recent stock downgrades and concerns over waning viewer engagement ahead of earnings.",
+      "catalysts": [
+        {
+          "headline": "Netflix Stock Downgraded As Viewer Engagement Wanes",
+          "date": "2026-12-11",
+          "source": "Investor's Business Daily",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "score": -1.3,
+      "rawScore": -3,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Salesforce faces policy and strategic headwinds with recent analyst downgrades regarding its AI integration and competitive positioning.",
+      "catalysts": [
+        {
+          "headline": "Salesforce Stock Is Downgraded Due To A.I. Concerns",
+          "date": "2026-12-16",
+          "source": "TradingView",
+          "impact": -3
+        },
+        {
+          "headline": "1 Analyst Sees a Tough 2027 Ahead for Salesforce, Downgrades CRM Stock to Sell",
+          "date": "2026-12-19",
+          "source": "Barchart.com",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "score": 2.1,
+      "rawScore": 6,
+      "timeWeight": 0.347,
+      "sentiment": "BULLISH",
+      "rationale": "Oracle delivered strong quarterly financial results with significant cloud revenue beats, though high-stakes capital expenditure plans remain a watchpoint.",
+      "catalysts": [
+        {
+          "headline": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
+          "date": "2026-12-14",
+          "source": "CNBC",
+          "impact": 7
+        },
+        {
+          "headline": "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion",
+          "date": "2026-12-14",
+          "source": "Oracle - Investor Relations",
+          "impact": 6
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "QCOM": {
+      "ticker": "QCOM",
+      "score": -0.5,
+      "rawScore": -1,
+      "timeWeight": 0.515,
+      "sentiment": "NEUTRAL",
+      "rationale": "Qualcomm faces operational headwinds including workforce reductions and upcoming sector tests, though offset by broader tech rallies.",
+      "catalysts": [
+        {
+          "headline": "Qualcomm Layoffs Are the Least of the Stock’s Worries",
+          "date": "2026-12-18",
+          "source": "Barron's",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "TXN": {
+      "ticker": "TXN",
+      "score": 1.3,
+      "rawScore": 3,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Texas Instruments benefited from positive sector-wide chip momentum despite minor valuation concerns.",
+      "catalysts": [
+        {
+          "headline": "Texas Instruments adds 5% alongside gains across chip peers",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": 4
+        },
+        {
+          "headline": "Texas Instruments (TXN) Stock Could Be 21% Overvalued On Quantum Security News",
+          "date": "2026-12-11",
+          "source": "Yahoo Finance",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "PLTR": {
+      "ticker": "PLTR",
+      "score": 4.2,
+      "rawScore": 5,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Palantir experienced strong positive momentum and bullish technical breakouts heading into the new year.",
+      "catalysts": [
+        {
+          "headline": "Palantir Stock Flashing Can't-Miss Signal To Start 2027",
+          "date": "2026-12-23",
+          "source": "Yahoo Finance",
+          "impact": 5
+        },
+        {
+          "headline": "Is Palantir Headed For Another Massive Inning As Stock Breaks Out?",
+          "date": "2026-12-18",
+          "source": "Investor's Business Daily",
+          "impact": 5
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "DIS": {
+      "ticker": "DIS",
+      "score": 1.7,
+      "rawScore": 2,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Disney hit multi-year highs supported by analyst upgrades, though mixed sentiment surrounds its film slate performance.",
+      "catalysts": [
+        {
+          "headline": "DIS Stock Surges To Over Four-Year Highs: Why These Three Analysts Have Hiked Price Targets On Disney",
+          "date": "2026-12-23",
+          "source": "Yahoo Finance",
+          "impact": 5
+        },
+        {
+          "headline": "Disney stock drops after 'Avengers: Doomsday' scores a record low on Rotten Tomatoes",
+          "date": "2026-12-17",
+          "source": "Yahoo Finance",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "WMT": {
+      "ticker": "WMT",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "Walmart news remains routine with standard end-of-year positioning and analysis without major qualitative disruptions.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "HD": {
+      "ticker": "HD",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.693,
+      "sentiment": "NEUTRAL",
+      "rationale": "Home Depot experienced standard market performance and comparative lagging relative to sector peers without significant specific catalysts.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "KO": {
+      "ticker": "KO",
+      "score": 0.8,
+      "rawScore": 1,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "Coca-Cola saw steady sentiment supported by operational shifts like its Nordic bottling reorganization.",
+      "catalysts": [
+        {
+          "headline": "Coca-Cola (KO) Stock May Trade Near Fair Value After Nordic Bottling Shift",
+          "date": "2026-12-22",
+          "source": "Yahoo Finance",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "PEP": {
+      "ticker": "PEP",
+      "score": -1.5,
+      "rawScore": -2,
+      "timeWeight": 0.765,
+      "sentiment": "BEARISH",
+      "rationale": "PepsiCo faced additional pressure from activist investor attention alongside a recent share price slide.",
+      "catalysts": [
+        {
+          "headline": "Elliott Is Turning Up the Pressure on PepsiCo. Should You Buy PEP Stock Now?",
+          "date": "2026-12-22",
+          "source": "Barchart.com",
+          "impact": -3
+        },
+        {
+          "headline": "PepsiCo (PEP) Stock Could Trade At A Discount On Its 7% Slide",
+          "date": "2026-12-21",
+          "source": "Yahoo Finance",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "score": 1.4,
+      "rawScore": 4,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "AbbVie strengthened its pipeline outlook with successful late-stage clinical trial results.",
+      "catalysts": [
+        {
+          "headline": "AbbVie posts late-stage trial win for Rinvoq in hidradenitis suppurativa",
+          "date": "2026-12-14",
+          "source": "Seeking Alpha",
+          "impact": 5
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "MU": {
+      "ticker": "MU",
+      "score": -0.9,
+      "rawScore": -2,
+      "timeWeight": 0.466,
+      "sentiment": "NEUTRAL",
+      "rationale": "Micron faced a stock pullback despite strong earnings beats due to lofty market expectations and cooling sentiment.",
+      "catalysts": [
+        {
+          "headline": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "date": "2026-12-17",
+          "source": "CNBC",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "TSM": {
+      "ticker": "TSM",
+      "score": 0.8,
+      "rawScore": 3,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Robust November sales figures highlighting continued AI demand and institutional accumulation provide positive tailwinds.",
+      "catalysts": [
+        {
+          "headline": "Taiwan Semiconductor's November sales show AI spending continues, Wedbush says",
+          "date": "2026-12-11",
+          "source": "Seeking Alpha",
+          "impact": 3
+        },
+        {
+          "headline": "Cathie Wood's ARK Boosted Its Taiwan Semiconductor Stake 20% in a Week",
+          "date": "2026-12-23",
+          "source": "24/7 Wall St.",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "ASML": {
+      "ticker": "ASML",
+      "score": -3.1,
+      "rawScore": -4,
+      "timeWeight": 0.765,
+      "sentiment": "BEARISH",
+      "rationale": "Regulatory headwinds from proposed U.S. legislation regarding China sales and servicing create supply-chain and revenue uncertainty.",
+      "catalysts": [
+        {
+          "headline": "ASML Says U.S. Chip Bill Could Disrupt China Servicing as Stock Falls 5%",
+          "date": "2026-12-22",
+          "source": "Yahoo Finance",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "AMAT": {
+      "ticker": "AMAT",
+      "score": -2.1,
+      "rawScore": -3,
+      "timeWeight": 0.693,
+      "sentiment": "BEARISH",
+      "rationale": "Applied Materials faced downward pressure amid broader semiconductor equipment sector pullbacks and negative analyst revisions.",
+      "catalysts": [
+        {
+          "headline": "Why Applied Materials Stock Dropped Today",
+          "date": "2026-12-21",
+          "source": "The Motley Fool",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "MRVL": {
+      "ticker": "MRVL",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Marvell benefited from a broad chip-stock rally despite lingering concerns over potential regulatory export restrictions.",
+      "catalysts": [
+        {
+          "headline": "Marvell Technology climbs 6% amid broad chip-stock rally",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "ADBE": {
+      "ticker": "ADBE",
+      "score": -1.5,
+      "rawScore": -3,
+      "timeWeight": 0.515,
+      "sentiment": "BEARISH",
+      "rationale": "Slower growth outlooks and insider selling activity have created negative public sentiment and downward pressure.",
+      "catalysts": [
+        {
+          "headline": "Adobe Stock: Executive Chair Just Sold 41% of His Shares",
+          "date": "2026-12-18",
+          "source": "24/7 Wall St.",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "NOW": {
+      "ticker": "NOW",
+      "score": -1,
+      "rawScore": -4,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "ServiceNow shares hit new lows amid a deep enterprise software sector sell-off and downbeat annual performance pacing.",
+      "catalysts": [
+        {
+          "headline": "ServiceNow Stock Hits New Low as Software Sell-Off Deepens",
+          "date": "2026-12-11",
+          "source": "Benzinga",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "PANW": {
+      "ticker": "PANW",
+      "score": 2.5,
+      "rawScore": 3,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Strategic expansion through the acquisition of Terra Security bolsters its AI-driven offensive security offerings.",
+      "catalysts": [
+        {
+          "headline": "Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders",
+          "date": "2026-12-23",
+          "source": "Palo Alto Networks",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "CRWD": {
+      "ticker": "CRWD",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "News flow remains routine with general bull and bear considerations lacking high-impact qualitative catalysts.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "IBM": {
+      "ticker": "IBM",
+      "score": 1.4,
+      "rawScore": 4,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive market sentiment and durable leadership positioning in quantum computing provide favorable tailwinds.",
+      "catalysts": [
+        {
+          "headline": "IBM's leadership position in quantum computing appears durable: Stifel",
+          "date": "2026-12-14",
+          "source": "Seeking Alpha",
+          "impact": 4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "CSCO": {
+      "ticker": "CSCO",
+      "score": 2.5,
+      "rawScore": 3,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Strategic insights pointing toward AI-driven cybersecurity expansion support a constructive sentiment outlook.",
+      "catalysts": [
+        {
+          "headline": "Cisco Product Chief Warns AI Agents Could Push Cybersecurity Into A 'Larger Market Than Coding'",
+          "date": "2026-12-23",
+          "source": "Stocktwits",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "UBER": {
+      "ticker": "UBER",
+      "score": -2.1,
+      "rawScore": -3,
+      "timeWeight": 0.693,
+      "sentiment": "BEARISH",
+      "rationale": "Persistent market concerns and negative pressure regarding robotaxi competition weigh on short-term sentiment.",
+      "catalysts": [
+        {
+          "headline": "Can Uber Stock Shake Robotaxi Fears? Why Analyst Says Risk 'Overstated.'",
+          "date": "2026-12-21",
+          "source": "Investor's Business Daily",
+          "impact": -3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SHOP": {
+      "ticker": "SHOP",
+      "score": 1.3,
+      "rawScore": 5,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Strong holiday sales momentum and broad-based growth drivers have generated significant positive sentiment and market gains.",
+      "catalysts": [
+        {
+          "headline": "Stock Market Today, Dec. 11: Shopify Jumps on Strong Holiday Sales Momentum and Broadening Growth",
+          "date": "2026-12-11",
+          "source": "The Motley Fool",
+          "impact": 5
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "MA": {
+      "ticker": "MA",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "Coverage is primarily routine and comparative, offering no substantial new qualitative risk or catalyst factors.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BAC": {
+      "ticker": "BAC",
+      "score": -0.5,
+      "rawScore": -2,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Insider share sales introduce slight qualitative headwind concerns regarding potential near-term weakness.",
+      "catalysts": [
+        {
+          "headline": "Insiders At Bank of America Sold US$31m In Stock, Alluding To Potential Weakness",
+          "date": "2026-12-11",
+          "source": "Moomoo",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "GS": {
+      "ticker": "GS",
+      "score": 1.7,
+      "rawScore": 2,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Strategic asset acquisitions enhance the firm's product suite, providing mild positive qualitative momentum.",
+      "catalysts": [
+        {
+          "headline": "Goldman Sachs Agrees to Acquire Suite of Flagship ETFs From KraneShares",
+          "date": "2026-12-23",
+          "source": "KraneShares",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BLK": {
+      "ticker": "BLK",
+      "score": 0.8,
+      "rawScore": 2,
+      "timeWeight": 0.383,
+      "sentiment": "NEUTRAL",
+      "rationale": "BlackRock benefits from product expansion such as new tax-advantaged hedge fund offerings, though general market commentary remains routine.",
+      "catalysts": [
+        {
+          "headline": "BlackRock follows AQR in offering hedge fund that offers tax break - report",
+          "date": "2026-12-15",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SCHW": {
+      "ticker": "SCHW",
+      "score": -1.7,
+      "rawScore": -2,
+      "timeWeight": 0.845,
+      "sentiment": "BEARISH",
+      "rationale": "Charles Schwab faces minor negative sentiment and operational friction from platform technical outages.",
+      "catalysts": [
+        {
+          "headline": "Charles Schwab (SCHW) Hit By Another Thinkorswim Outage, Is The Stock Still Cheap?",
+          "date": "2026-12-23",
+          "source": "Yahoo Finance",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "MCD": {
+      "ticker": "MCD",
+      "score": 2.5,
+      "rawScore": 3,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "McDonald's benefits from positive seasonal marketing tie-ins and strong promotional catalysts boosting public sentiment.",
+      "catalysts": [
+        {
+          "headline": "'Home Alone' Deal Gives McDonald's Huge Week. Snoopy Also Brings Holiday Cheer.",
+          "date": "2026-12-23",
+          "source": "Investor's Business Daily",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SBUX": {
+      "ticker": "SBUX",
+      "score": -0.9,
+      "rawScore": -1,
+      "timeWeight": 0.933,
+      "sentiment": "NEUTRAL",
+      "rationale": "Starbucks faces cautious sentiment amid ongoing store closures, portfolio resets, and strategic turnaround questions.",
+      "catalysts": [
+        {
+          "headline": "SBUX's Store Closures and Portfolio Reset: Will Efficiency Improve?",
+          "date": "2026-12-24",
+          "source": "TradingView",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "NKE": {
+      "ticker": "NKE",
+      "score": -2.1,
+      "rawScore": -4,
+      "timeWeight": 0.515,
+      "sentiment": "BEARISH",
+      "rationale": "Nike experiences significant downward pressure, analyst downgrades, and weak fiscal results reflecting deteriorating public sentiment.",
+      "catalysts": [
+        {
+          "headline": "Nike declines 6% following fiscal Q2 results",
+          "date": "2026-12-18",
+          "source": "Seeking Alpha",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "score": 2.3,
+      "rawScore": 3,
+      "timeWeight": 0.765,
+      "sentiment": "BULLISH",
+      "rationale": "Johnson & Johnson gains regulatory and legal relief following a favorable appeals court ruling on product liability claims.",
+      "catalysts": [
+        {
+          "headline": "J&J, Kenvue win Texas appeals court ruling on Tylenol autism claims",
+          "date": "2026-12-22",
+          "source": "Seeking Alpha",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "score": 1.7,
+      "rawScore": 2,
+      "timeWeight": 0.845,
+      "sentiment": "BULLISH",
+      "rationale": "Merck receives positive regulatory momentum highlighted by priority review news supporting pipeline catalysts.",
+      "catalysts": [
+        {
+          "headline": "Merck (MRK) Stock May Look Reasonable On Priority Review News",
+          "date": "2026-12-23",
+          "source": "Simply Wall St",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "CVX": {
+      "ticker": "CVX",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Chevron displays strategic international expansion through new term sheets in Iraq, balancing broader commodity price headwinds.",
+      "catalysts": [
+        {
+          "headline": "Chevron signs term sheets for Iraq's West Qurna 2, Nasiriyah oilfields",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "GE": {
+      "ticker": "GE",
+      "score": -0.7,
+      "rawScore": -2,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "GE Aerospace faces near-term negative sentiment and supply chain/technical testing headwinds regarding its engine fixes.",
+      "catalysts": [
+        {
+          "headline": "Boeing, GE Aerospace shares fall after 777X engine fix fails testing (GE)",
+          "date": "2026-12-14",
+          "source": "Seeking Alpha",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "LMT": {
+      "ticker": "LMT",
+      "score": 1.4,
+      "rawScore": 2,
+      "timeWeight": 0.693,
+      "sentiment": "NEUTRAL",
+      "rationale": "Lockheed Martin benefits from positive government contract awards despite routine stock volatility.",
+      "catalysts": [
+        {
+          "headline": "Lockheed Martin wins $276.3M F-35 modification, and $31.8M GPS IIIF antenna award",
+          "date": "2026-12-21",
+          "source": "Seeking Alpha",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BA": {
+      "ticker": "BA",
+      "score": -0.7,
+      "rawScore": -2,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "Boeing continues to navigate headwinds from engine test failures and broader sector technical challenges.",
+      "catalysts": [
+        {
+          "headline": "Boeing, GE Aerospace shares fall after 777X engine fix fails testing (GE)",
+          "date": "2026-12-14",
+          "source": "Seeking Alpha",
+          "impact": -4
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "NEE": {
+      "ticker": "NEE",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "NextEra Energy news flow remains routine concerning dividend outlooks and market performance without major qualitative shocks.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BABA": {
+      "ticker": "BABA",
+      "score": 2.1,
+      "rawScore": 3,
+      "timeWeight": 0.693,
+      "sentiment": "BULLISH",
+      "rationale": "Alibaba gains positive sentiment and momentum from AI revenue milestones and potential valuation re-ratings.",
+      "catalysts": [
+        {
+          "headline": "Why Is Alibaba Stock Surging Monday?",
+          "date": "2026-12-21",
+          "source": "Benzinga",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "COR": {
+      "ticker": "COR",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.693,
+      "sentiment": "NEUTRAL",
+      "rationale": "Cencora experiences routine market analysis and target adjustments with minimal qualitative risk impact.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VOO": {
+      "ticker": "VOO",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.383,
+      "sentiment": "NEUTRAL",
+      "rationale": "Broad market ETF discussions remain standard regarding standard portfolio positioning and minor value rotation.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "score": 0.7,
+      "rawScore": 1,
+      "timeWeight": 0.693,
+      "sentiment": "NEUTRAL",
+      "rationale": "QQQ sentiment remains generally upbeat with index reconstitution and growth outlook discussions.",
+      "catalysts": [
+        {
+          "headline": "Who’s in and who’s out in Nasdaq-100 reconstitution",
+          "date": "2026-12-21",
+          "source": "Invesco",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SCHD": {
+      "ticker": "SCHD",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "News coverage consists of standard performance reviews and routine comparative analysis with no major qualitative catalysts.",
+      "catalysts": [
+        {
+          "headline": "SCHD: Nowhere To Hide In A Brutal Market",
+          "date": "2026-12-11",
+          "source": "Seeking Alpha",
+          "impact": 0
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VTI": {
+      "ticker": "VTI",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "General commentary and routine educational comparisons dominate the news cycle without specific qualitative shocks.",
+      "catalysts": [
+        {
+          "headline": "The Best ETF for a First-Time Investor: VOO and VTI Both Charge 0.03%",
+          "date": "2026-12-22",
+          "source": "Yahoo Finance",
+          "impact": 0
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VUG": {
+      "ticker": "VUG",
+      "score": -0.3,
+      "rawScore": -1,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "Recent articles note a pullback and ongoing volatility in large-cap growth stocks, presenting a mild near-term sentiment headwind.",
+      "catalysts": [
+        {
+          "headline": "Is VUG ETF's 16% Fall A Dip To Buy?",
+          "date": "2026-12-14",
+          "source": "Yahoo Finance",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "IWM": {
+      "ticker": "IWM",
+      "score": 0.9,
+      "rawScore": 1,
+      "timeWeight": 0.933,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive seasonal sentiment around small caps outperforming during midterm years provides a modest supportive catalyst.",
+      "catalysts": [
+        {
+          "headline": "Santa Rally: Small Caps Beat the Nasdaq in Midterm Years",
+          "date": "2026-12-24",
+          "source": "Benzinga",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "BND": {
+      "ticker": "BND",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.845,
+      "sentiment": "NEUTRAL",
+      "rationale": "Standard discussions regarding fixed income yields and retirement income planning offer no material directional catalysts.",
+      "catalysts": [
+        {
+          "headline": "Vanguard’s bond ETF yields 4.21% versus 1.58%",
+          "date": "2026-12-23",
+          "source": "Pluang",
+          "impact": 0
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SOXX": {
+      "ticker": "SOXX",
+      "score": -0.6,
+      "rawScore": -2,
+      "timeWeight": 0.284,
+      "sentiment": "NEUTRAL",
+      "rationale": "Continued reporting on sector corrections and technical resistance levels points to lingering negative sentiment in semiconductors.",
+      "catalysts": [
+        {
+          "headline": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash?",
+          "date": "2026-12-12",
+          "source": "The Motley Fool",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SMH": {
+      "ticker": "SMH",
+      "score": -0.5,
+      "rawScore": -2,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Lingering fallout from recent AI stock selloffs and volatile trading updates continue to weigh on semiconductor sector sentiment.",
+      "catalysts": [
+        {
+          "headline": "AI Stock Selloff Sends Semiconductor ETF SMH Crashing 32% Since October",
+          "date": "2026-12-11",
+          "source": "TradingView",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VIG": {
+      "ticker": "VIG",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.284,
+      "sentiment": "NEUTRAL",
+      "rationale": "News centers on routine asset tracking, milestone updates, and standard dividend growth comparisons.",
+      "catalysts": [
+        {
+          "headline": "Schwab's SCHD Extends Dividend Streak to 15 Years as Vanguard's VIG Closes In on Asset Lead",
+          "date": "2026-12-12",
+          "source": "BigGo Finance",
+          "impact": 0
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VYM": {
+      "ticker": "VYM",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.383,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive retail sentiment and consistent focus as a durable dividend vehicle heading into 2027.",
+      "catalysts": [
+        {
+          "headline": "3 Vanguard ETFs You Can Buy and Hold Forever to Generate $50,000 in Yearly Dividend Income",
+          "date": "2026-12-15",
+          "source": "The Motley Fool",
+          "impact": 1
+        },
+        {
+          "headline": "3 Vanguard ETFs to Buy in 2027 Even if the AI Bubble Bursts",
+          "date": "2026-12-14",
+          "source": "The Motley Fool",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "JEPI": {
+      "ticker": "JEPI",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.693,
+      "sentiment": "NEUTRAL",
+      "rationale": "Mixed commentary regarding interest rate headwinds balanced by strong overall options-based inflows.",
+      "catalysts": [
+        {
+          "headline": "JEPI: Sell Before The Fed Strikes Again",
+          "date": "2026-12-21",
+          "source": "Seeking Alpha",
+          "impact": -1
+        },
+        {
+          "headline": "Options-Based ETFs Drive JPMorgan's ETF Inflows, Led by JEPQ",
+          "date": "2026-12-16",
+          "source": "ETF Trends",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SGOV": {
+      "ticker": "SGOV",
+      "score": 0.3,
+      "rawScore": 1,
+      "timeWeight": 0.258,
+      "sentiment": "NEUTRAL",
+      "rationale": "Recognized as a top asset gatherer and winner for institutional and retail portfolios in 2026.",
+      "catalysts": [
+        {
+          "headline": "BlackRock's Biggest ETF Winners in 2026: IVV, SGOV & CORO",
+          "date": "2026-12-11",
+          "source": "ETF Database",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VXUS": {
+      "ticker": "VXUS",
+      "score": 0.6,
+      "rawScore": 1,
+      "timeWeight": 0.569,
+      "sentiment": "NEUTRAL",
+      "rationale": "Favorable recurring mentions as a primary vehicle for international diversification and retirement allocation.",
+      "catalysts": [
+        {
+          "headline": "Should You Buy Vanguard Total International Stock ETF (VXUS) in December With $2,000?",
+          "date": "2026-12-19",
+          "source": "The Motley Fool",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLK": {
+      "ticker": "XLK",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.466,
+      "sentiment": "NEUTRAL",
+      "rationale": "Routine sector performance reports and normal ETF outflow notices offset by strong historical tech momentum.",
+      "catalysts": [
+        {
+          "headline": "Tech sector on track for biggest two-day gain since April 2025 (XLK)",
+          "date": "2026-12-17",
+          "source": "Seeking Alpha",
+          "impact": 1
+        },
+        {
+          "headline": "Notable ETF Outflow Detected - XLK, ORCL, DELL, MSI",
+          "date": "2026-12-24",
+          "source": "Nasdaq",
+          "impact": -1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLF": {
+      "ticker": "XLF",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "News flow is limited to routine seasonal return charts and standard pricing data without macro shocks.",
+      "catalysts": [],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLV": {
+      "ticker": "XLV",
+      "score": 0.6,
+      "rawScore": 1,
+      "timeWeight": 0.569,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive institutional inflows and margin performance advantages highlighted moving into 2027.",
+      "catalysts": [
+        {
+          "headline": "XLV Vs. XHS: Higher Margins Win Healthcare In 2027",
+          "date": "2026-12-19",
+          "source": "Seeking Alpha",
+          "impact": 1
+        },
+        {
+          "headline": "State Street Health Care Select Sector SPDR ETF Experiences Big Inflow",
+          "date": "2026-12-24",
+          "source": "Nasdaq",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "RSP": {
+      "ticker": "RSP",
+      "score": 0.8,
+      "rawScore": 1,
+      "timeWeight": 0.765,
+      "sentiment": "NEUTRAL",
+      "rationale": "Gaining attention as a tactical alternative amidst growing market concentration warnings in cap-weighted indexes.",
+      "catalysts": [
+        {
+          "headline": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
+          "date": "2026-12-22",
+          "source": "Nasdaq",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VGT": {
+      "ticker": "VGT",
+      "score": 1.1,
+      "rawScore": 2,
+      "timeWeight": 0.569,
+      "sentiment": "NEUTRAL",
+      "rationale": "Mixed market sentiment balances upbeat growth predictions against ongoing valuation concerns regarding high AI exposure.",
+      "catalysts": [
+        {
+          "headline": "Is VGT an AI Bubble Waiting to Pop? Look at Its Top 3 Holdings.",
+          "date": "2026-12-19",
+          "source": "Yahoo Finance",
+          "impact": -2
+        },
+        {
+          "headline": "This Vanguard ETF Will Beat the S&P 500 in 2027",
+          "date": "2026-12-22",
+          "source": "The Motley Fool",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SCHG": {
+      "ticker": "SCHG",
+      "score": 1.3,
+      "rawScore": 3,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Strong investor interest capitalizing on recent tech pullbacks as an opportunity despite broader growth sector volatility.",
+      "catalysts": [
+        {
+          "headline": "Why I'm Loading Up On SCHG During The Tech Sell-Off",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": 4
+        },
+        {
+          "headline": "SCHG: Irrational AI Sell-Off Creates Unique Opportunity",
+          "date": "2026-12-18",
+          "source": "Seeking Alpha",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "JEPQ": {
+      "ticker": "JEPQ",
+      "score": 1.3,
+      "rawScore": 3,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Robust institutional and retail inflows driven by demand for high-yielding options-based income strategies.",
+      "catalysts": [
+        {
+          "headline": "Options-Based ETFs Drive JPMorgan's ETF Inflows, Led by JEPQ",
+          "date": "2026-12-16",
+          "source": "ETF Trends",
+          "impact": 4
+        },
+        {
+          "headline": "3 JPMorgan Dividend ETFs With Over 6.5% Yields to Watch in 2027",
+          "date": "2026-12-21",
+          "source": "TipRanks",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "TLT": {
+      "ticker": "TLT",
+      "score": 1.3,
+      "rawScore": 2,
+      "timeWeight": 0.628,
+      "sentiment": "NEUTRAL",
+      "rationale": "Emerging contrarian optimism suggests fixed-income assets could rebound strongly after a difficult prior stretch.",
+      "catalysts": [
+        {
+          "headline": "Prediction: 1 of the Worst Investments of the Past 5 Years Could Be 1 of the Best in 2027.",
+          "date": "2026-12-20",
+          "source": "The Motley Fool",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "GLD": {
+      "ticker": "GLD",
+      "score": 2.8,
+      "rawScore": 4,
+      "timeWeight": 0.693,
+      "sentiment": "BULLISH",
+      "rationale": "Solid inflows reflect strong investor interest in buying the dip and maintaining safe-haven commodity exposure.",
+      "catalysts": [
+        {
+          "headline": "Daily ETF Flows: Investors Buy The Dip In GLD",
+          "date": "2026-12-21",
+          "source": "ETF.com",
+          "impact": 4
+        },
+        {
+          "headline": "Weekly ETF flows: Eight of 11 sectors record outflows; gold leads inflows",
+          "date": "2026-12-22",
+          "source": "TradingView",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "SLV": {
+      "ticker": "SLV",
+      "score": -1.7,
+      "rawScore": -2,
+      "timeWeight": 0.845,
+      "sentiment": "BEARISH",
+      "rationale": "Persistent underperformance relative to peaks and tempered enthusiasm regarding supply deficits weigh on sentiment.",
+      "catalysts": [
+        {
+          "headline": "Bought Silver at January’s Peak? The SLV ETF Is Down 65% Since",
+          "date": "2026-12-23",
+          "source": "24/7 Wall St.",
+          "impact": -3
+        },
+        {
+          "headline": "Silver: That Supply Deficit Isn't As Bullish As It Sounds",
+          "date": "2026-12-18",
+          "source": "Seeking Alpha",
+          "impact": -2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLE": {
+      "ticker": "XLE",
+      "score": 1.9,
+      "rawScore": 2,
+      "timeWeight": 0.933,
+      "sentiment": "BULLISH",
+      "rationale": "Favorable valuation outlooks heading into the new year provide modest tailwinds for the energy sector.",
+      "catalysts": [
+        {
+          "headline": "Energy Stocks Still Look Cheap Heading Into 2027",
+          "date": "2026-12-24",
+          "source": "Seeking Alpha",
+          "impact": 3
+        },
+        {
+          "headline": "It Looks Like This Will Be the Best-Performing Sector of 2026. Can It Continue to Outperform?",
+          "date": "2026-12-18",
+          "source": "The Motley Fool",
+          "impact": 2
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLI": {
+      "ticker": "XLI",
+      "score": 0,
+      "rawScore": 0,
+      "timeWeight": 0.347,
+      "sentiment": "NEUTRAL",
+      "rationale": "Routine distribution announcements and mixed fund flows keep sentiment broadly neutral for the industrials sector.",
+      "catalysts": [
+        {
+          "headline": "Notable ETF Outflow Detected - XLI, DE, BA, ETN",
+          "date": "2026-12-14",
+          "source": "Nasdaq",
+          "impact": -1
+        },
+        {
+          "headline": "Industrial Select Sector SPDR ETF declares quarterly distribution of $0.5450",
+          "date": "2026-12-21",
+          "source": "TradingView",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLP": {
+      "ticker": "XLP",
+      "score": 2.1,
+      "rawScore": 3,
+      "timeWeight": 0.693,
+      "sentiment": "BULLISH",
+      "rationale": "Investor sentiment is shifting favorably toward defensive consumer staples amid broader tech sector volatility.",
+      "catalysts": [
+        {
+          "headline": "Amid Tech Volatility, Investors Turn to Consumer Staples",
+          "date": "2026-12-21",
+          "source": "ETF Trends",
+          "impact": 3
+        },
+        {
+          "headline": "Consumer Defensive Stocks Are Soaring. Is It Time to Invest?",
+          "date": "2026-12-13",
+          "source": "The Motley Fool",
+          "impact": 3
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "XLY": {
+      "ticker": "XLY",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.423,
+      "sentiment": "NEUTRAL",
+      "rationale": "Consumer discretionary stocks are seeing mixed trading performance with modest sector interest heading into year-end.",
+      "catalysts": [
+        {
+          "headline": "Lindblad Expeditions, SharkNinja lead consumer discretionary stock winners in 2026",
+          "date": "2026-12-16",
+          "source": "Seeking Alpha",
+          "impact": 1
+        },
+        {
+          "headline": "Sector Update: Consumer Stocks Mixed in Afternoon Trading",
+          "date": "2026-12-16",
+          "source": "Moomoo",
+          "impact": 0
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "FXAIX": {
+      "ticker": "FXAIX",
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.383,
+      "sentiment": "NEUTRAL",
+      "rationale": "Positive qualitative mentions in financial publications highlight the fund as a top pick for investors.",
+      "catalysts": [
+        {
+          "headline": "5 Best Fidelity Mutual Funds to Buy Now",
+          "date": "2026-12-15",
+          "source": "Kiplinger",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
     "SWPPX": {
       "ticker": "SWPPX",
       "score": 0,
       "rawScore": 0,
-      "timeWeight": 0.771,
+      "timeWeight": 0.765,
       "sentiment": "NEUTRAL",
-      "rationale": "Routine index fund evaluation without significant qualitative market catalysts.",
-      "catalysts": [],
+      "rationale": "Routine general indexing discussions and product overviews dominate recent news coverage.",
+      "catalysts": [
+        {
+          "headline": "Is Schwab 1000 Index (SNXFX) a Strong Mutual Fund Pick Right Now?",
+          "date": "2026-12-22",
+          "source": "Yahoo Finance",
+          "impact": 0
+        }
+      ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
+      "updatedAt": "2026-12-24T16:48:37.152Z"
     },
     "FSKAX": {
       "ticker": "FSKAX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.385,
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.383,
       "sentiment": "NEUTRAL",
-      "rationale": "Routine general fund mentions without specific qualitative risk or catalyst drivers.",
+      "rationale": "Featured favorably in periodic roundup lists highlighting top broad-market mutual fund choices.",
       "catalysts": [
         {
           "headline": "5 Best Fidelity Mutual Funds to Buy Now",
           "date": "2026-12-15",
           "source": "Kiplinger",
-          "impact": 0
+          "impact": 1
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
+      "updatedAt": "2026-12-24T16:48:37.152Z"
     },
     "FCNTX": {
       "ticker": "FCNTX",
-      "score": 0,
-      "rawScore": 0,
-      "timeWeight": 0.385,
+      "score": 0.4,
+      "rawScore": 1,
+      "timeWeight": 0.383,
       "sentiment": "NEUTRAL",
-      "rationale": "General mentions in fund roundups and routine market data listings present no material catalysts.",
+      "rationale": "Maintains positive qualitative standing as a recommended large-cap growth option in financial media.",
       "catalysts": [
         {
           "headline": "5 Best Fidelity Mutual Funds to Buy Now",
           "date": "2026-12-15",
           "source": "Kiplinger",
-          "impact": 0
+          "impact": 1
         }
       ],
       "source": "Gemini AI + Google News RSS",
-      "updatedAt": "2026-12-24T15:03:34.121Z"
+      "updatedAt": "2026-12-24T16:48:37.152Z"
+    },
+    "VWELX": {
+      "ticker": "VWELX",
+      "score": 0.5,
+      "rawScore": 1,
+      "timeWeight": 0.466,
+      "sentiment": "NEUTRAL",
+      "rationale": "Recognized steadily as a top conservative allocation and retirement income fund choice.",
+      "catalysts": [
+        {
+          "headline": "8 Best Retirement Income Funds",
+          "date": "2026-12-17",
+          "source": "Forbes",
+          "impact": 1
+        }
+      ],
+      "source": "Gemini AI + Google News RSS",
+      "updatedAt": "2026-12-24T16:48:37.152Z"
     }
   }
 }
