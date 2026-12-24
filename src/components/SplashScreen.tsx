@@ -4,8 +4,8 @@ interface SplashScreenProps {
   ready: boolean;
 }
 
-const MIN_VISIBLE_MS = 1600;
-const FADE_OUT_MS = 450;
+const MIN_VISIBLE_MS = 2800;
+const FADE_OUT_MS = 550;
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ ready }) => {
   const [minElapsed, setMinElapsed] = useState(false);
@@ -37,8 +37,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ ready }) => {
           className="splash-logo"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 192 192"
-          width="116"
-          height="116"
+          width="196"
+          height="196"
           aria-hidden="true"
         >
           <defs>

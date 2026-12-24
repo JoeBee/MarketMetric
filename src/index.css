@@ -2879,46 +2879,46 @@ table.drawer-table tbody tr.is-under-month:hover > td {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .splash-logo {
-  filter: drop-shadow(0 18px 40px rgba(16, 185, 129, 0.18));
+  filter: drop-shadow(0 22px 50px rgba(16, 185, 129, 0.22));
 }
 
 .splash-line-draw {
-  stroke-dasharray: 210;
-  stroke-dashoffset: 210;
-  animation: splash-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: splash-draw 2.1s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
 }
 
 .splash-dot {
   opacity: 0;
   transform-origin: 162px 48px;
-  animation: splash-dot-in 0.35s ease 0.95s forwards;
+  animation: splash-dot-in 0.45s ease 1.9s forwards;
 }
 
 .splash-dot-ring {
   opacity: 0;
   transform-origin: 162px 48px;
-  animation: splash-ring-pulse 1.2s ease-out 1.0s infinite;
+  animation: splash-ring-pulse 1.3s ease-out 1.95s infinite;
 }
 
 .splash-title {
-  font-size: 24px;
+  font-size: 38px;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
   opacity: 0;
-  transform: translateY(6px);
-  animation: splash-fade-up 0.5s ease 0.3s forwards;
+  transform: translateY(8px);
+  animation: splash-fade-up 0.65s ease 0.4s forwards;
 }
 
 .splash-subtitle {
-  font-size: 13.5px;
+  font-size: 17px;
   color: var(--text-secondary);
   opacity: 0;
-  animation: splash-fade-up 0.5s ease 0.55s forwards;
+  animation: splash-fade-up 0.65s ease 0.85s forwards;
 }
 
 @keyframes splash-draw {

@@ -714,15 +714,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                   </th>
                   <th className="num">
                     <ColHeaderTip
-                      label="Total Return (Ann.)"
-                      title="Annualized Total Return Since First Pick"
+                      label="Return (Annualized)"
+                      title="Annualized Return Since First Pick"
                       description="Cumulative total return (including splits and dividends) from the very first date each stock or fund was picked, annualized to a 365-day rate. Tracked predictions are sorted highest to lowest by this value. Note: picks tracked less than 1 month are shaded lighter because short windows exaggerate annualized rates."
                     />
-                    {overallStats.earliestDate && (
-                      <div className="th-sub-date">
-                        since {formatShortDate(overallStats.earliestDate)}
-                      </div>
-                    )}
                   </th>
                   <th className="num">
                     <ColHeaderTip
