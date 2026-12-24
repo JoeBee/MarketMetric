@@ -262,14 +262,17 @@ function formatIndicatorValue(id: string, val: number | null, unit: string): str
   return val.toFixed(2);
 }
 
-function classifyRisk(annVolPct: number, maxDrawdown1YPct: number, downsideDevPct: number, beta: number): {
+function classifyRisk(annVolPct: number, maxDrawdown1YPct: number, downsideDevPct: number, beta: number | null): {
   riskScore: number;
   riskRating: RiskLevel;
 } {
-  const volComponent = clamp(((annVolPct - 10) / 35) * 45, 0, 45);
-  const ddComponent = clamp((Math.abs(maxDrawdown1YPct) / 45) * 28, 0, 28);
-  const betaComponent = clamp(((beta - 0.5) / 1.3) * 17, 0, 17);
-  const score = Math.round(clamp(volComponent + ddComponent + betaComponent + 3 + (downsideDevPct > 22 ? 6 : 0), 8, 96));
+  const volComponent = clamp(((annVolPct - 10) / 35) * 48, 0, 48);
+  const ddComponent = clamp((Math.abs(maxDrawdown1YPct) / 45) * 30, 0, 30);
+  const betaComponent = beta !== null ? clamp(((beta - 0.5) / 1.3) * 16, 0, 16) : 0;
+  const rawScore = volComponent + ddComponent + betaComponent + (downsideDevPct > 22 ? 6 : 0);
+  // Rescale when beta is unavailable so the 0–100 scale stays consistent
+  const normalized = beta !== null ? rawScore : (rawScore / 84) * 100;
+  const score = Math.round(clamp(normalized, 8, 96));
 
   let rating: RiskLevel = 'MODERATE';
   if (score < 30) rating = 'LOW';
@@ -376,17 +379,28 @@ export async function analyzeTickerInBrowser(ticker: string): Promise<AssetDetai
   const dailyChangePct = prevBar.adjClose > 0 ? ((lastBar.adjClose - prevBar.adjClose) / prevBar.adjClose) * 100 : 0;
 
   const benchMap = new Map(benchBars.map((b) => [b.date, b.adjClose]));
-  const alignedAssetRets: number[] = [];
-  const alignedBenchRets: number[] = [];
-  for (let i = Math.max(1, bars.length - 252); i < bars.length; i++) {
-    const bNow = benchMap.get(bars[i].date);
-    const bPrev = benchMap.get(bars[i - 1].date);
-    if (bNow && bPrev && bPrev > 0 && bars[i - 1].adjClose > 0) {
-      alignedAssetRets.push((bars[i].adjClose - bars[i - 1].adjClose) / bars[i - 1].adjClose);
-      alignedBenchRets.push((bNow - bPrev) / bPrev);
+  // Match overlapping dates present in BOTH series so downsampled SPY.json still yields exact same-period returns
+  const alignedPoints: Array<{ assetClose: number; benchClose: number }> = [];
+  for (let i = Math.max(0, bars.length - 252); i < bars.length; i++) {
+    const bClose = benchMap.get(bars[i].date);
+    if (bClose && bClose > 0 && bars[i].adjClose > 0) {
+      alignedPoints.push({ assetClose: bars[i].adjClose, benchClose: bClose });
     }
   }
-  const beta = alignedAssetRets.length >= 40 ? clamp(computeBeta(alignedAssetRets, alignedBenchRets), -0.5, 3.0) : 1.0;
+  const alignedAssetRets: number[] = [];
+  const alignedBenchRets: number[] = [];
+  for (let i = 1; i < alignedPoints.length; i++) {
+    alignedAssetRets.push(
+      (alignedPoints[i].assetClose - alignedPoints[i - 1].assetClose) / alignedPoints[i - 1].assetClose
+    );
+    alignedBenchRets.push(
+      (alignedPoints[i].benchClose - alignedPoints[i - 1].benchClose) / alignedPoints[i - 1].benchClose
+    );
+  }
+  const beta: number | null =
+    alignedAssetRets.length >= 30
+      ? Number(clamp(computeBeta(alignedAssetRets, alignedBenchRets), -0.5, 3.0).toFixed(2))
+      : null;
 
   const isFund = assetChart.assetType !== 'STOCK';
   const fundamentals = emptyFundamentals(lastBar.date, beta, assetChart.proxyUsed);
@@ -533,7 +547,9 @@ export async function analyzeTickerInBrowser(ticker: string): Promise<AssetDetai
 
   const riskFactors = [
     `Annualized volatility ${annVolPct.toFixed(1)}% with 1Y max drawdown ${maxDrawdown1YPct.toFixed(1)}%.`,
-    `Beta vs SPY estimated at ${beta.toFixed(2)} (${riskRating} risk profile).`,
+    ...(beta !== null
+      ? [`Beta vs SPY calculated from ${alignedAssetRets.length} matching trading periods: ${beta.toFixed(2)}.`]
+      : []),
   ];
 
   // Build chart series

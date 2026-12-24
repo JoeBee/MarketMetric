@@ -705,25 +705,41 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <span className="expand-chevron" aria-hidden="true">
                         {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
                       </span>
-                      <div
-                        className="pick-rank search-rank score-tip-wrap"
-                        tabIndex={0}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        #{stock.rank}
-                        <span className="score-tip-popover search-rank-tip" role="tooltip">
-                          <strong>Overall Rank #{stock.rank}</strong>
-                          <span>
-                            {stock.ticker} ranks <strong>#{stock.rank}</strong> across all tracked
-                            stocks and funds in Market Metric based on its model score (
-                            {stock.overallScore.toFixed(1)}/100).
+                      {stock.rank > 0 && (
+                        <div
+                          className="pick-rank search-rank score-tip-wrap"
+                          tabIndex={0}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          #{stock.rank}
+                          <span className="score-tip-popover search-rank-tip" role="tooltip">
+                            <strong>Overall Rank #{stock.rank}</strong>
+                            <span>
+                              {stock.ticker} ranks <strong>#{stock.rank}</strong> across all tracked
+                              stocks and funds in Market Metric based on its model score (
+                              {stock.overallScore.toFixed(1)}/100).
+                            </span>
                           </span>
-                        </span>
-                      </div>
+                        </div>
+                      )}
                       <div className="pick-identity-text">
                         <div className="pick-ticker-row">
                           <span className="pick-ticker">{stock.ticker}</span>
                           <AssetTypeBadge type={stock.assetType} />
+                          {stock.modelVersion === 'MM-BrowserTech-v1' && (
+                            <span
+                              className="badge"
+                              style={{
+                                background: 'rgba(245, 158, 11, 0.16)',
+                                color: '#fcd34d',
+                                border: '1px solid rgba(245, 158, 11, 0.45)',
+                                fontWeight: 700,
+                              }}
+                              title="Live browser price & technical estimate only — not ranked or scored with fundamentals or AI news."
+                            >
+                              Partial Live Lookup
+                            </span>
+                          )}
                           <div
                             className="risk-tip-wrap"
                             tabIndex={0}
@@ -916,35 +932,39 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           </span>
                         </div>
 
-                        <div
-                          className="score-tip-wrap"
-                          tabIndex={0}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <div className="pick-change tabular text-muted score-sub-hover">
-                            {stock.fundamentals.peRatio != null
-                              ? `P/E ${stock.fundamentals.peRatio.toFixed(1)}`
-                              : stock.fundamentals.expenseRatio != null
-                              ? `Fee ${stock.fundamentals.expenseRatio.toFixed(2)}%`
-                              : 'Quant Score'}
-                          </div>
-                          <span className="score-tip-popover" role="tooltip">
-                            <strong>
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' ||
+                          stock.fundamentals.peRatio != null ||
+                          stock.fundamentals.expenseRatio != null) && (
+                          <div
+                            className="score-tip-wrap"
+                            tabIndex={0}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="pick-change tabular text-muted score-sub-hover">
                               {stock.fundamentals.peRatio != null
-                                ? 'P/E Ratio'
+                                ? `P/E ${stock.fundamentals.peRatio.toFixed(1)}`
                                 : stock.fundamentals.expenseRatio != null
-                                ? 'Expense Ratio'
+                                ? `Fee ${stock.fundamentals.expenseRatio.toFixed(2)}%`
                                 : 'Quant Score'}
-                            </strong>
-                            <span>
-                              {stock.fundamentals.peRatio != null
-                                ? METRIC_DESCRIPTIONS.pe
-                                : stock.fundamentals.expenseRatio != null
-                                ? METRIC_DESCRIPTIONS.expenseRatio
-                                : 'Composite multi-factor ranking score out of 100.'}
+                            </div>
+                            <span className="score-tip-popover" role="tooltip">
+                              <strong>
+                                {stock.fundamentals.peRatio != null
+                                  ? 'P/E Ratio'
+                                  : stock.fundamentals.expenseRatio != null
+                                  ? 'Expense Ratio'
+                                  : 'Quant Score'}
+                              </strong>
+                              <span>
+                                {stock.fundamentals.peRatio != null
+                                  ? METRIC_DESCRIPTIONS.pe
+                                  : stock.fundamentals.expenseRatio != null
+                                  ? METRIC_DESCRIPTIONS.expenseRatio
+                                  : 'Composite multi-factor ranking score out of 100.'}
+                              </span>
                             </span>
-                          </span>
-                        </div>
+                          </div>
+                        )}
                         </div>
                       </div>
                     </div>
@@ -956,18 +976,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         <div
                           className="search-error-banner"
                           style={{
-                            background: 'rgba(56, 189, 248, 0.08)',
-                            borderColor: 'rgba(56, 189, 248, 0.3)',
-                            color: 'var(--text-secondary)',
-                            fontSize: 12.5,
+                            background: 'rgba(245, 158, 11, 0.12)',
+                            border: '1px solid rgba(245, 158, 11, 0.48)',
+                            color: '#fde68a',
+                            fontSize: 13,
                             marginBottom: 12,
                           }}
                         >
                           <span>
-                            <strong style={{ color: 'var(--text-primary)' }}>Partial live lookup:</strong>{' '}
-                            {stock.ticker} isn&apos;t in the pre-generated list, so this card displays live
-                            price and technical analysis fetched in your browser. Fundamentals (P/E, cash flow)
-                            and AI news scores aren&apos;t available in browser-only mode.
+                            <strong style={{ color: '#fef3c7' }}>Partial Live Lookup — Different Methodology:</strong>{' '}
+                            {stock.ticker} isn&apos;t in the 100 tracked symbols, so this card shows live{' '}
+                            <strong>price &amp; technical estimates only</strong> fetched in your browser. It is
+                            not ranked, does not include fundamentals (P/E, cash flow) or AI news scores, and
+                            uses simplified technical weights instead of the server&apos;s walk-forward ML model.
                           </span>
                         </div>
                       )}
