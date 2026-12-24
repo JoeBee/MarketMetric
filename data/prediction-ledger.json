@@ -1,5 +1,91 @@
 [
   {
+    "id": "2eb845cc3d533df7",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-24T00:42:30.033Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "ASML",
+    "name": "ASML Holding N.V.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 1365.01,
+    "originalScore": 77.7,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 82,
+    "originalOutperformanceProb": 52.8,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.1,
+    "mediumPredictedReturnPct": 22.2,
+    "longPredictedReturnPct": 106.9,
+    "supportingReasons": [
+      "Return on Invested Capital (ROIC) (63.6%) ranks in the top tier of the universe (z = +1.9).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "14-Day RSI Mean-Reversion Balance (RSI 50) ranks in the top tier of the universe (z = +0.8).",
+      "12–1 Month Price Momentum (+31.7%) ranks in the top tier of the universe (z = +0.7)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (54.8% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -37.1% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker 3-month trend velocity (-20.6%, z = -1.1) could drag relative performance.",
+      "Weaker 6-month relative strength vs benchmark (-20.5%, z = -1.0) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+31.7%",
+        "zScore": 0.714
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-20.6%",
+        "zScore": -1.078
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-20.5%",
+        "zScore": -1.008
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-9.1%",
+        "zScore": -0.972
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 50",
+        "zScore": 0.777
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "54.8% ann. vol",
+        "zScore": -0.898
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-37.2% max DD",
+        "zScore": -0.813
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "4.7% (21.3x P/E)",
+        "zScore": -0.271
+      }
+    ],
+    "aiNewsScore": -2.5,
+    "aiNewsRationale": "ASML faces regulatory headwinds and negative sentiment following new legislative bills tightening AI and China export controls.",
+    "aiNewsUpdatedAt": "2026-12-24T00:40:58.094Z"
+  },
+  {
     "id": "9254dd9f1b0cfcf4",
     "snapshotType": "LIVE_SNAPSHOT",
     "createdAt": "2026-12-23T23:43:49.613Z",
@@ -82,6 +168,92 @@
     "aiNewsScore": 0,
     "aiNewsRationale": "News coverage focuses on standard yield comparisons and income generation rather than disruptive catalysts.",
     "aiNewsUpdatedAt": "2026-12-23T23:43:23.302Z"
+  },
+  {
+    "id": "d14624f8be6da83e",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-24T00:42:30.033Z",
+    "recommendationDate": "2026-12-23",
+    "ticker": "MU",
+    "name": "Micron Technology, Inc.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 771.03,
+    "originalScore": 84.1,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 76,
+    "originalOutperformanceProb": 54.1,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.2,
+    "mediumPredictedReturnPct": 23.9,
+    "longPredictedReturnPct": 114.2,
+    "supportingReasons": [
+      "12–1 Month Price Momentum (+156.2%) ranks in the top tier of the universe (z = +2.8).",
+      "Forward Earnings Yield (E/P) (26.7% (3.7x P/E)) ranks in the top tier of the universe (z = +2.8).",
+      "Return on Invested Capital (ROIC) (65.0%) ranks in the top tier of the universe (z = +2.0).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (97.5% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -51.0% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker volatility stability (low-vol factor) (97.5% ann. vol, z = -2.8) could drag relative performance.",
+      "Weaker 1-year downside drawdown resilience (-51.0% max DD, z = -1.9) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+156.2%",
+        "zScore": 2.75
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-28.6%",
+        "zScore": -1.565
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-31.2%",
+        "zScore": -1.474
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-3.6%",
+        "zScore": -0.413
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 51",
+        "zScore": 0.956
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "97.5% ann. vol",
+        "zScore": -2.75
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-51.0% max DD",
+        "zScore": -1.938
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "26.7% (3.7x P/E)",
+        "zScore": 2.75
+      }
+    ],
+    "aiNewsScore": -2.2,
+    "aiNewsRationale": "Micron faced downward stock pressure despite strong earnings due to a less-than-impressive forward sales outlook.",
+    "aiNewsUpdatedAt": "2026-12-24T00:40:58.094Z"
   },
   {
     "id": "beaac304b263e924",
