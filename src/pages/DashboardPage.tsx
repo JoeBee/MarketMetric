@@ -278,6 +278,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [hoveredTicker, setHoveredTicker] = useState<string | null>(null);
   const [aboutOpen, setAboutOpen] = useState<boolean>(false);
+  const [symbolsOpen, setSymbolsOpen] = useState<boolean>(false);
+  const [trackedAssets, setTrackedAssets] = useState<AssetPrediction[]>([]);
   const [includeAiNews, setIncludeAiNews] = useState<boolean>(false);
   const [qualData, setQualData] = useState<QualitativeScoresFile | null>(null);
 
@@ -290,6 +292,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       })
       .catch(() => {
         if (active) setQualData(null);
+      });
+    apiClient
+      .getAssets()
+      .then((res) => {
+        if (active) setTrackedAssets(res.items);
+      })
+      .catch(() => {
+        if (active) setTrackedAssets([]);
       });
     return () => {
       active = false;
@@ -1531,6 +1541,76 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
         )}
       </section>
+
+      {trackedAssets.length > 0 && (
+        <section className="about-card" id="tracked-symbols">
+          <button
+            type="button"
+            className="about-card-toggle"
+            onClick={() => setSymbolsOpen((prev) => !prev)}
+            aria-expanded={symbolsOpen}
+          >
+            <div className="about-card-title-row">
+              <span className="about-card-title">
+                View all {trackedAssets.length} tracked symbols (full fundamentals &amp; AI news)
+              </span>
+            </div>
+            {symbolsOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+          </button>
+
+          {symbolsOpen && (
+            <div className="about-card-body">
+              <p className="about-note" style={{ marginTop: 0, marginBottom: 14 }}>
+                Every symbol below is pre-analyzed each weekday with full fundamentals and AI news
+                scores. Click any ticker to load its card above. Symbols outside this list use live
+                browser price &amp; technical lookup.
+              </p>
+              {(
+                [
+                  ['STOCK', 'Stocks'],
+                  ['ETF', 'ETFs'],
+                  ['INDEX_FUND', 'Index Funds'],
+                  ['MUTUAL_FUND', 'Mutual Funds'],
+                ] as const
+              ).map(([typeKey, label]) => {
+                const group = trackedAssets
+                  .filter((a) => a.assetType === typeKey)
+                  .sort((a, b) => a.ticker.localeCompare(b.ticker));
+                if (group.length === 0) return null;
+                return (
+                  <div key={typeKey} style={{ marginBottom: 14 }}>
+                    <h3 className="about-heading" style={{ marginBottom: 8 }}>
+                      {label} ({group.length})
+                    </h3>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {group.map((asset) => (
+                        <button
+                          key={asset.ticker}
+                          type="button"
+                          className="btn btn-sm btn-ghost"
+                          style={{
+                            padding: '4px 9px',
+                            fontSize: 12,
+                            border: '1px solid var(--border)',
+                            borderRadius: 6,
+                          }}
+                          title={`${asset.name} — Score ${asset.overallScore.toFixed(0)}/100`}
+                          onClick={() => {
+                            handleSelectSymbol(asset.ticker);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                        >
+                          <strong className="text-sky">{asset.ticker}</strong>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 };
