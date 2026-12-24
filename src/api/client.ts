@@ -1,4 +1,9 @@
 import {
+  analyzeTickerInBrowser,
+  getCachedBrowserDetail,
+  searchSymbolsViaProxy,
+} from './clientLookup';
+import {
   AppSettings,
   AssetDetailResponse,
   AssetPrediction,
@@ -236,7 +241,24 @@ export const apiClient = {
             exchange: 'Static Universe',
             sector: a.sector,
           }));
-        return { matches };
+
+        if (matches.length < 3 && query.length >= 2) {
+          const remote = await searchSymbolsViaProxy(q);
+          const seen = new Set(matches.map((m) => m.ticker));
+          for (const r of remote) {
+            if (!seen.has(r.ticker)) {
+              matches.push({
+                ticker: r.ticker,
+                name: r.name,
+                assetType: r.assetType,
+                exchange: r.exchange,
+                sector: r.sector ?? 'Live Lookup',
+              });
+              seen.add(r.ticker);
+            }
+          }
+        }
+        return { matches: matches.slice(0, 10) };
       }
     ),
 
@@ -249,9 +271,8 @@ export const apiClient = {
         try {
           detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`);
         } catch {
-          throw new Error(
-            `"${upper}" is not in the pre-generated static dataset. Live lookup for any ticker requires a running backend (run "npm run dev" locally or set VITE_API_BASE_URL for GitHub Pages).`
-          );
+          // Not in the pre-generated static universe: fetch & score live in the browser via CORS proxy
+          detail = await analyzeTickerInBrowser(upper);
         }
         const localSnaps = loadLocalSnapshots().filter((s) => s.ticker === upper);
         if (localSnaps.length === 0) return detail;
@@ -270,7 +291,9 @@ export const apiClient = {
         ),
       async () => {
         const upper = ticker.trim().toUpperCase();
-        const detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`);
+        const detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`).catch(
+          async () => getCachedBrowserDetail(upper) ?? (await analyzeTickerInBrowser(upper))
+        );
         const qualFile = await fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json').catch(() => null);
         const qual = qualFile?.scores?.[upper];
         const p = detail.prediction;
