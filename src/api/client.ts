@@ -13,9 +13,20 @@ import {
 const STATIC_SETTINGS_KEY = 'mm_static_settings_v1';
 const STATIC_SNAPSHOTS_KEY = 'mm_static_snapshots_v1';
 
-// Automatically use static-data mode on static hosts (like GitHub Pages) to avoid 404 console errors,
-// or fall back transparently if `/api/*` is unavailable.
-let forceStaticMode =
+// Optional external backend URL (e.g. hosted Express API) for static hosts like GitHub Pages.
+const API_BASE =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL
+    ? String(import.meta.env.VITE_API_BASE_URL).replace(/\/+$/, '')
+    : '';
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
+// Automatically use static-data mode on static hosts (like GitHub Pages) when no API_BASE is configured
+// to avoid 404 console errors; otherwise try the live API and fall back per-request if unavailable.
+const forceStaticMode =
+  !API_BASE &&
   typeof window !== 'undefined' &&
   (window.location.hostname.endsWith('github.io') ||
     window.location.protocol === 'file:');
@@ -51,7 +62,6 @@ async function withStaticFallback<T>(
   try {
     return await apiCall();
   } catch {
-    forceStaticMode = true;
     return staticCall();
   }
 }
@@ -159,7 +169,7 @@ function applyStaticSettingsToDashboard(
 export const apiClient = {
   getDashboard: () =>
     withStaticFallback(
-      () => fetchJsonStrict<DashboardResponse>('/api/dashboard'),
+      () => fetchJsonStrict<DashboardResponse>(apiUrl('/api/dashboard')),
       async () => {
         const dash = await fetchStaticJson<DashboardResponse>('dashboard.json');
         const localSettings = loadLocalSettings();
@@ -175,7 +185,7 @@ export const apiClient = {
     if (query) params.set('query', query);
     const qs = params.toString();
     return withStaticFallback(
-      () => fetchJsonStrict<{ items: AssetPrediction[]; total: number }>(`/api/assets${qs ? `?${qs}` : ''}`),
+      () => fetchJsonStrict<{ items: AssetPrediction[]; total: number }>(apiUrl(`/api/assets${qs ? `?${qs}` : ''}`)),
       async () => {
         const data = await fetchStaticJson<{ items: AssetPrediction[]; total: number }>('assets.json');
         let list = data.items;
@@ -207,7 +217,7 @@ export const apiClient = {
             exchange: string;
             sector?: string;
           }>;
-        }>(`/api/assets/search?q=${encodeURIComponent(q)}`),
+        }>(apiUrl(`/api/assets/search?q=${encodeURIComponent(q)}`)),
       async () => {
         const data = await fetchStaticJson<{ items: AssetPrediction[] }>('assets.json');
         const query = q.trim().toLowerCase();
@@ -232,10 +242,17 @@ export const apiClient = {
 
   getAssetDetail: (ticker: string) =>
     withStaticFallback(
-      () => fetchJsonStrict<AssetDetailResponse>(`/api/assets/${encodeURIComponent(ticker)}`),
+      () => fetchJsonStrict<AssetDetailResponse>(apiUrl(`/api/assets/${encodeURIComponent(ticker)}`)),
       async () => {
         const upper = ticker.trim().toUpperCase();
-        const detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`);
+        let detail: AssetDetailResponse;
+        try {
+          detail = await fetchStaticJson<AssetDetailResponse>(`details/${encodeURIComponent(upper)}.json`);
+        } catch {
+          throw new Error(
+            `"${upper}" is not in the pre-generated static dataset. Live lookup for any ticker requires a running backend (run "npm run dev" locally or set VITE_API_BASE_URL for GitHub Pages).`
+          );
+        }
         const localSnaps = loadLocalSnapshots().filter((s) => s.ticker === upper);
         if (localSnaps.length === 0) return detail;
         const existingIds = new Set(detail.historicalSnapshots.map((s) => s.id));
@@ -248,7 +265,7 @@ export const apiClient = {
     withStaticFallback(
       () =>
         fetchJsonStrict<{ created: boolean; message: string }>(
-          `/api/snapshots/${encodeURIComponent(ticker)}`,
+          apiUrl(`/api/snapshots/${encodeURIComponent(ticker)}`),
           { method: 'POST' }
         ),
       async () => {
@@ -318,7 +335,7 @@ export const apiClient = {
         fetchJsonStrict<{
           snapshots: PredictionSnapshotRecord[];
           analytics: HistoryAnalyticsSummary;
-        }>(`/api/history${qs}`),
+        }>(apiUrl(`/api/history${qs}`)),
       async () => {
         const file =
           windowFilter && ['1M', '3M', '6M', '1Y', '3Y'].includes(windowFilter)
@@ -345,13 +362,13 @@ export const apiClient = {
 
   getMarketOverview: () =>
     withStaticFallback(
-      () => fetchJsonStrict<MarketOverviewResponse>('/api/market-overview'),
+      () => fetchJsonStrict<MarketOverviewResponse>(apiUrl('/api/market-overview')),
       () => fetchStaticJson<MarketOverviewResponse>('market-overview.json')
     ),
 
   getModelPerformance: () =>
     withStaticFallback(
-      () => fetchJsonStrict<ModelPerformanceReport>('/api/model-performance'),
+      () => fetchJsonStrict<ModelPerformanceReport>(apiUrl('/api/model-performance')),
       () => fetchStaticJson<ModelPerformanceReport>('model-performance.json')
     ),
 
@@ -366,7 +383,7 @@ export const apiClient = {
   retrainModel: (forceRefresh = true) =>
     withStaticFallback(
       () =>
-        fetchJsonStrict<{ ok: boolean; dashboard: DashboardResponse }>('/api/model/retrain', {
+        fetchJsonStrict<{ ok: boolean; dashboard: DashboardResponse }>(apiUrl('/api/model/retrain'), {
           method: 'POST',
           body: JSON.stringify({ forceRefresh }),
         }),
@@ -378,7 +395,7 @@ export const apiClient = {
 
   getSettings: () =>
     withStaticFallback(
-      () => fetchJsonStrict<AppSettings>('/api/settings'),
+      () => fetchJsonStrict<AppSettings>(apiUrl('/api/settings')),
       async () => {
         const local = loadLocalSettings();
         if (local) return local;
@@ -389,7 +406,7 @@ export const apiClient = {
   updateSettings: (settings: AppSettings) =>
     withStaticFallback(
       () =>
-        fetchJsonStrict<AppSettings>('/api/settings', {
+        fetchJsonStrict<AppSettings>(apiUrl('/api/settings'), {
           method: 'PUT',
           body: JSON.stringify(settings),
         }),
