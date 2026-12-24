@@ -4,6 +4,7 @@ import { AssetPrediction } from '../shared/types';
 import { apiClient } from './api/client';
 import { AssetDetailModal } from './components/AssetDetailModal';
 import { LoadingSpinner } from './components/LoadingSpinner';
+import { SplashScreen } from './components/SplashScreen';
 import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 
@@ -62,6 +63,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="simple-shell">
+      <SplashScreen ready={!loading} />
       <header className="simple-header">
         <div className="simple-header-inner">
           <div className="simple-brand">

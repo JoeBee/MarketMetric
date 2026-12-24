@@ -88,6 +88,25 @@ function getSinceThenEval(s: PredictionSnapshotRecord): PredictionEvaluation | u
   );
 }
 
+function annualizeReturnPct(totalReturnPct: number, daysElapsed: number): number | null {
+  if (!Number.isFinite(totalReturnPct) || !Number.isFinite(daysElapsed) || daysElapsed <= 0) {
+    return null;
+  }
+  const growth = 1 + totalReturnPct / 100;
+  if (growth <= 0) return -100;
+  const ann = (Math.pow(growth, 365 / daysElapsed) - 1) * 100;
+  return Number.isFinite(ann) ? ann : null;
+}
+
+function fmtAnnualizedPct(val: number): string {
+  const abs = Math.abs(val);
+  const sign = val > 0 ? '+' : '';
+  if (abs >= 1000) {
+    return `${sign}${Math.round(val).toLocaleString()}%`;
+  }
+  return `${sign}${val.toFixed(1)}%`;
+}
+
 function getOriginalPe(s: PredictionSnapshotRecord): number | null {
   if (s.originalPeRatio != null && Number.isFinite(s.originalPeRatio) && s.originalPeRatio > 0) {
     return s.originalPeRatio;
@@ -212,6 +231,7 @@ interface StockGroup {
   latestDate: string;
   latestPrice: number | null;
   totalReturnSinceFirstPct: number | null;
+  annualizedReturnSinceFirstPct: number | null;
   firstPickDaysElapsed: number | null;
   beatCount: number;
   evaluatedCount: number;
@@ -342,6 +362,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           firstEval && firstEval.daysElapsed > 0 ? firstEval.actualTotalReturnPct : null;
         const firstPickDaysElapsed =
           firstEval && firstEval.daysElapsed > 0 ? firstEval.daysElapsed : null;
+        const annualizedReturnSinceFirstPct =
+          totalReturnSinceFirstPct !== null && firstPickDaysElapsed !== null
+            ? annualizeReturnPct(totalReturnSinceFirstPct, firstPickDaysElapsed)
+            : null;
         const beatCount = moved.filter((e) => e.outperformedBenchmark).length;
 
         return {
@@ -353,14 +377,15 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           latestDate: items[0].recommendationDate,
           latestPrice: latestEval?.actualPrice ?? items[0].originalPrice,
           totalReturnSinceFirstPct,
+          annualizedReturnSinceFirstPct,
           firstPickDaysElapsed,
           beatCount,
           evaluatedCount: moved.length,
         };
       })
       .sort((a, b) => {
-        const aRet = a.totalReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
-        const bRet = b.totalReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
+        const aRet = a.annualizedReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
+        const bRet = b.annualizedReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
         if (bRet !== aRet) return bRet - aRet;
         if (b.items.length !== a.items.length) return b.items.length - a.items.length;
         return a.ticker.localeCompare(b.ticker);
@@ -659,7 +684,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           <div className="history-section-toggle-titles">
             <span className="history-indices-title">Tracked Predictions</span>
             <span className="history-indices-sub">
-              {overallStats.uniqueCount} unique picks across {dateGroups.length} dates
+              {overallStats.uniqueCount} unique picks across {dateGroups.length} dates · Lighter rows tracked &lt; 1 month
             </span>
           </div>
         </button>
@@ -689,10 +714,15 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                   </th>
                   <th className="num">
                     <ColHeaderTip
-                      label="Total Return"
-                      title="Total Return Since First Pick"
-                      description="Cumulative total return (including splits and dividends) from the very first date this stock or fund was picked up to today. Tracked predictions are sorted highest to lowest by this value. Same-day first picks show '—' until a full day has passed."
+                      label="Total Return (Ann.)"
+                      title="Annualized Total Return Since First Pick"
+                      description="Cumulative total return (including splits and dividends) from the very first date each stock or fund was picked, annualized to a 365-day rate. Tracked predictions are sorted highest to lowest by this value. Note: picks tracked less than 1 month are shaded lighter because short windows exaggerate annualized rates."
                     />
+                    {overallStats.earliestDate && (
+                      <div className="th-sub-date">
+                        since {formatShortDate(overallStats.earliestDate)}
+                      </div>
+                    )}
                   </th>
                   <th className="num">
                     <ColHeaderTip
@@ -706,9 +736,14 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
               <tbody>
                 {stockGroups.map((group) => {
                   const isOpen = Boolean(expandedTickers[group.ticker]);
+                  const isUnderMonth =
+                    group.firstPickDaysElapsed === null || group.firstPickDaysElapsed < 30;
                   return (
                     <React.Fragment key={group.ticker}>
-                      <tr className="clickable" onClick={() => toggleTicker(group.ticker)}>
+                      <tr
+                        className={`clickable ${isUnderMonth ? 'is-under-month' : ''}`}
+                        onClick={() => toggleTicker(group.ticker)}
+                      >
                         <td>
                           <div className="stock-expand-cell">
                             <span className="expand-chevron" aria-hidden="true">
@@ -752,21 +787,21 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                         </td>
                         <td
                           className={`num tabular strong ${
-                            group.totalReturnSinceFirstPct !== null
-                              ? group.totalReturnSinceFirstPct >= 0
+                            group.annualizedReturnSinceFirstPct !== null
+                              ? group.annualizedReturnSinceFirstPct >= 0
                                 ? 'text-pos'
                                 : 'text-neg'
                               : 'text-muted'
                           }`}
                         >
                           <div>
-                            {group.totalReturnSinceFirstPct !== null
-                              ? fmtPct(group.totalReturnSinceFirstPct)
+                            {group.annualizedReturnSinceFirstPct !== null
+                              ? fmtAnnualizedPct(group.annualizedReturnSinceFirstPct)
                               : '—'}
                           </div>
                           {group.totalReturnSinceFirstPct !== null && (
                             <div className="table-sub-period">
-                              since {formatShortDate(group.firstDate)}
+                              {fmtPct(group.totalReturnSinceFirstPct)} since {formatShortDate(group.firstDate)}
                             </div>
                           )}
                         </td>
@@ -836,9 +871,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                     ).map((s) => {
                                       const ev = getSinceThenEval(s);
                                       const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                                      const isRowUnderMonth = !ev || ev.daysElapsed < 30;
                                       const origPe = getOriginalPe(s);
                                       return (
-                                        <tr key={s.id}>
+                                        <tr key={s.id} className={isRowUnderMonth ? 'is-under-month' : ''}>
                                           <td>
                                             <span className="drawer-date">
                                               {formatDate(s.recommendationDate)}
@@ -1012,11 +1048,12 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                       {group.items.map((s) => {
                         const ev = getSinceThenEval(s);
                         const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                        const isRowUnderMonth = !ev || ev.daysElapsed < 30;
                         const origPe = getOriginalPe(s);
                         return (
                           <tr
                             key={s.id}
-                            className="clickable"
+                            className={`clickable ${isRowUnderMonth ? 'is-under-month' : ''}`}
                             onClick={() => onDrillDown(s.ticker)}
                           >
                             <td>
