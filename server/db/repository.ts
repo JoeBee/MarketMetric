@@ -224,10 +224,10 @@ export class MarketMetricRepository {
       INSERT OR IGNORE INTO prediction_snapshots (
         id, snapshot_type, created_at, recommendation_date, ticker, name, asset_type, sector,
         benchmark_ticker, original_price, original_score, original_risk_rating,
-        original_confidence, original_outperformance_prob, market_regime, model_version,
+        original_confidence, original_outperformance_prob, original_pe_ratio, market_regime, model_version,
         short_predicted_return_pct, medium_predicted_return_pct, long_predicted_return_pct,
         supporting_reasons_json, risk_factors_json, supporting_indicators_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const result = stmt.run(
@@ -245,6 +245,7 @@ export class MarketMetricRepository {
       snapshot.originalRiskRating,
       snapshot.originalConfidence,
       snapshot.originalOutperformanceProb,
+      snapshot.originalPeRatio ?? null,
       snapshot.marketRegimeAtCreation,
       snapshot.modelVersion,
       snapshot.shortPredictedReturnPct,
@@ -321,6 +322,7 @@ export class MarketMetricRepository {
       original_risk_rating: RiskLevel;
       original_confidence: number;
       original_outperformance_prob: number;
+      original_pe_ratio?: number | null;
       market_regime: MarketRegime;
       model_version: string;
       short_predicted_return_pct: number;
@@ -384,6 +386,7 @@ export class MarketMetricRepository {
       originalRiskRating: r.original_risk_rating,
       originalConfidence: r.original_confidence,
       originalOutperformanceProb: r.original_outperformance_prob,
+      originalPeRatio: r.original_pe_ratio ?? null,
       marketRegimeAtCreation: r.market_regime,
       modelVersion: r.model_version,
       shortPredictedReturnPct: r.short_predicted_return_pct,

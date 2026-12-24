@@ -103,6 +103,7 @@ export function initializeSchema(db: DatabaseSync): void {
       original_risk_rating TEXT NOT NULL,
       original_confidence REAL NOT NULL,
       original_outperformance_prob REAL NOT NULL,
+      original_pe_ratio REAL,
       market_regime TEXT NOT NULL,
       model_version TEXT NOT NULL,
       short_predicted_return_pct REAL NOT NULL,
@@ -152,4 +153,12 @@ export function initializeSchema(db: DatabaseSync): void {
       report_json TEXT NOT NULL
     );
   `);
+
+  // Safe migration for existing databases created before original_pe_ratio was added
+  const snapshotCols = db
+    .prepare('PRAGMA table_info(prediction_snapshots)')
+    .all() as Array<{ name: string }>;
+  if (!snapshotCols.some((c) => c.name === 'original_pe_ratio')) {
+    db.exec('ALTER TABLE prediction_snapshots ADD COLUMN original_pe_ratio REAL;');
+  }
 }

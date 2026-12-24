@@ -19,6 +19,7 @@ import {
   RiskLevel,
 } from '../../shared/types';
 import { apiClient } from '../api/client';
+import { LoadingSpinner } from '../components/LoadingSpinner';
 import { AssetTypeBadge, fmtPct } from '../components/MetricBadge';
 
 interface DashboardPageProps {
@@ -435,8 +436,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     persistSearchTickers([]);
   };
 
-  if (loading && picks.length === 0) {
-    return <div className="simple-empty">Loading top 5 picks…</div>;
+  if (loading) {
+    return <LoadingSpinner size="lg" message="Loading top 5 picks…" />;
   }
 
   if (picks.length === 0) {
@@ -573,7 +574,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {searchOpen && searchQuery.trim() && (
           <div className="dash-search-dropdown" role="listbox">
             {searching ? (
-              <div className="dash-search-empty">Searching…</div>
+              <div className="dash-search-empty">
+                <LoadingSpinner variant="inline" size="sm" message="Searching…" />
+              </div>
             ) : searchResults.length > 0 ? (
               searchResults.map((m) => (
                 <button
@@ -611,9 +614,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       <div className="pick-list">
         {loadingSearchedPick && (
-          <div className="simple-empty search-result-loading">
-            Scoring ticker and calculating outlook…
-          </div>
+          <LoadingSpinner
+            size="md"
+            message="Scoring ticker and calculating outlook…"
+            className="search-result-loading"
+          />
         )}
 
         {searchError && (

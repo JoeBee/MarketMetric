@@ -56,6 +56,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
       return;
     }
     let active = true;
+    setDetail(null);
     setLoading(true);
     setError(null);
     apiClient

@@ -154,6 +154,11 @@ function generateReasonsAndRisks(
       `Broad equity market drawdowns, unexpected earnings misses, or interest-rate surprises could cause performance to trail expectations.`
     );
   }
+  if (riskFactors.length < 2) {
+    riskFactors.push(
+      `Quantitative forecasts rely on historical factor relationships that can shift rapidly when market leadership or macro conditions change.`
+    );
+  }
 
   return {
     supportingReasons: supportingReasons.slice(0, 4),

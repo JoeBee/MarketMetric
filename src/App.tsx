@@ -3,6 +3,7 @@ import { History, RefreshCw, TrendingUp } from 'lucide-react';
 import { AssetPrediction } from '../shared/types';
 import { apiClient } from './api/client';
 import { AssetDetailModal } from './components/AssetDetailModal';
+import { LoadingSpinner } from './components/LoadingSpinner';
 import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 
@@ -127,6 +128,14 @@ export const App: React.FC = () => {
       />
 
       {toast && <div className="simple-toast">{toast}</div>}
+
+      {refreshing && (
+        <LoadingSpinner
+          variant="overlay"
+          size="lg"
+          message="Updating prices and predictions…"
+        />
+      )}
     </div>
   );
 };

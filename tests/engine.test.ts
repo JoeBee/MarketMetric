@@ -143,9 +143,15 @@ test('End-to-end walk-forward engine produces Top 5 (stocks & funds), backtest r
   );
 
   const history = await analysis.getPredictionHistory();
-  assert.ok(history.snapshots.length >= 15, 'Should contain seeded walk-forward snapshots plus live snapshot');
-  assert.ok(history.analytics.maturedEvaluationsCount >= 5, 'Should have matured historical evaluations');
-  assert.ok(history.analytics.byHorizon.length >= 2, 'Should evaluate multiple time windows (1M, 3M, 6M, 1Y)');
+  assert.ok(history.snapshots.length >= 5, 'Should capture at least today’s Top 5 live snapshots');
+  assert.ok(
+    history.snapshots.every((s) => s.snapshotType === 'LIVE_SNAPSHOT'),
+    'Fresh engine initialization should record live snapshots without synthetic walk-forward backfill'
+  );
+  assert.ok(
+    history.snapshots.every((s) => Boolean(s.evaluations.CURRENT)),
+    'Each snapshot should have a CURRENT evaluation'
+  );
 
   // Test configurable horizons in settings
   const updatedSettings = await analysis.updateSettings({

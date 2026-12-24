@@ -1,7 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { IndexPerformanceItem, PredictionEvaluation, PredictionSnapshotRecord } from '../../shared/types';
+import {
+  IndexPerformanceItem,
+  PredictionEvaluation,
+  PredictionSnapshotRecord,
+  RiskLevel,
+} from '../../shared/types';
 import { apiClient } from '../api/client';
+import { LoadingSpinner } from '../components/LoadingSpinner';
 import { fmtCurrency, fmtPct } from '../components/MetricBadge';
 
 interface HistoryPageProps {
@@ -59,6 +65,70 @@ function getSinceThenEval(s: PredictionSnapshotRecord): PredictionEvaluation | u
     s.evaluations['1M']
   );
 }
+
+function getOriginalPe(s: PredictionSnapshotRecord): number | null {
+  if (s.originalPeRatio != null && Number.isFinite(s.originalPeRatio) && s.originalPeRatio > 0) {
+    return s.originalPeRatio;
+  }
+  const ey = s.supportingIndicators?.find((ind) => ind.id === 'earnings_yield');
+  if (ey?.formattedValue) {
+    const match = ey.formattedValue.match(/(\d+(?:\.\d+)?)x\s*P\/E/i);
+    if (match) {
+      const parsed = Number.parseFloat(match[1]);
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    }
+  }
+  return null;
+}
+
+const RISK_META: Record<RiskLevel, { text: string; cls: string }> = {
+  LOW: { text: 'Low', cls: 'badge-emerald' },
+  MODERATE: { text: 'Moderate', cls: 'badge-sky' },
+  ELEVATED: { text: 'Elevated', cls: 'badge-amber' },
+  HIGH: { text: 'High', cls: 'badge-rose' },
+};
+
+const RiskAtTimeBadge: React.FC<{
+  rating: RiskLevel;
+  riskFactors: string[];
+}> = ({ rating, riskFactors }) => {
+  const meta = RISK_META[rating] ?? { text: rating, cls: 'badge-slate' };
+  const factors = riskFactors.slice(0, 3);
+  return (
+    <span
+      className="risk-tip-wrap history-risk-tip-wrap"
+      tabIndex={0}
+      onClick={(e) => e.stopPropagation()}
+      aria-label={`${meta.text} risk at time of prediction`}
+    >
+      <span className={`badge risk-badge-interactive ${meta.cls}`}>{meta.text}</span>
+      <span className="risk-tip-popover history-risk-popover" role="tooltip">
+        <span className="risk-tip-title">{meta.text} Risk (At Pick Time)</span>
+        {factors.length > 0 ? (
+          <ul className="history-risk-list">
+            {factors.map((rf, idx) => (
+              <li key={idx}>{rf}</li>
+            ))}
+          </ul>
+        ) : (
+          <span className="risk-tip-summary">No specific risk factors recorded.</span>
+        )}
+      </span>
+    </span>
+  );
+};
+
+const AiRatingCell: React.FC<{ score?: number; rationale?: string }> = ({ score, rationale }) => {
+  if (score === undefined) {
+    return <span className="text-muted">—</span>;
+  }
+  const cls = score > 0 ? 'text-pos' : score < 0 ? 'text-warn' : 'text-muted';
+  return (
+    <span className={`strong ${cls}`} title={rationale ?? ''}>
+      {score > 0 ? `+${score.toFixed(1)}` : score.toFixed(1)}
+    </span>
+  );
+};
 
 const VsMarketBadge: React.FC<{
   ticker: string;
@@ -352,6 +422,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
         </div>
       </div>
 
+      {loading ? (
+        <LoadingSpinner message="Loading prediction history…" size="lg" />
+      ) : (
+      <>
       <div className="simple-stats-row history-stats-4">
         <div className="simple-stat stat-tip-wrap" tabIndex={0}>
           <div className="simple-stat-label stat-label-hover">Unique Picks</div>
@@ -458,9 +532,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
           </div>
         </button>
 
-        {picksOpen && (loading && snapshots.length === 0 ? (
-        <div className="simple-empty">Loading prediction history…</div>
-      ) : filtered.length === 0 ? (
+        {picksOpen && (filtered.length === 0 ? (
         <div className="simple-empty">No matching predictions recorded yet.</div>
       ) : viewMode === 'stock' ? (
         <div className="simple-table-card">
@@ -559,91 +631,109 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                                   View chart & details →
                                 </button>
                               </div>
-                              <table className="drawer-table">
-                                <thead>
-                                  <tr>
-                                    <th>Date Picked</th>
-                                    <th className="num">Price Then</th>
-                                    <th className="num">Change Since</th>
-                                    <th className="num">AI</th>
-                                    <th className="num">Forecast (S / M / L)</th>
-                                    <th>vs Market</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  {group.items.map((s) => {
-                                    const ev = getSinceThenEval(s);
-                                    const hasMoved = Boolean(ev && ev.daysElapsed > 0);
-                                    return (
-                                      <tr key={s.id}>
-                                        <td>
-                                          <span className="drawer-date">
-                                            {formatDate(s.recommendationDate)}
-                                          </span>
-                                          <span className="drawer-age">
-                                            {formatRelativeAge(
-                                              s.recommendationDate,
-                                              ev?.daysElapsed
-                                            )}
-                                          </span>
-                                          {s.snapshotType === 'LIVE_SNAPSHOT' && (
-                                            <span className="mini-live-tag">Live</span>
-                                          )}
-                                        </td>
-                                        <td className="num tabular">
-                                          {fmtCurrency(s.originalPrice)}
-                                        </td>
-                                        <td
-                                          className={`num tabular strong ${
-                                            hasMoved && ev
-                                              ? ev.actualTotalReturnPct >= 0
-                                                ? 'text-pos'
-                                                : 'text-neg'
-                                              : 'text-muted'
-                                          }`}
-                                        >
-                                          {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
-                                        </td>
-                                        <td className="num tabular" title={s.aiNewsRationale ?? ''}>
-                                          {s.aiNewsScore !== undefined ? (
-                                            <span
-                                              className={
-                                                s.aiNewsScore > 0
-                                                  ? 'text-pos'
-                                                  : s.aiNewsScore < 0
-                                                  ? 'text-warn'
-                                                  : 'text-muted'
-                                              }
-                                            >
-                                              {s.aiNewsScore > 0
-                                                ? `+${s.aiNewsScore.toFixed(1)}`
-                                                : s.aiNewsScore.toFixed(1)}
+                              <div className="table-wrap">
+                                <table className="drawer-table">
+                                  <thead>
+                                    <tr>
+                                      <th>Date Picked</th>
+                                      <th className="num">Price Then</th>
+                                      <th className="num">Change Since</th>
+                                      <th className="num" title="Model score at the time of prediction">
+                                        Score
+                                      </th>
+                                      <th className="num" title="AI news & policy rating at the time of prediction">
+                                        AI
+                                      </th>
+                                      <th className="num" title="Price-to-Earnings ratio at the time of prediction">
+                                        P/E
+                                      </th>
+                                      <th title="Risk rating and factors at the time of prediction">
+                                        Risk
+                                      </th>
+                                      <th className="num">Forecast (S / M / L)</th>
+                                      <th>vs Market</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {group.items.map((s) => {
+                                      const ev = getSinceThenEval(s);
+                                      const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                                      const origPe = getOriginalPe(s);
+                                      return (
+                                        <tr key={s.id}>
+                                          <td>
+                                            <span className="drawer-date">
+                                              {formatDate(s.recommendationDate)}
                                             </span>
-                                          ) : (
-                                            <span className="text-muted">—</span>
-                                          )}
-                                        </td>
-                                        <td className="num tabular forecast-trio">
-                                          {fmtPct(s.shortPredictedReturnPct)} /{' '}
-                                          {fmtPct(s.mediumPredictedReturnPct)} /{' '}
-                                          {fmtPct(s.longPredictedReturnPct)}
-                                        </td>
-                                        <td>
-                                          {hasMoved && ev ? (
-                                            <VsMarketBadge
-                                              ticker={s.ticker}
-                                              benchmark={s.benchmarkTicker}
-                                              ev={ev}
+                                            <span className="drawer-age">
+                                              {formatRelativeAge(
+                                                s.recommendationDate,
+                                                ev?.daysElapsed
+                                              )}
+                                            </span>
+                                            {s.snapshotType === 'LIVE_SNAPSHOT' && (
+                                              <span className="mini-live-tag">Live</span>
+                                            )}
+                                          </td>
+                                          <td className="num tabular">
+                                            {fmtCurrency(s.originalPrice)}
+                                          </td>
+                                          <td
+                                            className={`num tabular strong ${
+                                              hasMoved && ev
+                                                ? ev.actualTotalReturnPct >= 0
+                                                  ? 'text-pos'
+                                                  : 'text-neg'
+                                                : 'text-muted'
+                                            }`}
+                                          >
+                                            {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
+                                          </td>
+                                          <td
+                                            className="num tabular strong text-sky"
+                                            title={`Model score at pick time (${s.originalConfidence}% confidence)`}
+                                          >
+                                            {s.originalScore.toFixed(1)}
+                                          </td>
+                                          <td className="num tabular">
+                                            <AiRatingCell
+                                              score={s.aiNewsScore}
+                                              rationale={s.aiNewsRationale}
                                             />
-                                          ) : (
-                                            <span className="badge badge-slate">Today</span>
-                                          )}
-                                        </td>
-                                      </tr>
-                                    );
-                                  })}
-                                </tbody>
-                              </table>
+                                          </td>
+                                          <td className="num tabular">
+                                            {origPe !== null ? `${origPe.toFixed(1)}x` : (
+                                              <span className="text-muted">—</span>
+                                            )}
+                                          </td>
+                                          <td>
+                                            <RiskAtTimeBadge
+                                              rating={s.originalRiskRating}
+                                              riskFactors={s.riskFactors}
+                                            />
+                                          </td>
+                                          <td className="num tabular forecast-trio">
+                                            {fmtPct(s.shortPredictedReturnPct)} /{' '}
+                                            {fmtPct(s.mediumPredictedReturnPct)} /{' '}
+                                            {fmtPct(s.longPredictedReturnPct)}
+                                          </td>
+                                          <td>
+                                            {hasMoved && ev ? (
+                                              <VsMarketBadge
+                                                ticker={s.ticker}
+                                                benchmark={s.benchmarkTicker}
+                                                ev={ev}
+                                              />
+                                            ) : (
+                                              <span className="badge badge-slate">Today</span>
+                                            )}
+                                          </td>
+                                        </tr>
+                                      );
+                                    })}
+                                  </tbody>
+                                </table>
+                              </div>
                             </div>
                           </td>
                         </tr>
@@ -699,7 +789,18 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                         <th className="num">Price Then</th>
                         <th className="num">Price Now</th>
                         <th className="num">Change Since</th>
-                        <th className="num">AI</th>
+                        <th className="num" title="Model score at the time of prediction">
+                          Score
+                        </th>
+                        <th className="num" title="AI news & policy rating at the time of prediction">
+                          AI
+                        </th>
+                        <th className="num" title="Price-to-Earnings ratio at the time of prediction">
+                          P/E
+                        </th>
+                        <th title="Risk rating and factors at the time of prediction">
+                          Risk
+                        </th>
                         <th className="num">Forecast (S / M / L)</th>
                         <th>vs Market</th>
                       </tr>
@@ -708,6 +809,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                       {group.items.map((s) => {
                         const ev = getSinceThenEval(s);
                         const hasMoved = Boolean(ev && ev.daysElapsed > 0);
+                        const origPe = getOriginalPe(s);
                         return (
                           <tr
                             key={s.id}
@@ -718,7 +820,13 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                               <div className="pick-inline-row">
                                 <span className="table-ticker">{s.ticker}</span>
                                 {s.assetType !== 'STOCK' && (
-                                  <span className="mini-type-tag">ETF</span>
+                                  <span className="mini-type-tag">
+                                    {s.assetType === 'ETF'
+                                      ? 'ETF'
+                                      : s.assetType === 'INDEX_FUND'
+                                      ? 'INDEX'
+                                      : 'FUND'}
+                                  </span>
                                 )}
                               </div>
                               <div className="table-name">{s.name}</div>
@@ -738,24 +846,28 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
                             >
                               {hasMoved && ev ? fmtPct(ev.actualTotalReturnPct) : '—'}
                             </td>
-                            <td className="num tabular" title={s.aiNewsRationale ?? ''}>
-                              {s.aiNewsScore !== undefined ? (
-                                <span
-                                  className={
-                                    s.aiNewsScore > 0
-                                      ? 'text-pos'
-                                      : s.aiNewsScore < 0
-                                      ? 'text-warn'
-                                      : 'text-muted'
-                                  }
-                                >
-                                  {s.aiNewsScore > 0
-                                    ? `+${s.aiNewsScore.toFixed(1)}`
-                                    : s.aiNewsScore.toFixed(1)}
-                                </span>
-                              ) : (
+                            <td
+                              className="num tabular strong text-sky"
+                              title={`Model score at pick time (${s.originalConfidence}% confidence)`}
+                            >
+                              {s.originalScore.toFixed(1)}
+                            </td>
+                            <td className="num tabular">
+                              <AiRatingCell
+                                score={s.aiNewsScore}
+                                rationale={s.aiNewsRationale}
+                              />
+                            </td>
+                            <td className="num tabular">
+                              {origPe !== null ? `${origPe.toFixed(1)}x` : (
                                 <span className="text-muted">—</span>
                               )}
+                            </td>
+                            <td>
+                              <RiskAtTimeBadge
+                                rating={s.originalRiskRating}
+                                riskFactors={s.riskFactors}
+                              />
                             </td>
                             <td className="num tabular forecast-trio">
                               {fmtPct(s.shortPredictedReturnPct)} /{' '}
@@ -876,6 +988,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ onDrillDown }) => {
           </div>
           )}
         </section>
+      )}
+      </>
       )}
     </div>
   );

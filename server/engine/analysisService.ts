@@ -178,6 +178,7 @@ export class AnalysisService {
         originalRiskRating: p.riskRating,
         originalConfidence: p.confidenceScore,
         originalOutperformanceProb: p.outperformanceProbability,
+        originalPeRatio: p.fundamentals.peRatio ?? null,
         marketRegimeAtCreation: p.marketRegime,
         modelVersion: p.modelVersion,
         shortPredictedReturnPct: p.predictions.short.expectedReturnPct,

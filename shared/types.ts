@@ -190,6 +190,7 @@ export interface PredictionSnapshotRecord {
   originalRiskRating: RiskLevel;
   originalConfidence: number;
   originalOutperformanceProb: number;
+  originalPeRatio?: number | null;
   marketRegimeAtCreation: MarketRegime;
   modelVersion: string;
   shortPredictedReturnPct: number;
