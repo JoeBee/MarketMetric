@@ -211,9 +211,8 @@ interface StockGroup {
   firstDate: string;
   latestDate: string;
   latestPrice: number | null;
-  avgReturnPct: number | null;
-  earliestMovedDate: string | null;
-  avgDaysElapsed: number | null;
+  totalReturnSinceFirstPct: number | null;
+  firstPickDaysElapsed: number | null;
   beatCount: number;
   evaluatedCount: number;
 }
@@ -335,27 +334,14 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
         const evals = items
           .map((i) => getSinceThenEval(i))
           .filter((e): e is PredictionEvaluation => Boolean(e));
-        const movedPairs = items
-          .map((i) => ({ item: i, ev: getSinceThenEval(i) }))
-          .filter((x): x is { item: PredictionSnapshotRecord; ev: PredictionEvaluation } =>
-            Boolean(x.ev && x.ev.daysElapsed > 0)
-          );
-        const moved = movedPairs.map((x) => x.ev);
+        const moved = evals.filter((e) => e.daysElapsed > 0);
         const latestEval = evals[0];
-        const avgReturnPct =
-          moved.length > 0
-            ? moved.reduce((sum, e) => sum + e.actualTotalReturnPct, 0) / moved.length
-            : null;
-        const avgDaysElapsed =
-          moved.length > 0
-            ? Math.round(moved.reduce((sum, e) => sum + e.daysElapsed, 0) / moved.length)
-            : null;
-        const earliestMovedDate =
-          movedPairs.length > 0
-            ? movedPairs
-                .map((x) => x.item.recommendationDate)
-                .sort((a, b) => a.localeCompare(b))[0]
-            : null;
+        const firstItem = items[items.length - 1];
+        const firstEval = getSinceThenEval(firstItem);
+        const totalReturnSinceFirstPct =
+          firstEval && firstEval.daysElapsed > 0 ? firstEval.actualTotalReturnPct : null;
+        const firstPickDaysElapsed =
+          firstEval && firstEval.daysElapsed > 0 ? firstEval.daysElapsed : null;
         const beatCount = moved.filter((e) => e.outperformedBenchmark).length;
 
         return {
@@ -363,19 +349,21 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           name: items[0].name,
           isStock: items[0].assetType === 'STOCK',
           items,
-          firstDate: items[items.length - 1].recommendationDate,
+          firstDate: firstItem.recommendationDate,
           latestDate: items[0].recommendationDate,
           latestPrice: latestEval?.actualPrice ?? items[0].originalPrice,
-          avgReturnPct,
-          earliestMovedDate,
-          avgDaysElapsed,
+          totalReturnSinceFirstPct,
+          firstPickDaysElapsed,
           beatCount,
           evaluatedCount: moved.length,
         };
       })
       .sort((a, b) => {
+        const aRet = a.totalReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
+        const bRet = b.totalReturnSinceFirstPct ?? Number.NEGATIVE_INFINITY;
+        if (bRet !== aRet) return bRet - aRet;
         if (b.items.length !== a.items.length) return b.items.length - a.items.length;
-        return (b.avgReturnPct ?? -999) - (a.avgReturnPct ?? -999);
+        return a.ticker.localeCompare(b.ticker);
       });
   }, [filtered]);
 
@@ -701,9 +689,9 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                   </th>
                   <th className="num">
                     <ColHeaderTip
-                      label="Avg Return"
-                      title="Average Return Since Pick"
-                      description="Average cumulative total return from each pick date up to today—NOT a daily, monthly, or yearly rate. Includes splits and dividends; same-day picks are excluded until at least 1 day has passed."
+                      label="Total Return"
+                      title="Total Return Since First Pick"
+                      description="Cumulative total return (including splits and dividends) from the very first date this stock or fund was picked up to today. Tracked predictions are sorted highest to lowest by this value. Same-day first picks show '—' until a full day has passed."
                     />
                   </th>
                   <th className="num">
@@ -764,19 +752,21 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                         </td>
                         <td
                           className={`num tabular strong ${
-                            group.avgReturnPct !== null
-                              ? group.avgReturnPct >= 0
+                            group.totalReturnSinceFirstPct !== null
+                              ? group.totalReturnSinceFirstPct >= 0
                                 ? 'text-pos'
                                 : 'text-neg'
                               : 'text-muted'
                           }`}
                         >
                           <div>
-                            {group.avgReturnPct !== null ? fmtPct(group.avgReturnPct) : '—'}
+                            {group.totalReturnSinceFirstPct !== null
+                              ? fmtPct(group.totalReturnSinceFirstPct)
+                              : '—'}
                           </div>
-                          {group.earliestMovedDate && (
+                          {group.totalReturnSinceFirstPct !== null && (
                             <div className="table-sub-period">
-                              since {formatShortDate(group.earliestMovedDate)}
+                              since {formatShortDate(group.firstDate)}
                             </div>
                           )}
                         </td>
