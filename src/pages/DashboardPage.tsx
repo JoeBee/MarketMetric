@@ -393,8 +393,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       });
       // Expand the newly searched card right away
       setExpanded((prev) => ({ ...prev, [next.ticker]: true }));
-    } catch {
-      setSearchError(`Could not find or score "${clean}". Try another stock or fund ticker.`);
+    } catch (err) {
+      const reason =
+        err instanceof Error && err.message ? err.message : '';
+      const friendlyDetail = /no yahoo finance price history|insufficient trading history/i.test(reason)
+        ? `No active price history was found for "${clean}" (it may be delisted, renamed, or invalid).`
+        : /cors|proxy|reach|fetch|abort|timeout/i.test(reason)
+        ? `Live price lookup for "${clean}" is temporarily unavailable because the browser data proxy didn't respond in time.`
+        : `We couldn't load full data for "${clean}" right now.`;
+      setSearchError(
+        `${friendlyDetail} Try another active ticker (for example AMD, SOXX, UBER, or COR) or check back shortly.`
+      );
     } finally {
       setLoadingSearchedPick(false);
     }
@@ -915,6 +924,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                   {!isCollapsed && (
                     <>
+                      {stock.modelVersion === 'MM-BrowserTech-v1' && (
+                        <div
+                          className="search-error-banner"
+                          style={{
+                            background: 'rgba(56, 189, 248, 0.08)',
+                            borderColor: 'rgba(56, 189, 248, 0.3)',
+                            color: 'var(--text-secondary)',
+                            fontSize: 12.5,
+                            marginBottom: 12,
+                          }}
+                        >
+                          <span>
+                            <strong style={{ color: 'var(--text-primary)' }}>Partial live lookup:</strong>{' '}
+                            {stock.ticker} isn&apos;t in the pre-generated list, so this card displays live
+                            price and technical analysis fetched in your browser. Fundamentals (P/E, cash flow)
+                            and AI news scores aren&apos;t available in browser-only mode.
+                          </span>
+                        </div>
+                      )}
                       <div className="prognosis-grid">
                         {HORIZON_META.map(({ key, title, fallbackRange }) => {
                           const hp = stock.predictions[key];

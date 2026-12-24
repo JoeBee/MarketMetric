@@ -64,16 +64,8 @@ export interface BrowserSearchMatch {
 
 const CORS_PROXIES: Array<{ name: string; buildUrl: (target: string) => string }> = [
   {
-    name: 'corsproxy.io',
-    buildUrl: (target) => `https://corsproxy.io/?url=${encodeURIComponent(target)}`,
-  },
-  {
     name: 'allorigins.win',
     buildUrl: (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-  },
-  {
-    name: 'codetabs',
-    buildUrl: (target) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`,
   },
 ];
 
@@ -94,7 +86,7 @@ function mapQuoteType(quoteType?: string, symbol?: string): AssetType {
   return 'STOCK';
 }
 
-async function fetchJsonViaCorsProxy<T>(targetUrl: string, timeoutMs = 8000): Promise<{ data: T; proxyName: string }> {
+async function fetchJsonViaCorsProxy<T>(targetUrl: string, timeoutMs = 15000): Promise<{ data: T; proxyName: string }> {
   let lastError: unknown = null;
 
   for (const proxy of CORS_PROXIES) {
@@ -124,7 +116,7 @@ async function fetchJsonViaCorsProxy<T>(targetUrl: string, timeoutMs = 8000): Pr
   );
 }
 
-async function fetchYahooChartViaProxy(ticker: string, range = '5y'): Promise<ParsedYahooChart> {
+async function fetchYahooChartViaProxy(ticker: string, range = '2y'): Promise<ParsedYahooChart> {
   const upper = ticker.trim().toUpperCase();
   const cached = browserChartCache.get(upper);
   if (cached && Date.now() - cached.fetchedAt < 10 * 60 * 1000) {
@@ -235,25 +227,30 @@ export async function searchSymbolsViaProxy(query: string): Promise<BrowserSearc
 
 async function loadSpyBarsFallback(): Promise<PriceBar[]> {
   try {
-    const spy = await fetchYahooChartViaProxy('SPY', '5y');
+    const res = await fetch('./static-data/details/SPY.json');
+    if (res.ok) {
+      const detail = (await res.json()) as AssetDetailResponse;
+      if (detail.priceHistory.length >= 60) {
+        return detail.priceHistory.map((pt) => ({
+          date: pt.date,
+          open: pt.price,
+          high: pt.price,
+          low: pt.price,
+          close: pt.price,
+          adjClose: pt.adjClose,
+          volume: 0,
+        }));
+      }
+    }
+  } catch {
+    // Fall through to proxy fetch
+  }
+
+  try {
+    const spy = await fetchYahooChartViaProxy('SPY', '2y');
     return spy.bars;
   } catch {
-    try {
-      const res = await fetch('./static-data/details/SPY.json');
-      if (!res.ok) return [];
-      const detail = (await res.json()) as AssetDetailResponse;
-      return detail.priceHistory.map((pt) => ({
-        date: pt.date,
-        open: pt.price,
-        high: pt.price,
-        low: pt.price,
-        close: pt.price,
-        adjClose: pt.adjClose,
-        volume: 0,
-      }));
-    } catch {
-      return [];
-    }
+    return [];
   }
 }
 
@@ -368,7 +365,7 @@ export async function analyzeTickerInBrowser(ticker: string): Promise<AssetDetai
   }
 
   const [assetChart, benchBars] = await Promise.all([
-    fetchYahooChartViaProxy(upper, '5y'),
+    fetchYahooChartViaProxy(upper, '2y'),
     loadSpyBarsFallback(),
   ]);
 
