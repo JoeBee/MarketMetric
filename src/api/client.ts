@@ -1,7 +1,6 @@
 import {
   analyzeTickerInBrowser,
   getCachedBrowserDetail,
-  searchSymbolsViaProxy,
 } from './clientLookup';
 import {
   AppSettings,
@@ -242,23 +241,7 @@ export const apiClient = {
             sector: a.sector,
           }));
 
-        if (matches.length < 3 && query.length >= 2) {
-          const remote = await searchSymbolsViaProxy(q);
-          const seen = new Set(matches.map((m) => m.ticker));
-          for (const r of remote) {
-            if (!seen.has(r.ticker)) {
-              matches.push({
-                ticker: r.ticker,
-                name: r.name,
-                assetType: r.assetType,
-                exchange: r.exchange,
-                sector: r.sector ?? 'Live Lookup',
-              });
-              seen.add(r.ticker);
-            }
-          }
-        }
-        return { matches: matches.slice(0, 10) };
+        return { matches };
       }
     ),
 
