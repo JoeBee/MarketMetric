@@ -863,7 +863,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       )}
 
                       <div className="pick-score-pair">
-                        <AiSignalTile qual={qual} />
+                        {stock.modelVersion !== 'MM-BrowserTech-v1' && <AiSignalTile qual={qual} />}
                         <div className="pick-price-block">
                         <div
                           className="score-tip-wrap"
@@ -986,89 +986,105 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       </div>
 
                       <div className="key-metrics-strip">
-                        <div className="metric-chip">
-                          <MetricLabel
-                            label="P/E Ratio"
-                            description={METRIC_DESCRIPTIONS.pe}
-                            align="left"
-                          />
-                          <span className="metric-chip-value tabular">
-                            {fmtRatio(stock.fundamentals.peRatio)}
-                          </span>
-                        </div>
-                        <div className="metric-chip">
-                          <MetricLabel
-                            label="Forward P/E"
-                            description={METRIC_DESCRIPTIONS.fwdPe}
-                          />
-                          <span className="metric-chip-value tabular">
-                            {fmtRatio(stock.fundamentals.forwardPe)}
-                          </span>
-                        </div>
-                        <div className="metric-chip">
-                          <MetricLabel
-                            label="Market Cap"
-                            description={METRIC_DESCRIPTIONS.marketCap}
-                          />
-                          <span className="metric-chip-value tabular">
-                            {fmtMarketCap(stock.fundamentals.marketCapBillions)}
-                          </span>
-                        </div>
-                        <div className="metric-chip">
-                          <MetricLabel
-                            label="Div. Yield"
-                            description={METRIC_DESCRIPTIONS.divYield}
-                          />
-                          <span className="metric-chip-value tabular">
-                            {stock.fundamentals.dividendYield != null
-                              ? `${stock.fundamentals.dividendYield.toFixed(2)}%`
-                              : '—'}
-                          </span>
-                        </div>
-                        <div className="metric-chip">
-                          {stock.assetType !== 'STOCK' && stock.fundamentals.expenseRatio != null ? (
-                            <>
-                              <MetricLabel
-                                label="Expense Ratio"
-                                description={METRIC_DESCRIPTIONS.expenseRatio}
-                              />
-                              <span className="metric-chip-value tabular">
-                                {stock.fundamentals.expenseRatio.toFixed(2)}%
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <MetricLabel
-                                label="Rev. Growth"
-                                description={METRIC_DESCRIPTIONS.revGrowth}
-                              />
-                              <span
-                                className={`metric-chip-value tabular ${
-                                  (stock.fundamentals.revenueGrowthYoY ?? 0) >= 0
-                                    ? 'text-pos'
-                                    : 'text-neg'
-                                }`}
-                              >
-                                {fmtPct(stock.fundamentals.revenueGrowthYoY)}
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        <div className="metric-chip">
-                          <MetricLabel
-                            label="Beta"
-                            description={METRIC_DESCRIPTIONS.beta}
-                            align="right"
-                          />
-                          <span className="metric-chip-value tabular">
-                            {stock.fundamentals.beta != null
-                              ? stock.fundamentals.beta.toFixed(2)
-                              : '—'}
-                          </span>
-                        </div>
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' || stock.fundamentals.peRatio != null) && (
+                          <div className="metric-chip">
+                            <MetricLabel
+                              label="P/E Ratio"
+                              description={METRIC_DESCRIPTIONS.pe}
+                              align="left"
+                            />
+                            <span className="metric-chip-value tabular">
+                              {fmtRatio(stock.fundamentals.peRatio)}
+                            </span>
+                          </div>
+                        )}
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' || stock.fundamentals.forwardPe != null) && (
+                          <div className="metric-chip">
+                            <MetricLabel
+                              label="Forward P/E"
+                              description={METRIC_DESCRIPTIONS.fwdPe}
+                            />
+                            <span className="metric-chip-value tabular">
+                              {fmtRatio(stock.fundamentals.forwardPe)}
+                            </span>
+                          </div>
+                        )}
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' || stock.fundamentals.marketCapBillions != null) && (
+                          <div className="metric-chip">
+                            <MetricLabel
+                              label="Market Cap"
+                              description={METRIC_DESCRIPTIONS.marketCap}
+                            />
+                            <span className="metric-chip-value tabular">
+                              {fmtMarketCap(stock.fundamentals.marketCapBillions)}
+                            </span>
+                          </div>
+                        )}
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' || stock.fundamentals.dividendYield != null) && (
+                          <div className="metric-chip">
+                            <MetricLabel
+                              label="Div. Yield"
+                              description={METRIC_DESCRIPTIONS.divYield}
+                            />
+                            <span className="metric-chip-value tabular">
+                              {stock.fundamentals.dividendYield != null
+                                ? `${stock.fundamentals.dividendYield.toFixed(2)}%`
+                                : '—'}
+                            </span>
+                          </div>
+                        )}
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' ||
+                          (stock.assetType !== 'STOCK' && stock.fundamentals.expenseRatio != null) ||
+                          stock.fundamentals.revenueGrowthYoY != null) && (
+                          <div className="metric-chip">
+                            {stock.assetType !== 'STOCK' && stock.fundamentals.expenseRatio != null ? (
+                              <>
+                                <MetricLabel
+                                  label="Expense Ratio"
+                                  description={METRIC_DESCRIPTIONS.expenseRatio}
+                                />
+                                <span className="metric-chip-value tabular">
+                                  {stock.fundamentals.expenseRatio.toFixed(2)}%
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <MetricLabel
+                                  label="Rev. Growth"
+                                  description={METRIC_DESCRIPTIONS.revGrowth}
+                                />
+                                <span
+                                  className={`metric-chip-value tabular ${
+                                    (stock.fundamentals.revenueGrowthYoY ?? 0) >= 0
+                                      ? 'text-pos'
+                                      : 'text-neg'
+                                  }`}
+                                >
+                                  {fmtPct(stock.fundamentals.revenueGrowthYoY)}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        )}
+                        {(stock.modelVersion !== 'MM-BrowserTech-v1' || stock.fundamentals.beta != null) && (
+                          <div className="metric-chip">
+                            <MetricLabel
+                              label="Beta"
+                              description={METRIC_DESCRIPTIONS.beta}
+                              align="right"
+                            />
+                            <span className="metric-chip-value tabular">
+                              {stock.fundamentals.beta != null
+                                ? stock.fundamentals.beta.toFixed(2)
+                                : '—'}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
-                      <AiCatalystsPanel ticker={stock.ticker} qual={qual} />
+                      {stock.modelVersion !== 'MM-BrowserTech-v1' && (
+                        <AiCatalystsPanel ticker={stock.ticker} qual={qual} />
+                      )}
 
                       <div className="pick-card-footer">
                         <span className="pick-reason">

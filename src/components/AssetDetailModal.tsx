@@ -375,35 +375,52 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   <FreshnessBadge freshness={f.provenance.freshness} source={f.provenance.source} />
                 </div>
                 <div className="grid-2" style={{ gap: 10 }}>
-                  {[
-                    ['Trailing P/E', f.peRatio != null ? `${f.peRatio.toFixed(1)}x` : 'N/A'],
-                    ['Forward P/E', f.forwardPe != null ? `${f.forwardPe.toFixed(1)}x` : 'N/A'],
-                    ['Price / Sales', f.priceToSales != null ? `${f.priceToSales.toFixed(2)}x` : 'N/A'],
-                    ['Price / Book', f.priceToBook != null ? `${f.priceToBook.toFixed(2)}x` : 'N/A'],
-                    ['Free Cash Flow Yield', f.fcfYield != null ? `${f.fcfYield.toFixed(2)}%` : 'N/A'],
-                    ['ROIC (Capital Return)', f.roic != null ? `${f.roic.toFixed(1)}%` : 'N/A'],
-                    ['Revenue Growth YoY', fmtPct(f.revenueGrowthYoY)],
-                    ['Earnings Growth YoY', fmtPct(f.earningsGrowthYoY)],
-                    ['Debt / Equity', f.debtToEquity != null ? `${f.debtToEquity.toFixed(2)}x` : 'N/A'],
-                    ['Dividend Yield', f.dividendYield != null ? `${f.dividendYield.toFixed(2)}%` : 'N/A'],
-                    ['3M Analyst EPS Rev.', fmtPct(f.analystRevision3M)],
-                    ['Expense Ratio (Funds)', f.expenseRatio != null ? `${f.expenseRatio.toFixed(3)}%` : 'N/A'],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        padding: '7px 10px',
-                        borderRadius: 8,
-                        background: 'var(--bg-base)',
-                        fontSize: 12.5,
-                      }}
-                    >
-                      <span className="text-muted">{label}</span>
-                      <span className="tabular" style={{ fontWeight: 600 }}>{value}</span>
-                    </div>
-                  ))}
+                  {(() => {
+                    const rows = (
+                      [
+                        ['Trailing P/E', f.peRatio != null ? `${f.peRatio.toFixed(1)}x` : null],
+                        ['Forward P/E', f.forwardPe != null ? `${f.forwardPe.toFixed(1)}x` : null],
+                        ['Price / Sales', f.priceToSales != null ? `${f.priceToSales.toFixed(2)}x` : null],
+                        ['Price / Book', f.priceToBook != null ? `${f.priceToBook.toFixed(2)}x` : null],
+                        ['Free Cash Flow Yield', f.fcfYield != null ? `${f.fcfYield.toFixed(2)}%` : null],
+                        ['ROIC (Capital Return)', f.roic != null ? `${f.roic.toFixed(1)}%` : null],
+                        ['Revenue Growth YoY', f.revenueGrowthYoY != null ? fmtPct(f.revenueGrowthYoY) : null],
+                        ['Earnings Growth YoY', f.earningsGrowthYoY != null ? fmtPct(f.earningsGrowthYoY) : null],
+                        ['Debt / Equity', f.debtToEquity != null ? `${f.debtToEquity.toFixed(2)}x` : null],
+                        ['Dividend Yield', f.dividendYield != null ? `${f.dividendYield.toFixed(2)}%` : null],
+                        ['3M Analyst EPS Rev.', f.analystRevision3M != null ? fmtPct(f.analystRevision3M) : null],
+                        ['Expense Ratio (Funds)', f.expenseRatio != null ? `${f.expenseRatio.toFixed(3)}%` : null],
+                      ] as Array<[string, string | null]>
+                    ).filter((row): row is [string, string] => row[1] !== null);
+
+                    if (rows.length === 0) {
+                      return (
+                        <div
+                          className="text-muted"
+                          style={{ gridColumn: '1 / -1', fontSize: 12.5, padding: '8px 2px' }}
+                        >
+                          Fundamentals were not fetched for this on-demand browser lookup.
+                        </div>
+                      );
+                    }
+
+                    return rows.map(([label, value]) => (
+                      <div
+                        key={label}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          padding: '7px 10px',
+                          borderRadius: 8,
+                          background: 'var(--bg-base)',
+                          fontSize: 12.5,
+                        }}
+                      >
+                        <span className="text-muted">{label}</span>
+                        <span className="tabular" style={{ fontWeight: 600 }}>{value}</span>
+                      </div>
+                    ));
+                  })()}
                 </div>
               </div>
             </div>

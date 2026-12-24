@@ -427,42 +427,42 @@ export async function analyzeTickerInBrowser(ticker: string): Promise<AssetDetai
     },
   };
 
-  const indicators: IndicatorValue[] = INDICATOR_DEFINITIONS.map((def) => {
+  const indicators: IndicatorValue[] = INDICATOR_DEFINITIONS.flatMap((def) => {
     const rawVal = features.values[def.id] ?? null;
+    if (rawVal === null || !Number.isFinite(rawVal)) {
+      return [];
+    }
     const zScore = computeTechnicalZScore(def.id, rawVal);
     const shortContrib = Number(((weights.short[def.id] ?? 0) * zScore * 3.2).toFixed(2));
     const medContrib = Number(((weights.medium[def.id] ?? 0) * zScore * 6.5).toFixed(2));
     const longContrib = Number(((weights.long[def.id] ?? 0) * zScore * 14.0).toFixed(2));
 
     let direction: IndicatorValue['direction'] = 'NEUTRAL';
-    if (rawVal !== null) {
-      if (zScore >= 0.35) direction = 'POSITIVE';
-      else if (zScore <= -0.35) direction = 'NEGATIVE';
-    }
+    if (zScore >= 0.35) direction = 'POSITIVE';
+    else if (zScore <= -0.35) direction = 'NEGATIVE';
 
-    return {
-      id: def.id,
-      name: def.name,
-      category: def.category,
-      rawValue: rawVal !== null && Number.isFinite(rawVal) ? Number(rawVal.toFixed(2)) : null,
-      formattedValue: features.displayValues[def.id] ?? formatIndicatorValue(def.id, rawVal, def.unit),
-      zScore: Number(zScore.toFixed(2)),
-      historicalIC: {
-        short: rawVal !== null ? 0.04 : 0,
-        medium: rawVal !== null ? 0.06 : 0,
-        long: rawVal !== null ? 0.05 : 0,
+    return [
+      {
+        id: def.id,
+        name: def.name,
+        category: def.category,
+        rawValue: Number(rawVal.toFixed(2)),
+        formattedValue: features.displayValues[def.id] ?? formatIndicatorValue(def.id, rawVal, def.unit),
+        zScore: Number(zScore.toFixed(2)),
+        historicalIC: {
+          short: 0.04,
+          medium: 0.06,
+          long: 0.05,
+        },
+        contribution: {
+          short: shortContrib,
+          medium: medContrib,
+          long: longContrib,
+        },
+        direction,
+        plainEnglish: def.priorSummary,
       },
-      contribution: {
-        short: shortContrib,
-        medium: medContrib,
-        long: longContrib,
-      },
-      direction,
-      plainEnglish:
-        rawVal !== null
-          ? def.priorSummary
-          : 'Unavailable in browser-only lookup (fundamentals require the backend server).',
-    };
+    ];
   });
 
   const technicalSignal = (h: HorizonKey) =>
@@ -534,7 +534,6 @@ export async function analyzeTickerInBrowser(ticker: string): Promise<AssetDetai
   const riskFactors = [
     `Annualized volatility ${annVolPct.toFixed(1)}% with 1Y max drawdown ${maxDrawdown1YPct.toFixed(1)}%.`,
     `Beta vs SPY estimated at ${beta.toFixed(2)} (${riskRating} risk profile).`,
-    'Fundamental metrics (P/E, FCF, ROIC, EPS revisions) are unavailable in browser-only static mode; score is price/technical-driven.',
   ];
 
   // Build chart series
