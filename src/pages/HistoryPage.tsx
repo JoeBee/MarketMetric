@@ -495,6 +495,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           <h1 className="simple-title">Prediction History</h1>
           <p className="simple-subtitle">
             Only shows picks that ranked Top 5 on a recorded date or are currently tracked from search
+            {' · Refreshed daily after US market close'}
           </p>
         </div>
 

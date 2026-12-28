@@ -490,6 +490,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <p className="simple-subtitle">
             Top stocks &amp; funds with short, medium, and long-term outlook
             {updatedText ? ` · Updated ${updatedText}` : ''}
+            {' · Refreshed daily after US market close'}
           </p>
         </div>
 
