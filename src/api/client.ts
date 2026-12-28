@@ -380,7 +380,24 @@ export const apiClient = {
 
   getQualitativeScores: async (): Promise<QualitativeScoresFile | null> => {
     try {
-      return await fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json');
+      return await withStaticFallback(
+        () => fetchJsonStrict<QualitativeScoresFile>(apiUrl('/api/qualitative-scores')),
+        () => fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json')
+      );
+    } catch {
+      return null;
+    }
+  },
+
+  refreshQualitativeScores: async (): Promise<QualitativeScoresFile | null> => {
+    try {
+      return await withStaticFallback(
+        () =>
+          fetchJsonStrict<QualitativeScoresFile>(apiUrl('/api/qualitative-scores/refresh'), {
+            method: 'POST',
+          }),
+        () => fetchStaticJson<QualitativeScoresFile>('qualitative-scores.json')
+      );
     } catch {
       return null;
     }

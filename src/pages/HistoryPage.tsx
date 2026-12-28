@@ -8,7 +8,7 @@ import {
 } from '../../shared/types';
 import { apiClient } from '../api/client';
 import { LoadingSpinner } from '../components/LoadingSpinner';
-import { fmtCurrency, fmtPct } from '../components/MetricBadge';
+import { fmtPct } from '../components/MetricBadge';
 import { loadSavedSearchTickers } from '../utils/searchTickers';
 
 interface HistoryPageProps {
@@ -841,7 +841,6 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                   <thead>
                                     <tr>
                                       <th>Date Picked</th>
-                                      <th className="num">Price Then</th>
                                       <th className="num">Change Since</th>
                                       <th className="num" title="Model score at the time of prediction">
                                         Score
@@ -884,9 +883,6 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                               <span className="mini-live-tag">Live</span>
                                             )}
                                           </td>
-                                          <td className="num tabular">
-                                            {fmtCurrency(s.originalPrice)}
-                                          </td>
                                           <td
                                             className={`num tabular strong ${
                                               hasMoved && ev
@@ -902,7 +898,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                                             className="num tabular strong text-sky"
                                             title={`Model score at pick time (${s.originalConfidence}% confidence)`}
                                           >
-                                            {s.originalScore.toFixed(1)}
+                                            {s.originalScore.toFixed(1)}/100
                                           </td>
                                           <td className="num tabular">
                                             <AiRatingCell
@@ -1014,7 +1010,6 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                     <thead>
                       <tr>
                         <th>Pick</th>
-                        <th className="num">Price Then</th>
                         <th className="num">
                           <ColHeaderTip
                             label="Today %"
@@ -1066,7 +1061,6 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                               </div>
                               <div className="table-name">{s.name}</div>
                             </td>
-                            <td className="num tabular">{fmtCurrency(s.originalPrice)}</td>
                             <td
                               className={`num tabular strong ${
                                 dailyChangeByTicker[s.ticker.toUpperCase()] !== undefined
@@ -1095,7 +1089,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
                               className="num tabular strong text-sky"
                               title={`Model score at pick time (${s.originalConfidence}% confidence)`}
                             >
-                              {s.originalScore.toFixed(1)}
+                              {s.originalScore.toFixed(1)}/100
                             </td>
                             <td className="num tabular">
                               <AiRatingCell

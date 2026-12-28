@@ -115,8 +115,14 @@ function fmtSigned(val: number): string {
   return rounded > 0 ? `+${text}` : text;
 }
 
+function hasRealAiScore(qual?: QualitativeAssetScore): qual is QualitativeAssetScore {
+  if (!qual) return false;
+  if (qual.source === 'Neutral Baseline' || qual.source.includes('Unscored')) return false;
+  return true;
+}
+
 function getCombinedScore(quantScore: number, qual?: QualitativeAssetScore): number {
-  const delta = qual?.score ?? 0;
+  const delta = hasRealAiScore(qual) ? qual.score : 0;
   return Math.max(0, Math.min(100, quantScore + delta));
 }
 
@@ -143,41 +149,51 @@ function aiBadgeClass(score: number): string {
 }
 
 const AiSignalTile: React.FC<{ qual?: QualitativeAssetScore }> = ({ qual }) => {
-  const score = qual?.score ?? 0;
-  const tone = aiScoreTone(score);
-  const strength = aiScoreLabel(score);
-  const valueText = fmtSigned(score);
-  const rationale = qual
+  const isUnscored = qual?.source.includes('Unscored') ?? false;
+  const hasScore = hasRealAiScore(qual);
+  const score = hasScore ? qual.score : 0;
+  const tone = hasScore ? aiScoreTone(score) : 'neutral';
+  const strength = hasScore ? aiScoreLabel(score) : 'Unavailable';
+  const valueText = hasScore ? fmtSigned(score) : '—';
+  const rationale = hasScore
     ? qual.rationale
-    : 'No active news or policy adjustment yet. The pure numerical quant score is unchanged.';
+    : isUnscored
+    ? 'Recent headlines were collected, but AI scoring has not run for this asset yet. No placeholder score is applied.'
+    : 'AI news data was not fetched for this asset yet. Check back after the next refresh—no placeholder score is applied.';
 
   return (
     <div
       className={`ai-score-tile ai-tile-${tone} score-tip-wrap`}
       tabIndex={0}
       onClick={(e) => e.stopPropagation()}
-      aria-label={`AI News & Policy modifier ${valueText} (${strength})`}
+      aria-label={
+        hasScore
+          ? `AI News & Policy modifier ${valueText} (${strength})`
+          : 'AI News & Policy score unavailable'
+      }
     >
       <span className="ai-tile-label">
         <Newspaper size={10} />
         <span>AI News</span>
       </span>
       <span className="ai-tile-value tabular">{valueText}</span>
-      <span className="ai-tile-sub">±10 scale</span>
+      <span className="ai-tile-sub">{hasScore ? '±10 scale' : 'No data'}</span>
 
       <span className="score-tip-popover ai-tile-popover" role="tooltip">
         <strong>
-          AI News &amp; Policy: {valueText} ({strength})
+          {hasScore ? `AI News & Policy: ${valueText} (${strength})` : 'AI News & Policy: Not fetched yet'}
         </strong>
         <span>{rationale}</span>
-        <span className="ai-tip-scale">
-          <strong>What this number means:</strong> Scored from <strong>-10</strong> (major headwind:
-          tariffs, lawsuits, negative shocks) through <strong>0</strong> (routine/neutral news) to{' '}
-          <strong>+10</strong> (major tailwind: policy boosts, breakthroughs, upbeat sentiment).
-          Values like <strong>-0.6</strong> or <strong>+2.2</strong> are modest nudges—not a
-          replacement for the numerical Quant Score.
-        </span>
-        {qual && (
+        {hasScore && (
+          <span className="ai-tip-scale">
+            <strong>What this number means:</strong> Scored from <strong>-10</strong> (major headwind:
+            tariffs, lawsuits, negative shocks) through <strong>0</strong> (routine/neutral news) to{' '}
+            <strong>+10</strong> (major tailwind: policy boosts, breakthroughs, upbeat sentiment).
+            Values like <strong>-0.6</strong> or <strong>+2.2</strong> are modest nudges—not a
+            replacement for the numerical Quant Score.
+          </span>
+        )}
+        {hasScore && (
           <span className="text-muted">
             Raw AI score: {fmtSigned(qual.rawScore)} · Recency weight:{' '}
             {Math.round(qual.timeWeight * 100)}% ({qual.source})
@@ -192,26 +208,35 @@ const AiCatalystsPanel: React.FC<{ ticker: string; qual?: QualitativeAssetScore 
   ticker,
   qual,
 }) => {
-  const score = qual?.score ?? 0;
+  const isUnscored = qual?.source.includes('Unscored') ?? false;
+  const hasScore = hasRealAiScore(qual);
+  const score = hasScore ? qual.score : 0;
   return (
     <div className="ai-catalyst-box">
       <div className="ai-catalyst-header">
         <span className="ai-catalyst-title">
           <Newspaper size={14} />
           <span>AI News &amp; Policy Catalysts</span>
-          <span className={`badge tabular ${aiBadgeClass(score)}`}>
-            {fmtSigned(score)} / ±10 · {aiScoreLabel(score)}
-          </span>
+          {hasScore ? (
+            <span className={`badge tabular ${aiBadgeClass(score)}`}>
+              {fmtSigned(score)} / ±10 · {aiScoreLabel(score)}
+            </span>
+          ) : (
+            <span className="badge badge-slate">No AI data fetched yet</span>
+          )}
         </span>
-        {qual && (
+        {qual && hasScore && (
           <span className="ai-catalyst-source">
             {qual.source} · {qual.updatedAt.slice(0, 10)}
           </span>
         )}
       </div>
       <p className="ai-catalyst-rationale">
-        {qual?.rationale ??
-          `No qualitative catalysts recorded for ${ticker} yet. The numerical quant model score remains unchanged.`}
+        {hasScore
+          ? qual.rationale
+          : isUnscored
+          ? `Recent headlines were collected for ${ticker}, but AI scoring hasn't completed yet. No placeholder score is shown.`
+          : `No live AI news data was fetched for ${ticker} yet. Check back after the next refresh—no placeholder score is applied.`}
       </p>
       {qual && qual.catalysts.length > 0 && (
         <ul className="ai-catalyst-list">
@@ -266,6 +291,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       .catch(() => {
         if (active) setQualData(null);
       });
+    return () => {
+      active = false;
+    };
+  }, [lastUpdated]);
+
+  useEffect(() => {
+    let active = true;
     apiClient
       .getAssets()
       .then((res) => {
@@ -794,14 +826,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                     <span>AI News &amp; Policy</span>
                                     <strong
                                       className={
-                                        aiDelta > 0
+                                        !hasRealAiScore(qual)
+                                          ? 'text-muted'
+                                          : aiDelta > 0
                                           ? 'text-pos'
                                           : aiDelta < 0
                                           ? 'text-warn'
                                           : 'text-muted'
                                       }
                                     >
-                                      {fmtSigned(aiDelta)}
+                                      {hasRealAiScore(qual) ? fmtSigned(aiDelta) : 'Not available'}
                                     </strong>
                                   </div>
                                   <div className="ai-breakdown-row ai-breakdown-row-total">
@@ -1234,14 +1268,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 <span>AI News &amp; Policy</span>
                                 <strong
                                   className={
-                                    aiDelta > 0
+                                    !hasRealAiScore(qual)
+                                      ? 'text-muted'
+                                      : aiDelta > 0
                                       ? 'text-pos'
                                       : aiDelta < 0
                                       ? 'text-warn'
                                       : 'text-muted'
                                   }
                                 >
-                                  {fmtSigned(aiDelta)}
+                                  {hasRealAiScore(qual) ? fmtSigned(aiDelta) : 'Not available'}
                                 </strong>
                               </div>
                               <div className="ai-breakdown-row ai-breakdown-row-total">

@@ -425,4 +425,80 @@ export class MarketMetricRepository {
       return null;
     }
   }
+
+  /**
+   * Prunes mutable cache/report tables and applies tiered retention to prediction_evaluations:
+   * - Short-term ('1M', '3M') evaluations: dropped once snapshot is > 1 year old
+   * - Medium-term ('6M', '1Y') evaluations: dropped once snapshot is > 3 years old
+   * - Extra-long (> 3 years): only '3Y' (long-term) and 'CURRENT' evaluations are retained
+   * - price_cache: bars older than 5 years deleted
+   * - model_reports: only the latest 5 kept
+   * Never deletes immutable prediction_snapshots (protected by DB trigger).
+   */
+  pruneOldData(
+    options: {
+      priceRetentionYears?: number;
+      keepModelReports?: number;
+      shortEvalRetentionDays?: number;
+      mediumEvalRetentionDays?: number;
+    } = {}
+  ): {
+    deletedPriceBars: number;
+    deletedModelReports: number;
+    deletedShortEvals: number;
+    deletedMediumEvals: number;
+  } {
+    const retentionYears = Math.max(1, options.priceRetentionYears ?? 5);
+    const keepReports = Math.max(1, options.keepModelReports ?? 5);
+    const shortDays = Math.max(90, options.shortEvalRetentionDays ?? 365);
+    const mediumDays = Math.max(365, options.mediumEvalRetentionDays ?? 1095);
+
+    const priceCutoff = new Date(Date.now() - retentionYears * 365.25 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    const shortCutoff = new Date(Date.now() - shortDays * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    const mediumCutoff = new Date(Date.now() - mediumDays * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+
+    const priceRes = this.db
+      .prepare('DELETE FROM price_cache WHERE date < ?')
+      .run(priceCutoff);
+
+    const reportRes = this.db
+      .prepare(
+        `DELETE FROM model_reports
+         WHERE id NOT IN (SELECT id FROM model_reports ORDER BY id DESC LIMIT ?)`
+      )
+      .run(keepReports);
+
+    const shortEvalRes = this.db
+      .prepare(
+        `DELETE FROM prediction_evaluations
+         WHERE window_label IN ('1M', '3M')
+           AND snapshot_id IN (
+             SELECT id FROM prediction_snapshots WHERE recommendation_date < ?
+           )`
+      )
+      .run(shortCutoff);
+
+    const mediumEvalRes = this.db
+      .prepare(
+        `DELETE FROM prediction_evaluations
+         WHERE window_label IN ('6M', '1Y')
+           AND snapshot_id IN (
+             SELECT id FROM prediction_snapshots WHERE recommendation_date < ?
+           )`
+      )
+      .run(mediumCutoff);
+
+    return {
+      deletedPriceBars: Number(priceRes.changes ?? 0),
+      deletedModelReports: Number(reportRes.changes ?? 0),
+      deletedShortEvals: Number(shortEvalRes.changes ?? 0),
+      deletedMediumEvals: Number(mediumEvalRes.changes ?? 0),
+    };
+  }
 }

@@ -1036,37 +1036,45 @@ table.data-table tbody tr.clickable:hover {
 .simple-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 4px;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
 }
 
 .simple-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: none;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0.82;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .simple-tab:hover {
-  color: var(--text-primary);
+  opacity: 1;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #ffffff;
 }
 
 .simple-tab.active {
-  background: var(--bg-elevated);
-  color: var(--accent-sky);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  opacity: 1;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #0b1120;
+  border-color: rgba(125, 211, 252, 0.8);
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.42);
 }
 
 .simple-main {

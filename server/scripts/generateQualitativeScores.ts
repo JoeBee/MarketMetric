@@ -1,3 +1,4 @@
+import '../env.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import type {
@@ -323,8 +324,9 @@ async function discoverGeminiModels(apiKey: string): Promise<string[]> {
       )
       .map((m) => m.name!.replace(/^models\//, ''));
 
-    // Prefer flash-lite / latest first (faster, less likely to hit 503 spikes), then other flash models
+    // Prefer explicit GEMINI_MODEL first, then flash-lite / latest (faster, higher free-tier limits)
     const ranked = [
+      ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
       ...available.filter((m) => /flash-lite-latest/i.test(m)),
       ...available.filter((m) => /flash-lite/i.test(m) && !/latest/i.test(m)),
       ...available.filter((m) => /^gemini-flash-latest$/i.test(m)),
@@ -448,15 +450,50 @@ function buildBaselineEntry(ticker: string, nowIso: string): QualitativeAssetSco
   };
 }
 
-async function main() {
+export function loadQualitativeScores(): QualitativeScoresFile | null {
+  const existing = loadExistingFile();
+  if (!existing) return null;
+  const nowMs = Date.now();
+  const scores: Record<string, QualitativeAssetScore> = {};
+  for (const [ticker, entry] of Object.entries(existing.scores ?? {})) {
+    if (entry.rawScore !== 0) {
+      const latestDate = entry.catalysts?.[0]?.date ?? entry.updatedAt.slice(0, 10);
+      const timeWeight = computeTimeWeight(latestDate, nowMs);
+      const decayed = round1(clamp(-MAX_MODIFIER, MAX_MODIFIER, entry.rawScore * timeWeight));
+      scores[ticker] = {
+        ...entry,
+        timeWeight,
+        score: decayed,
+        sentiment: sentimentForScore(decayed),
+      };
+    } else {
+      scores[ticker] = entry;
+    }
+  }
+  return {
+    ...existing,
+    scores,
+  };
+}
+
+export interface RefreshQualitativeOptions {
+  geminiKey?: string;
+  anthropicKey?: string;
+  finnhubKey?: string;
+  skipFetch?: boolean;
+}
+
+export async function refreshQualitativeScores(
+  options: RefreshQualitativeOptions = {}
+): Promise<QualitativeScoresFile> {
   const now = new Date();
   const nowIso = now.toISOString();
   const nowMs = now.getTime();
 
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
-  const finnhubKey = process.env.FINNHUB_API_KEY?.trim();
-  const skipFetch = process.env.SKIP_QUALITATIVE_FETCH === '1';
+  const geminiKey = (options.geminiKey ?? process.env.GEMINI_API_KEY)?.trim();
+  const anthropicKey = (options.anthropicKey ?? process.env.ANTHROPIC_API_KEY)?.trim();
+  const finnhubKey = (options.finnhubKey ?? process.env.FINNHUB_API_KEY)?.trim();
+  const skipFetch = options.skipFetch ?? process.env.SKIP_QUALITATIVE_FETCH === '1';
 
   const existing = loadExistingFile();
   const scores: Record<string, QualitativeAssetScore> = {};
@@ -523,7 +560,7 @@ async function main() {
     console.log(
       `[Qualitative] Wrote ${Object.keys(scores).length} entries (mode=${out.mode}, headlines=${updatedHeadlines}).`
     );
-    return;
+    return out;
   }
 
   const providerLabel = geminiKey ? 'Gemini AI' : 'Claude AI';
@@ -673,9 +710,17 @@ async function main() {
   console.log(
     `[Qualitative] Completed AI scoring: ${scoredCount} newly scored, ${reusedCount} reused, ${emptyHeadlinesCount} no-headlines, ${llmFailCount} llm-failed (model=${out.model}).`
   );
+  return out;
 }
 
-main().catch((err) => {
-  console.error('[Qualitative] Failed:', err);
-  process.exit(1);
-});
+const isMainModule =
+  Boolean(process.argv[1]) &&
+  (process.argv[1].endsWith('generateQualitativeScores.ts') ||
+    process.argv[1].endsWith('generateQualitativeScores.js'));
+
+if (isMainModule) {
+  refreshQualitativeScores().catch((err) => {
+    console.error('[Qualitative] Failed:', err);
+    process.exit(1);
+  });
+}

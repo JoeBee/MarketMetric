@@ -3,6 +3,10 @@ import { AppSettings } from '../../shared/types.js';
 import { MarketDataService } from '../data/marketDataService.js';
 import { MarketMetricRepository } from '../db/repository.js';
 import { AnalysisService } from '../engine/analysisService.js';
+import {
+  loadQualitativeScores,
+  refreshQualitativeScores,
+} from '../scripts/generateQualitativeScores.js';
 
 export function createApiRouter(
   repo: MarketMetricRepository,
@@ -105,9 +109,49 @@ export function createApiRouter(
       const forceRefresh = req.body?.forceRefresh !== false;
       await analysis.refreshAndAnalyze({ forceRefresh });
       const dashboard = await analysis.getDashboard();
+      if (!qualitativeRefreshPromise) {
+        const settings = repo.getSettings();
+        qualitativeRefreshPromise = refreshQualitativeScores({
+          finnhubKey: settings.apiKeys.finnhubApiKey || undefined,
+        }).finally(() => {
+          qualitativeRefreshPromise = null;
+        });
+      }
       res.json({ ok: true, dashboard });
     } catch (err) {
       res.status(500).json({ error: 'Failed to refresh & retrain model', detail: String(err) });
+    }
+  });
+
+  let qualitativeRefreshPromise: Promise<ReturnType<typeof loadQualitativeScores>> | null = null;
+
+  router.get('/qualitative-scores', (_req, res) => {
+    try {
+      const data = loadQualitativeScores();
+      if (!data) {
+        res.status(404).json({ error: 'Qualitative AI news scores not yet generated.' });
+        return;
+      }
+      res.json(data);
+    } catch (err) {
+      res.status(500).json({ error: 'Failed to load qualitative scores', detail: String(err) });
+    }
+  });
+
+  router.post('/qualitative-scores/refresh', async (_req, res) => {
+    try {
+      if (!qualitativeRefreshPromise) {
+        const settings = repo.getSettings();
+        qualitativeRefreshPromise = refreshQualitativeScores({
+          finnhubKey: settings.apiKeys.finnhubApiKey || undefined,
+        }).finally(() => {
+          qualitativeRefreshPromise = null;
+        });
+      }
+      const data = await qualitativeRefreshPromise;
+      res.json(data);
+    } catch (err) {
+      res.status(500).json({ error: 'Failed to refresh qualitative scores', detail: String(err) });
     }
   });
 
