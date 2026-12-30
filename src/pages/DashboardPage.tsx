@@ -19,6 +19,7 @@ import {
   RiskLevel,
 } from '../../shared/types';
 import { apiClient } from '../api/client';
+import { CollapsibleSection } from '../components/CollapsibleSection';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { AssetTypeBadge, fmtPct } from '../components/MetricBadge';
 import { loadSavedSearchTickers, persistSearchTickers } from '../utils/searchTickers';
@@ -279,6 +280,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [symbolsOpen, setSymbolsOpen] = useState<boolean>(false);
   const [trackedAssets, setTrackedAssets] = useState<AssetPrediction[]>([]);
   const [includeAiNews, setIncludeAiNews] = useState<boolean>(false);
+  const [basketOpen, setBasketOpen] = useState<boolean>(false);
+  const [topFiveOpen, setTopFiveOpen] = useState<boolean>(true);
   const [qualData, setQualData] = useState<QualitativeScoresFile | null>(null);
 
   useEffect(() => {
@@ -408,7 +411,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         persistSearchTickers(updated.map((p) => p.ticker));
         return updated;
       });
-      // Expand the newly searched card right away
+      // Expand My Basket and the newly searched card right away
+      setBasketOpen(true);
       setExpanded((prev) => ({ ...prev, [next.ticker]: true }));
     } catch (err) {
       const reason =
@@ -656,13 +660,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         )}
 
         {searchedPicks.length > 0 && (
-          <div className="search-result-section">
-            <div className="search-result-bar">
-              <span className="search-result-label">
-                {searchedPicks.length === 1
-                  ? 'Search Result'
-                  : `Search Results (${searchedPicks.length})`}
-              </span>
+          <CollapsibleSection
+            title="My Basket"
+            badge={<span className="badge badge-sky tabular">{searchedPicks.length}</span>}
+            isOpen={basketOpen}
+            onToggle={setBasketOpen}
+            rightActions={
               <button
                 type="button"
                 className="search-result-dismiss"
@@ -670,7 +673,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               >
                 <X size={13} /> Clear {searchedPicks.length > 1 ? 'All' : ''}
               </button>
-            </div>
+            }
+          >
             {searchedPicks.map((stock) => {
               const risk = riskLabel(stock.riskRating);
               const isCollapsed = !expanded[stock.ticker];
@@ -1155,8 +1159,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </article>
               );
             })}
-          </div>
+          </CollapsibleSection>
         )}
+        <CollapsibleSection
+          title="Today's Top 5"
+          isOpen={topFiveOpen}
+          onToggle={setTopFiveOpen}
+        >
         {picks.map((stock, idx) => {
           const risk = riskLabel(stock.riskRating);
           const isCollapsed = !expanded[stock.ticker];
@@ -1532,6 +1541,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </article>
           );
         })}
+        </CollapsibleSection>
       </div>
 
       {/* Collapsible "How Market Metric Works" card (collapsed by default) */}
