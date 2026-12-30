@@ -1810,6 +1810,93 @@
     "aiNewsUpdatedAt": "2026-12-26T02:00:33.120Z"
   },
   {
+    "id": "2bc72f9b0acb3982",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-30T02:26:24.572Z",
+    "recommendationDate": "2026-12-28",
+    "ticker": "ASML",
+    "name": "ASML Holding N.V.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 1402.11,
+    "originalScore": 77.7,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 81,
+    "originalOutperformanceProb": 52.7,
+    "originalPeRatio": 33.840553,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.2,
+    "mediumPredictedReturnPct": 22.6,
+    "longPredictedReturnPct": 106.5,
+    "supportingReasons": [
+      "Return on Invested Capital (ROIC) (63.6%) ranks in the top tier of the universe (z = +1.9).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "14-Day RSI Mean-Reversion Balance (RSI 56) ranks in the top tier of the universe (z = +1.1).",
+      "3-Month Earnings Estimate Revisions (+8.2%) ranks in the top tier of the universe (z = +0.7)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (55.1% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -37.1% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker 3-month trend velocity (-20.7%, z = -1.2) could drag relative performance.",
+      "Weaker 6-month relative strength vs benchmark (-19.3%, z = -1.0) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+23.0%",
+        "zScore": 0.526
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-20.7%",
+        "zScore": -1.158
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-19.3%",
+        "zScore": -1.009
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-9.8%",
+        "zScore": -0.996
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 56",
+        "zScore": 1.075
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "55.1% ann. vol",
+        "zScore": -0.914
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-37.2% max DD",
+        "zScore": -0.816
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "4.7% (21.5x P/E)",
+        "zScore": -0.276
+      }
+    ],
+    "aiNewsScore": 2.4,
+    "aiNewsRationale": "ASML gains positive sentiment and momentum from chip law relief and strong quarterly guidance despite broader hardware supply concerns.",
+    "aiNewsUpdatedAt": "2026-12-30T02:24:45.487Z"
+  },
+  {
     "id": "702ae9cdd04829f0",
     "snapshotType": "LIVE_SNAPSHOT",
     "createdAt": "2026-12-28T15:54:01.266Z",
