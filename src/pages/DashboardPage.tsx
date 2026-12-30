@@ -349,6 +349,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [searching, setSearching] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchedPicks, setSearchedPicks] = useState<AssetPrediction[]>([]);
+  // Session-only overall rank captured when a ticker is newly added to My Basket (never persisted)
+  const [newlyAddedRanks, setNewlyAddedRanks] = useState<Record<string, number>>({});
   const [loadingSearchedPick, setLoadingSearchedPick] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [failedSearchTicker, setFailedSearchTicker] = useState<string | null>(null);
@@ -411,6 +413,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         persistSearchTickers(updated.map((p) => p.ticker));
         return updated;
       });
+      setNewlyAddedRanks((prev) => {
+        if (next.rank > 0) {
+          return { ...prev, [next.ticker]: next.rank };
+        }
+        if (!(next.ticker in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[next.ticker];
+        return copy;
+      });
       // Expand My Basket and the newly searched card right away
       setBasketOpen(true);
       setExpanded((prev) => ({ ...prev, [next.ticker]: true }));
@@ -437,10 +448,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       persistSearchTickers(updated.map((p) => p.ticker));
       return updated;
     });
+    setNewlyAddedRanks((prev) => {
+      if (!(ticker in prev)) return prev;
+      const copy = { ...prev };
+      delete copy[ticker];
+      return copy;
+    });
   };
 
   const handleClearSearchedPicks = () => {
     setSearchedPicks([]);
+    setNewlyAddedRanks({});
     persistSearchTickers([]);
   };
 
@@ -719,17 +737,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <span className="expand-chevron" aria-hidden="true">
                         {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
                       </span>
-                      {stock.rank > 0 && (
+                      {newlyAddedRanks[stock.ticker] > 0 && (
                         <div
                           className="pick-rank search-rank score-tip-wrap"
                           tabIndex={0}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          #{stock.rank}
+                          #{newlyAddedRanks[stock.ticker]}
                           <span className="score-tip-popover search-rank-tip" role="tooltip">
-                            <strong>Overall Rank #{stock.rank}</strong>
+                            <strong>Overall Rank #{newlyAddedRanks[stock.ticker]}</strong>
                             <span>
-                              {stock.ticker} ranks <strong>#{stock.rank}</strong> across all tracked
+                              {stock.ticker} ranks <strong>#{newlyAddedRanks[stock.ticker]}</strong> across all tracked
                               stocks and funds in Market Metric based on its model score (
                               {stock.overallScore.toFixed(1)}/100).
                             </span>

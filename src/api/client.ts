@@ -134,38 +134,11 @@ function applyStaticSettingsToDashboard(
     }))
     .sort((a, b) => b.overallScore - a.overallScore);
 
-  const stocks = pool.filter((p) => p.assetType === 'STOCK');
-  const funds = pool.filter((p) => p.assetType !== 'STOCK');
-  const top5: AssetPrediction[] = [];
-  const chosen = new Set<string>();
-  const add = (item: AssetPrediction | undefined) => {
-    if (item && !chosen.has(item.ticker) && top5.length < 5) {
-      chosen.add(item.ticker);
-      top5.push(item);
-    }
-  };
-
-  if (stocks.length > 0 && funds.length > 0) {
-    for (const item of pool.slice(0, 3)) add(item);
-    for (const f of funds) {
-      if (top5.filter((x) => x.assetType !== 'STOCK').length >= 2 || top5.length >= 5) break;
-      add(f);
-    }
-    for (const s of stocks) {
-      if (top5.filter((x) => x.assetType === 'STOCK').length >= 2 || top5.length >= 5) break;
-      add(s);
-    }
-    for (const item of pool) {
-      if (top5.length >= 5) break;
-      add(item);
-    }
-  } else {
-    for (const item of pool.slice(0, 5)) add(item);
-  }
+  const top5 = pool.slice(0, 5);
 
   return {
     ...dash,
-    top5: top5.sort((a, b) => b.overallScore - a.overallScore),
+    top5,
     settings,
   };
 }

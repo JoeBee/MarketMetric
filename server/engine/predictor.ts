@@ -465,8 +465,7 @@ export function scoreUniverseAtDate(
 }
 
 /**
- * Selects the Top 5 opportunities honoring user asset-type filters and ensuring representation
- * of BOTH individual stocks and funds (ETF / Index / Mutual Fund) when both are enabled.
+ * Selects the Top 5 opportunities overall honoring user asset-type filters.
  */
 export function selectTop5Opportunities(
   allPredictions: AssetPrediction[],
@@ -482,41 +481,5 @@ export function selectTop5Opportunities(
   });
 
   const pool = allowed.length >= 5 ? allowed : allPredictions;
-  const stocks = pool.filter((p) => p.assetType === 'STOCK');
-  const funds = pool.filter((p) => p.assetType !== 'STOCK');
-
-  const top5: AssetPrediction[] = [];
-  const chosen = new Set<string>();
-
-  const add = (item: AssetPrediction | undefined) => {
-    if (item && !chosen.has(item.ticker) && top5.length < 5) {
-      chosen.add(item.ticker);
-      top5.push(item);
-    }
-  };
-
-  // Guarantee balanced stock + fund inclusion when both exist in filtered pool (Section 3 requirement)
-  if (stocks.length > 0 && funds.length > 0) {
-    // Take top 3 overall, then ensure at least 2 stocks and 2 funds if available
-    for (const item of pool.slice(0, 3)) add(item);
-    const fundCount = () => top5.filter((x) => x.assetType !== 'STOCK').length;
-    const stockCount = () => top5.filter((x) => x.assetType === 'STOCK').length;
-
-    for (const f of funds) {
-      if (fundCount() >= 2 || top5.length >= 5) break;
-      add(f);
-    }
-    for (const s of stocks) {
-      if (stockCount() >= 2 || top5.length >= 5) break;
-      add(s);
-    }
-    for (const item of pool) {
-      if (top5.length >= 5) break;
-      add(item);
-    }
-  } else {
-    for (const item of pool.slice(0, 5)) add(item);
-  }
-
-  return top5.sort((a, b) => b.overallScore - a.overallScore);
+  return [...pool].sort((a, b) => b.overallScore - a.overallScore).slice(0, 5);
 }

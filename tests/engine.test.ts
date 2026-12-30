@@ -111,7 +111,7 @@ test('SQLite prediction_snapshots enforces strict immutability via database trig
   db.close();
 });
 
-test('End-to-end walk-forward engine produces Top 5 (stocks & funds), backtest report, and evaluated history', async () => {
+test('End-to-end walk-forward engine produces Top 5 overall, backtest report, and evaluated history', async () => {
   const db = getDb(':memory:');
   const repo = new MarketMetricRepository(db);
   const dataService = new MarketDataService(repo);
@@ -121,9 +121,14 @@ test('End-to-end walk-forward engine produces Top 5 (stocks & funds), backtest r
 
   const dashboard = await analysis.getDashboard();
   assert.equal(dashboard.top5.length, 5, 'Dashboard must return exactly 5 top opportunities');
-  const hasStock = dashboard.top5.some((p) => p.assetType === 'STOCK');
-  const hasFund = dashboard.top5.some((p) => p.assetType !== 'STOCK');
-  assert.ok(hasStock && hasFund, 'Top 5 must include both stocks and funds when both are enabled');
+  for (let i = 1; i < dashboard.top5.length; i++) {
+    assert.ok(
+      dashboard.top5[i - 1].overallScore >= dashboard.top5[i].overallScore,
+      'Top 5 must be ordered by overallScore descending'
+    );
+  }
+  const allRanks = dashboard.top5.map((p) => p.rank);
+  assert.deepEqual(allRanks, [1, 2, 3, 4, 5], 'Top 5 must be the top 5 overall when all asset types are enabled');
 
   for (const pick of dashboard.top5) {
     assert.ok(pick.supportingReasons.length >= 2, 'Each pick must include supporting reasons');

@@ -2048,6 +2048,58 @@ table.drawer-table tbody tr:last-child td {
   color: var(--text-muted);
 }
 
+/* Keep Today's Top 5 / My Basket rows on a single aligned line on desktop */
+@media (min-width: 960px) {
+  .pick-card-top {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .pick-identity {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .pick-ticker-row {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+
+  .pick-ticker {
+    font-size: 20px;
+  }
+
+  .pick-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pick-right-summary {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .pick-compact-outlook {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .compact-horizon-pill {
+    white-space: nowrap;
+    padding: 4px 8px;
+    font-size: 12.5px;
+  }
+
+  .pick-score-pair {
+    flex-shrink: 0;
+    gap: 10px;
+  }
+}
+
 .why-buy-wrap {
   position: relative;
   display: inline-flex;
