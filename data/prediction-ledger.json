@@ -2586,6 +2586,93 @@
     "aiNewsUpdatedAt": "2026-12-30T13:58:06.602Z"
   },
   {
+    "id": "73a19d2907871e03",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-31T02:10:06.387Z",
+    "recommendationDate": "2026-12-29",
+    "ticker": "PLTR",
+    "name": "Palantir Technologies Inc.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 208.53,
+    "originalScore": 73.3,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 79,
+    "originalOutperformanceProb": 51.5,
+    "originalPeRatio": 140.07895,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.8,
+    "mediumPredictedReturnPct": 21.6,
+    "longPredictedReturnPct": 94.3,
+    "supportingReasons": [
+      "6-Month Relative Strength vs Benchmark (+86.9%) ranks in the top tier of the universe (z = +2.8).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "50/200-Day Moving Average Trend (+13.6%) ranks in the top tier of the universe (z = +1.3).",
+      "3-Month Trend Velocity (+11.5%) ranks in the top tier of the universe (z = +0.8)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (56.7% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -41.8% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Rich valuation multiple (140.1x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker forward earnings yield (e/p) (1.2% (83.0x P/E), z = -1.4) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "-8.8%",
+        "zScore": -0.685
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+11.5%",
+        "zScore": 0.806
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+86.9%",
+        "zScore": 2.75
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+13.6%",
+        "zScore": 1.324
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 72",
+        "zScore": -0.776
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "56.7% ann. vol",
+        "zScore": -0.995
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-41.8% max DD",
+        "zScore": -1.125
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "1.2% (83.0x P/E)",
+        "zScore": -1.435
+      }
+    ],
+    "aiNewsScore": 1.3,
+    "aiNewsRationale": "Strong tailwinds from expanding defense AI opportunities continue to drive positive sentiment.",
+    "aiNewsUpdatedAt": "2026-12-31T02:08:19.244Z"
+  },
+  {
     "id": "a7da817354b56efb",
     "snapshotType": "LIVE_SNAPSHOT",
     "createdAt": "2026-12-30T14:01:09.292Z",
@@ -2754,6 +2841,92 @@
     "aiNewsScore": 4.7,
     "aiNewsRationale": "Extended winning streaks and strong sector performance cement energy's positive momentum.",
     "aiNewsUpdatedAt": "2026-12-30T13:58:06.602Z"
+  },
+  {
+    "id": "6edefb246cf9afb2",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2026-12-31T02:10:06.387Z",
+    "recommendationDate": "2026-12-29",
+    "ticker": "XOM",
+    "name": "Exxon Mobil Corporation",
+    "assetType": "STOCK",
+    "sector": "Energy",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 162.84,
+    "originalScore": 74.5,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 85,
+    "originalOutperformanceProb": 51.1,
+    "originalPeRatio": 16.64712,
+    "marketRegimeAtCreation": "SIDEWAYS_TRANSITION",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.8,
+    "mediumPredictedReturnPct": 20.4,
+    "longPredictedReturnPct": 92.2,
+    "supportingReasons": [
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "12–1 Month Price Momentum (+38.0%) ranks in the top tier of the universe (z = +1.0).",
+      "3-Month Earnings Estimate Revisions (+10.4%) ranks in the top tier of the universe (z = +0.9).",
+      "Book & Sales Valuation Discipline (P/S 1.7 / P/B 2.5) ranks in the top tier of the universe (z = +0.9)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (27.7% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -21.2% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker return on invested capital (roic) (14.8%, z = -0.6) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+38.0%",
+        "zScore": 0.952
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+1.6%",
+        "zScore": 0.222
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+21.5%",
+        "zScore": 0.847
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+5.7%",
+        "zScore": 0.543
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 50",
+        "zScore": 0.386
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "27.7% ann. vol",
+        "zScore": 0.364
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-21.2% max DD",
+        "zScore": 0.269
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "7.5% (13.3x P/E)",
+        "zScore": 0.662
+      }
+    ],
+    "aiNewsScore": 2.7,
+    "aiNewsRationale": "Strong asset expansion updates in Guyana and the Permian basin are driving robust hedge fund interest.",
+    "aiNewsUpdatedAt": "2026-12-31T02:08:19.244Z"
   },
   {
     "id": "ea1e6d21ad430d62",
