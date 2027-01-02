@@ -3360,5 +3360,440 @@
     "aiNewsScore": 0.5,
     "aiNewsRationale": "Major international project approvals and bullish options activity reflect solid sectoral sentiment.",
     "aiNewsUpdatedAt": "2026-12-30T15:12:08.272Z"
+  },
+  {
+    "id": "6391d09cac140dd2",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2027-01-02T02:26:34.602Z",
+    "recommendationDate": "2026-12-31",
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 337.33,
+    "originalScore": 73,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 83,
+    "originalOutperformanceProb": 51.2,
+    "originalPeRatio": 37.564587,
+    "marketRegimeAtCreation": "BEAR_DRAWDOWN",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.6,
+    "mediumPredictedReturnPct": 19.6,
+    "longPredictedReturnPct": 96.4,
+    "supportingReasons": [
+      "Return on Invested Capital (ROIC) (65.0%) ranks in the top tier of the universe (z = +2.0).",
+      "50/200-Day Moving Average Trend (+10.1%) ranks in the top tier of the universe (z = +1.0).",
+      "1-Year Downside Drawdown Resilience (-12.7% max DD) ranks in the top tier of the universe (z = +0.7).",
+      "Volatility Stability (Low-Vol Factor) (21.7% ann. vol) ranks in the top tier of the universe (z = +0.6)."
+    ],
+    "riskFactors": [
+      "Rich valuation multiple (37.6x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker book & sales valuation discipline (P/S 10.2 / P/B 43.7, z = -0.8) could drag relative performance.",
+      "Weaker forward earnings yield (e/p) (3.1% (31.9x P/E), z = -0.8) could drag relative performance.",
+      "Macro regime headwind: current bear drawdown environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+29.1%",
+        "zScore": 0.509
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+2.2%",
+        "zScore": 0.315
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+11.8%",
+        "zScore": 0.529
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+10.1%",
+        "zScore": 0.986
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 45",
+        "zScore": -0.137
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "21.7% ann. vol",
+        "zScore": 0.648
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-12.7% max DD",
+        "zScore": 0.732
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "3.1% (31.9x P/E)",
+        "zScore": -0.812
+      }
+    ],
+    "aiNewsScore": 0.5,
+    "aiNewsRationale": "Apple exhibits strong relative resilience, maintaining high market confidence despite broader market turbulence.",
+    "aiNewsUpdatedAt": "2027-01-02T02:25:08.183Z"
+  },
+  {
+    "id": "2808b43931ea170c",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2027-01-02T02:26:34.602Z",
+    "recommendationDate": "2026-12-31",
+    "ticker": "ASML",
+    "name": "ASML Holding N.V.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 1354.29,
+    "originalScore": 79.5,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 81,
+    "originalOutperformanceProb": 53.2,
+    "originalPeRatio": 33.324066,
+    "marketRegimeAtCreation": "BEAR_DRAWDOWN",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.2,
+    "mediumPredictedReturnPct": 23.5,
+    "longPredictedReturnPct": 111.8,
+    "supportingReasons": [
+      "Return on Invested Capital (ROIC) (63.6%) ranks in the top tier of the universe (z = +1.9).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "3-Month Earnings Estimate Revisions (+8.2%) ranks in the top tier of the universe (z = +0.7).",
+      "Balance Sheet & Fee Efficiency (D/E 0.09x) ranks in the top tier of the universe (z = +0.6)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (54.6% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -37.1% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker 3-month trend velocity (-25.0%, z = -1.2) could drag relative performance.",
+      "Weaker 50/200-day moving average trend (-10.8%, z = -1.0) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+25.0%",
+        "zScore": 0.381
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-25.0%",
+        "zScore": -1.228
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-16.5%",
+        "zScore": -0.924
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-10.8%",
+        "zScore": -1.022
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 61",
+        "zScore": 0.498
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "54.6% ann. vol",
+        "zScore": -0.901
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-37.2% max DD",
+        "zScore": -0.821
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "4.7% (21.1x P/E)",
+        "zScore": -0.282
+      }
+    ],
+    "aiNewsScore": 1.2,
+    "aiNewsRationale": "ASML shares continue to experience strong positive momentum supported by high valuation expectations and visibility into 2030 forecasts.",
+    "aiNewsUpdatedAt": "2027-01-02T02:25:08.183Z"
+  },
+  {
+    "id": "2605901544fbfebe",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2027-01-02T02:26:34.602Z",
+    "recommendationDate": "2026-12-31",
+    "ticker": "CVX",
+    "name": "Chevron Corporation",
+    "assetType": "STOCK",
+    "sector": "Energy",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 215.87,
+    "originalScore": 75.9,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 85,
+    "originalOutperformanceProb": 51.1,
+    "originalPeRatio": 15.541396,
+    "marketRegimeAtCreation": "BEAR_DRAWDOWN",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 4.1,
+    "mediumPredictedReturnPct": 20.9,
+    "longPredictedReturnPct": 91.8,
+    "supportingReasons": [
+      "6-Month Relative Strength vs Benchmark (+32.1%) ranks in the top tier of the universe (z = +1.6).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4).",
+      "3-Month Earnings Estimate Revisions (+12.7%) ranks in the top tier of the universe (z = +1.1).",
+      "12–1 Month Price Momentum (+45.4%) ranks in the top tier of the universe (z = +1.0)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (26.5% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -20.8% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker return on invested capital (roic) (13.1%, z = -0.7) could drag relative performance.",
+      "Macro regime headwind: current bear drawdown environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+45.4%",
+        "zScore": 1.029
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+5.1%",
+        "zScore": 0.479
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+32.1%",
+        "zScore": 1.572
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+8.2%",
+        "zScore": 0.797
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 56",
+        "zScore": 1
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "26.5% ann. vol",
+        "zScore": 0.42
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-20.8% max DD",
+        "zScore": 0.327
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "7.5% (13.3x P/E)",
+        "zScore": 0.645
+      }
+    ],
+    "aiNewsScore": 3.6,
+    "aiNewsRationale": "Chevron gains favorable analyst sentiment and tailwinds from geopolitical risks around the Strait of Hormuz driving up oil prices.",
+    "aiNewsUpdatedAt": "2027-01-02T02:25:08.183Z"
+  },
+  {
+    "id": "23341d661a2e6954",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2027-01-02T02:26:34.602Z",
+    "recommendationDate": "2026-12-31",
+    "ticker": "MU",
+    "name": "Micron Technology, Inc.",
+    "assetType": "STOCK",
+    "sector": "Technology",
+    "benchmarkTicker": "QQQ",
+    "originalPrice": 680.03,
+    "originalScore": 77.1,
+    "originalRiskRating": "HIGH",
+    "originalConfidence": 76,
+    "originalOutperformanceProb": 53.3,
+    "originalPeRatio": 6.1341333,
+    "marketRegimeAtCreation": "BEAR_DRAWDOWN",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 2.9,
+    "mediumPredictedReturnPct": 22.9,
+    "longPredictedReturnPct": 114.9,
+    "supportingReasons": [
+      "12–1 Month Price Momentum (+150.2%) ranks in the top tier of the universe (z = +2.8).",
+      "Forward Earnings Yield (E/P) (30.6% (3.3x P/E)) ranks in the top tier of the universe (z = +2.8).",
+      "Return on Invested Capital (ROIC) (65.0%) ranks in the top tier of the universe (z = +2.0).",
+      "Revenue, Earnings & FCF Growth (+65.0%) ranks in the top tier of the universe (z = +1.4)."
+    ],
+    "riskFactors": [
+      "Elevated price volatility (97.7% annualized) can produce sharp short-term swings even if long-term fundamentals remain intact.",
+      "Experienced a -51.0% drawdown over the past year, demonstrating meaningful downside sensitivity during pullbacks.",
+      "Weaker volatility stability (low-vol factor) (97.7% ann. vol, z = -2.8) could drag relative performance.",
+      "Weaker 3-month trend velocity (-38.0%, z = -2.0) could drag relative performance."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+150.2%",
+        "zScore": 2.75
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "-38.0%",
+        "zScore": -1.965
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "-23.5%",
+        "zScore": -1.284
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "-6.7%",
+        "zScore": -0.628
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 46",
+        "zScore": -0.065
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "97.7% ann. vol",
+        "zScore": -2.75
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-51.0% max DD",
+        "zScore": -1.961
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "30.6% (3.3x P/E)",
+        "zScore": 2.75
+      }
+    ],
+    "aiNewsScore": -1.8,
+    "aiNewsRationale": "Micron faces negative market sentiment and a lengthy losing streak compounded by competitive pressures from China's CXMT.",
+    "aiNewsUpdatedAt": "2027-01-02T02:25:08.183Z"
+  },
+  {
+    "id": "f8e2b260b9ef1a10",
+    "snapshotType": "LIVE_SNAPSHOT",
+    "createdAt": "2027-01-02T02:26:34.602Z",
+    "recommendationDate": "2026-12-31",
+    "ticker": "V",
+    "name": "Visa Inc.",
+    "assetType": "STOCK",
+    "sector": "Financials",
+    "benchmarkTicker": "SPY",
+    "originalPrice": 434.24,
+    "originalScore": 73.3,
+    "originalRiskRating": "MODERATE",
+    "originalConfidence": 83,
+    "originalOutperformanceProb": 50.9,
+    "originalPeRatio": 34.878716,
+    "marketRegimeAtCreation": "BEAR_DRAWDOWN",
+    "modelVersion": "MM-Quant-v2.4-WalkForward",
+    "shortPredictedReturnPct": 3.9,
+    "mediumPredictedReturnPct": 19.9,
+    "longPredictedReturnPct": 92,
+    "supportingReasons": [
+      "50/200-Day Moving Average Trend (+16.6%) ranks in the top tier of the universe (z = +1.6).",
+      "3-Month Trend Velocity (+20.9%) ranks in the top tier of the universe (z = +1.4).",
+      "Return on Invested Capital (ROIC) (51.9%) ranks in the top tier of the universe (z = +1.3).",
+      "6-Month Relative Strength vs Benchmark (+22.7%) ranks in the top tier of the universe (z = +1.1)."
+    ],
+    "riskFactors": [
+      "Rich valuation multiple (34.9x trailing P/E) leaves limited margin of safety if growth slows or interest rates rise.",
+      "Weaker book & sales valuation discipline (P/S 17.6 / P/B 22.7, z = -0.9) could drag relative performance.",
+      "Weaker forward earnings yield (e/p) (3.9% (25.3x P/E), z = -0.5) could drag relative performance.",
+      "Macro regime headwind: current bear drawdown environment increases correlation risk across equities."
+    ],
+    "supportingIndicators": [
+      {
+        "id": "mom_12_1",
+        "name": "12–1 Month Price Momentum",
+        "formattedValue": "+21.1%",
+        "zScore": 0.256
+      },
+      {
+        "id": "mom_3m",
+        "name": "3-Month Trend Velocity",
+        "formattedValue": "+20.9%",
+        "zScore": 1.375
+      },
+      {
+        "id": "rel_strength_6m",
+        "name": "6-Month Relative Strength vs Benchmark",
+        "formattedValue": "+22.7%",
+        "zScore": 1.088
+      },
+      {
+        "id": "trend_50_200",
+        "name": "50/200-Day Moving Average Trend",
+        "formattedValue": "+16.6%",
+        "zScore": 1.607
+      },
+      {
+        "id": "rsi_balance",
+        "name": "14-Day RSI Mean-Reversion Balance",
+        "formattedValue": "RSI 53",
+        "zScore": 0.723
+      },
+      {
+        "id": "low_vol_60d",
+        "name": "Volatility Stability (Low-Vol Factor)",
+        "formattedValue": "22.8% ann. vol",
+        "zScore": 0.591
+      },
+      {
+        "id": "downside_resilience",
+        "name": "1-Year Downside Drawdown Resilience",
+        "formattedValue": "-17.2% max DD",
+        "zScore": 0.569
+      },
+      {
+        "id": "earnings_yield",
+        "name": "Forward Earnings Yield (E/P)",
+        "formattedValue": "3.9% (25.3x P/E)",
+        "zScore": -0.541
+      }
+    ],
+    "aiNewsScore": 0.4,
+    "aiNewsRationale": "Positive sentiment driven by AI commerce developments is tempered by valuation concerns near record highs.",
+    "aiNewsUpdatedAt": "2027-01-02T02:25:08.183Z"
   }
 ]
